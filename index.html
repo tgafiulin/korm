@@ -21,6 +21,10 @@ h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.05;margin:0}
 
 <style>
 header{background:var(--band);color:#fff;padding:34px 0 30px}
+header .wrap{position:relative}
+#help{position:absolute;top:-6px;right:18px;width:44px;height:44px;border-radius:50%;border:2px solid #ffffff55;background:transparent;color:#fff;font:700 20px Rubik,sans-serif;padding:0}
+#help:hover{border-color:#fff}
+header h1{padding-right:56px}
 header h1{font-size:clamp(32px,6vw,50px);font-weight:700}
 header p{margin:10px 0 0;color:#cfd8f3;max-width:60ch}
 .best{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
@@ -30,6 +34,7 @@ header p{margin:10px 0 0;color:#cfd8f3;max-width:60ch}
 </style>
 <header>
   <div class="wrap">
+    <button id="help" type="button" aria-label="Как это работает">?</button>
     <h1>Где дешевле корм для приюта</h1>
     <p>Bosch для взрослых собак, щенков и пожилых. Лучшая цена за килограмм по каждой линейке и вкусу, а внутри — цены за пачку по магазинам Минска.</p>
     <div class="best" id="best"></div>
@@ -37,9 +42,8 @@ header p{margin:10px 0 0;color:#cfd8f3;max-width:60ch}
 </header>
 
 <style>
-main{padding:26px 0 40px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.bar small{color:var(--mute)}
+main.wrap{padding-top:28px;padding-bottom:48px}
+#snap{display:block;color:var(--mute);font-size:14px;margin-bottom:14px}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 details.line{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
@@ -68,25 +72,30 @@ details.fl>summary{padding:13px 18px 13px 30px}
 .s.top{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .s i{font-style:normal;color:var(--mute);font-size:12.5px}
 .none{color:var(--mute);font-size:14px;padding-top:6px}
-.note{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
-.note p{margin:6px 0}
 </style>
 <main class="wrap">
-  <div class="bar">
-    <small id="snap"></small>
-    <button id="tog" type="button">Раскрыть всё</button>
-  </div>
+  <small id="snap"></small>
   <div id="tree"></div>
-  <div class="note">
+</main>
+
+<style>
+dialog{max-width:560px;width:calc(100% - 32px);border:0;border-radius:16px;padding:24px 24px 20px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog h2{font-size:24px;margin-bottom:8px}
+dialog p{margin:10px 0;font-size:15px}
+dialog form{text-align:right;margin-top:14px}
+</style>
+<dialog id="info">
+  <h2>Как это работает</h2>
     <p><b>Как считать.</b> На уровне линейки и вкуса — лучшая цена за килограмм при покупке одного мешка (наборы в это сравнение не входят). Внутри веса — цена за пачку по магазинам, лучшая подсвечена. Доставка не учитывается: корм забирают самовывозом.</p>
     <p><b>Наборы.</b> Импортёр Bosch в Беларуси (kormbosch.by, ООО «Профсотрудничество») продаёт наборы из нескольких мешков дешевле за килограмм — выгодно, если скидываться вместе. Самовывоз из их магазинов в Минске; сайт обещает дополнительную скидку при самовывозе.</p>
     <p><b>Откуда цены.</b> Концепт: снимок 15 декабря 2026, цены из каталога Onliner и с сайтов Lix, AMD и kormbosch.by. Каждая цена — ссылка: на страницу товара в магазине или на страницу предложений в каталоге Onliner. Там собраны все магазины с этим кормом, и заказать можно у любого из них (продаёт сам магазин, Onliner — площадка). Ежедневное автоматическое обновление — следующий этап; перед покупкой проверьте цену.</p>
-  </div>
-</main>
+  <form method="dialog"><button type="submit">Понятно</button></form>
+</dialog>
 
 <script>
 {
-const SNAP='Цены на 15.12.2026, вечер';
+const SNAP='Цены на 15 декабря 2026, вечер';
 const KB=s=>'https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/'+s+'/', IMP='kormbosch.by (импортёр)';
 const O=k=>'https://catalog.onliner.by/foodfordog/boschpet/'+k+'#prices', LX=s=>'https://lix.by/catalog/korma-dlja-sobak/'+s+'/', AM=s=>'https://www.amd.by/korma-dlya-sobak/'+s+'/';
 // [магазин, цена за пачку, ссылка, пометка]
@@ -149,8 +158,8 @@ document.getElementById('tree').innerHTML=D.map((L,i)=>`
 ${L.fl.map((f,j)=>`<details class="fl"${i===0&&j===0?' open':''}><summary><span class="n"><h3 style="display:inline">${esc(f.n)}</h3> <small style="color:var(--mute)">${esc(f.en)}</small></span>${kgTag(f.b,f.b?f.b.lb+' · '+f.b.shop:'')}</summary>
 <div class="ws">${f.w.map(w=>`<div class="w${w.set?' set':''}"><b>${esc(lab(w))}${w.set?'<small>набор</small>':''}</b>${w.o.length?`<div class="shops">${w.o.map((o,k)=>`<a class="s${!w.set&&o[1]===w.o[0][1]?' top':''}" href="${esc(o[2])}" target="_blank" rel="noopener"><strong>${o[0]==='Onliner'&&/^от/.test(o[3]||'')?'от ':''}${rub(o[1])} р</strong>${esc(o[0])} ↗${o[3]?` <i>· ${esc(o[3].replace(/^от, /,''))}</i>`:''}<br><i>${rub(o[1]/w.kg)} р/кг · ${/onliner/.test(o[2])?'через Onliner':'сайт магазина'}</i></a>`).join('')}</div>`:'<div class="none">в снимке нет предложений</div>'}</div>`).join('')}</div></details>`).join('')}
 </details>`).join('');
-const tog=document.getElementById('tog');let open=false;
-tog.addEventListener('click',()=>{open=!open;document.querySelectorAll('#tree details').forEach(d=>d.open=open);tog.textContent=open?'Свернуть всё':'Раскрыть всё';});
+const info=document.getElementById('info');
+document.getElementById('help').addEventListener('click',()=>{try{info.showModal()}catch(e){info.setAttribute('open','')}});
 }
 </script>
 </body>
