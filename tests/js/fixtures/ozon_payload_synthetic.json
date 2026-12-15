@@ -1,0 +1,10 @@
+{
+ "_comment": "СИНТЕТИКА по формату из дизайна, НЕ проверена живой страницей Ozon. Замените живой фикстурой (задача 15).",
+ "type": "korm-ozon",
+ "url": "https://ozon.by/product/korm-bosch-adult-lamb-rice-15-kg-123456/?asb=abc&from=share",
+ "widgets": {
+  "state-webPrice-3121879-default-1": "{\"isAvailable\":true,\"price\":\"214,50 BYN\",\"cardPrice\":\"199 BYN\",\"originalPrice\":\"260,00 BYN\"}",
+  "state-webProductHeading-3385933-default-1": "{\"title\":\"Корм Bosch Adult Lamb & Rice, 15 кг\"}",
+  "state-webCurrentSeller-3385934-default-1": "{\"name\":\"ЗооМир\"}"
+ }
+}

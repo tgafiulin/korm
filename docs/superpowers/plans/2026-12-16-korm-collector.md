@@ -433,7 +433,7 @@ test('линии с dog уходят в view.dogs', ...)
   - `findSlot(productId, catalog, manual) -> string | null` — по источникам `ozon` в каталоге (id из их `url`) и по `manual.ozon.bindings`.
   - `withOzonPrice(manual, entry: { slot, productId, url, title, price, cardPrice, seller, checkedAt }) -> manual` — новый объект: цена этого `productId` заменяется, привязка `{ productId, slot }` добавляется, если её нет. `manual == null` → создаётся `{ ozon: { prices: [], bindings: [] } }`.
 
-- [ ] **Step 1: Write the failing tests** (синтетическая фикстура по формату из спеки; помечена как непроверенная)
+- [x] **Step 1: Write the failing tests** (синтетическая фикстура по формату из спеки; помечена как непроверенная)
 
 ```js
 test('цена и цена с картой разбираются раздельно', ...)          // price "214.50", cardPrice "199.00"
@@ -443,8 +443,8 @@ test('слот находится по каталогу и по привязке
 test('повторное сохранение заменяет цену, а не дублирует', ...)
 ```
 
-- [ ] **Step 2: Run — FAIL**  - [ ] **Step 3: Implement**  - [ ] **Step 4: Run — PASS**
-- [ ] **Step 5: Commit** `git commit -m "разбор страницы Ozon"`
+- [x] **Step 2: Run — FAIL**  - [x] **Step 3: Implement**  - [x] **Step 4: Run — PASS**
+- [x] **Step 5: Commit** `git commit -m "разбор страницы Ozon"`
 
 ### Task 15: `ozon.html` и закладка
 
