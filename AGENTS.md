@@ -42,7 +42,7 @@
 
 - TDD: сначала падающий тест, потом код. Тесты не ходят в сеть — только сохранённые живые ответы
   в `tests/fixtures/<площадка>/`.
-- Перед каждым коммитом: `pytest` и `node --test tests/js` — всё зелёное.
+- Перед каждым коммитом: `pytest` и `node --test "tests/js/*.test.mjs"` — всё зелёное.
 - Одна задача плана — один или несколько небольших коммитов с понятным сообщением по-русски.
 - Ручные проверки из плана (автозапуск после входа в Windows, закладка на живом Ozon) делает
   владелец: остановитесь и попросите его, опишите, что сделать и что должно получиться.
@@ -54,7 +54,7 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
 .venv\Scripts\python -m playwright install chromium
 .venv\Scripts\python -m pytest
-node --test tests/js
+node --test "tests/js/*.test.mjs"
 korm run [--force] [--repo PATH]     # сбор; без --force — не чаще раза в день
 korm probe <site> '<ref-json>'       # одна карточка одной площадки, для отладки
 korm install-task / uninstall-task   # автозапуск в Планировщике Windows

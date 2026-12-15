@@ -344,7 +344,7 @@ def test_prices_are_strings_in_json(): assert dump_prices(doc)["offers"][0]["pri
   - `run(repo: Path, force: bool, deps: RunDeps) -> int`: замок `repo/.korm.lock` (`os.open(..., O_CREAT | O_EXCL)`; занят → лог «уже идёт сбор», код 0; снимается в `finally`); `load_catalog` (ошибка → лог, код 2, без сети); уже собрано сегодня по Минску и не `force` → код 0; `wait_network` не дождалась → лог, код 1; сбор; запись `data/prices.json` и `data/catalog.json`; `publish(... "цены <ДД.ММ.ГГГГ>")`; `PublishError` → лог, код 1 (файлы остаются).
   - `main(argv: list[str] | None = None) -> int`: `korm run [--force] [--repo PATH]` (по умолчанию — корень проекта рядом с пакетом), `korm install-task`, `korm uninstall-task`, `korm probe <site> <ref-json>` (печатает предложения одного источника — для отладки). Лог: `logs/collect.log`, `TimedRotatingFileHandler(when="D", backupCount=30)`, формат `ДД.ММ ЧЧ:ММ сообщение`; по каждой площадке — `onliner: 41 цена, ok`, `lix: ошибка blocked`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_publish_commits_only_given_files(fake_git): ...           # в вызовах есть "commit", "--", "data/prices.json"; нет "-A"
@@ -361,9 +361,9 @@ def test_publish_error_logged_files_kept(tmp_repo): ...
 def test_browser_closed_even_on_error(tmp_repo): ...
 ```
 
-- [ ] **Step 2: Run — FAIL**  - [ ] **Step 3: Implement**  - [ ] **Step 4: Run — PASS**
+- [x] **Step 2: Run — FAIL**  - [x] **Step 3: Implement**  - [x] **Step 4: Run — PASS**
 - [ ] **Step 5: Ручная проверка:** `korm run --force` в проекте → в логе строки по площадкам, `data/prices.json` и коммит «цены …» на GitHub.
-- [ ] **Step 6: Commit** `git commit -m "запуск сбора, публикация, лог"`
+- [x] **Step 6: Commit** `git commit -m "запуск сбора, публикация, лог"`
 
 ### Task 11: Автозапуск и README
 
@@ -374,11 +374,11 @@ def test_browser_closed_even_on_error(tmp_repo): ...
 **Interfaces:**
 - Produces: `install_task(repo: Path, pythonw: Path, run=subprocess.run) -> None`, `uninstall_task(run=subprocess.run) -> None`, имя задачи `"korm — цены корма"`. Через PowerShell (без прав администратора, для текущего пользователя): `New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME` с `Delay = 'PT1M'`; действие `"<pythonw>" -m korm run --repo "<repo>"`; `New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30)`; `Register-ScheduledTask -Force`. Удаление — `Unregister-ScheduledTask -Confirm:$false`. Не Windows → `korm install-task` печатает «только для Windows», код 2.
 
-- [ ] **Step 1: Write the failing tests** — переданная PowerShell-команда содержит `-AtLogOn`, `PT1M`, путь к `pythonw.exe` и `--repo`; на не-Windows CLI возвращает 2.
-- [ ] **Step 2: Run — FAIL**  - [ ] **Step 3: Implement**; README: «Первая настройка» (venv, `pip install -e .`, `playwright install chromium`, `korm install-task`), «Как добавить корм» (пример блока `catalog.toml`), «Где лог», «Закладка Ozon» (заполняется в Task 15).
-- [ ] **Step 4: Run — PASS**
+- [x] **Step 1: Write the failing tests** — переданная PowerShell-команда содержит `-AtLogOn`, `PT1M`, путь к `pythonw.exe` и `--repo`; на не-Windows CLI возвращает 2.
+- [x] **Step 2: Run — FAIL**  - [x] **Step 3: Implement**; README: «Первая настройка» (venv, `pip install -e .`, `playwright install chromium`, `korm install-task`), «Как добавить корм» (пример блока `catalog.toml`), «Где лог», «Закладка Ozon» (заполняется в Task 15).
+- [x] **Step 4: Run — PASS**
 - [ ] **Step 5: Ручная проверка:** `korm install-task`, выйти/войти в Windows → через ~1 мин в логе новый сбор (или «уже собрано сегодня»).
-- [ ] **Step 6: Commit** `git commit -m "автозапуск и README"`
+- [x] **Step 6: Commit** `git commit -m "автозапуск и README"`
 
 ### Task 12: Модель страницы `js/model.mjs`
 
@@ -391,7 +391,7 @@ def test_browser_closed_even_on_error(tmp_repo): ...
 - Produces: `buildView(catalog, prices, manual, now: Date) -> View`, где `View = { collectedAt, stale: boolean /* > 3 дней */, error?: string, general: LineView[], dogs: LineView[] }`; `LineView = { title, note, dog, best?: Best, flavors: FlavorView[] }`; `FlavorView = { name, en, best?: Best, weights: WeightView[] }`; `WeightView = { label, kg, set, chips: Chip[] }`; `Chip = { shop, price, perKg, url, via: "onliner"|"wildberries"|"ozon"|"shop", note?, fromPrice: boolean, top: boolean, inStock, checkedLabel? }`; `Best = { perKg, label, shop }`.
 - Правила (как в текущей `index.html`): предложения Onliner одной карточки → одна плашка `shop: "Onliner"`, `fromPrice` при ≥ 2 магазинах, `note` «N магазинов» (или имя магазина, если он один); лучшая цена за кг — среди одиночных (`!set`) и в наличии; `top` — самая низкая цена в весе, кроме наборов; плашки по цене, «нет в наличии» — в конце; `checkedLabel` — «проверено DD.MM», если `checked_at` предложения не того дня, что `collectedAt` (и для `stale`, и для Ozon); Ozon старше 7 дней → `note` «устарела»; у Ozon с `cardPrice` — `note` «с Ozon Картой X BYN» (в лучшую цену идёт обычная цена); `prices == null` → `{ error: "цены не загрузились" }`; `manual == null` — как пустой.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```js
 test('лучшая цена за кг без наборов и без «нет в наличии»', ...)   // 15 кг 196 → 13.07, набор 3×15 507 → не best
@@ -403,8 +403,8 @@ test('нет prices → error, нет manual → работает', ...)
 test('линии с dog уходят в view.dogs', ...)
 ```
 
-- [ ] **Step 2: Run** `node --test tests/js` — FAIL  - [ ] **Step 3: Implement**  - [ ] **Step 4: Run — PASS**
-- [ ] **Step 5: Commit** `git commit -m "модель страницы"`
+- [x] **Step 2: Run** `node --test tests/js` — FAIL  - [x] **Step 3: Implement**  - [x] **Step 4: Run — PASS**
+- [x] **Step 5: Commit** `git commit -m "модель страницы"`
 
 ### Task 13: `index.html` читает данные
 

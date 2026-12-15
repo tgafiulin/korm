@@ -34,7 +34,7 @@ python -m venv .venv
 .venv\Scripts\korm probe lix "{\"url\": \"https://lix.by/catalog/korma-dlja-sobak/...\"}"
                                        # проверить одну карточку одной площадки
 .venv\Scripts\python -m pytest         # тесты сбора
-node --test tests/js                   # тесты страницы
+node --test "tests/js/*.test.mjs"                   # тесты страницы
 python -m http.server                  # страница локально: http://localhost:8000/
 ```
 
