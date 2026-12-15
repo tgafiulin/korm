@@ -94,91 +94,55 @@ dialog form{text-align:right;margin-top:14px}
     <p><b>Для конкретных собак.</b> Ниже общего списка — корма, которые едят отдельные собаки приюта; рядом с названием указано, для кого. Здесь показаны все фасовки, включая маленькие.</p>
     <p><b>Все площадки.</b> Показываем все найденные предложения, а не только самые дешёвые: кому-то удобнее конкретный магазин, пункт выдачи или скидочная карта. Самая низкая цена просто подсвечена.</p>
     <p><b>Наборы.</b> Импортёр Bosch в Беларуси (kormbosch.by, ООО «Профсотрудничество») продаёт наборы из нескольких мешков дешевле за килограмм — выгодно, если скидываться вместе. Самовывоз из их магазинов в Минске; сайт обещает дополнительную скидку при самовывозе.</p>
-    <p><b>Откуда цены.</b> Концепт: снимок 16 декабря 2026, цены из каталога Onliner, Wildberries и с сайтов Lix, AMD, Zoobazar и kormbosch.by. Каждая цена — ссылка: на страницу товара в магазине или на страницу предложений в каталоге Onliner. Там собраны все магазины с этим кормом, и заказать можно у любого из них (продаёт сам магазин, Onliner — площадка). Ежедневное автоматическое обновление — следующий этап; перед покупкой проверьте цену.</p>
+    <p><b>Откуда цены.</b> Цены собираются автоматически раз в день: из каталога Onliner, с Wildberries и с сайтов Lix, AMD, Zoobazar и kormbosch.by. Цены Ozon добавляются вручную. Каждая цена — ссылка: на страницу товара в магазине или на страницу предложений в каталоге Onliner. Там собраны все магазины с этим кормом, и заказать можно у любого из них (продаёт сам магазин, Onliner — площадка). Если площадка в день сбора не ответила, рядом с её ценой стоит дата проверки. Перед покупкой проверьте цену по ссылке.</p>
   <form method="dialog"><button type="submit">Понятно</button></form>
 </dialog>
 
-<script>
-{
-const SNAP='Цены на 16 декабря 2026';
-const KB=s=>'https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/'+s+'/', IMP='kormbosch.by (импортёр)';
-const O=(k,m='boschpet')=>'https://catalog.onliner.by/foodfordog/'+m+'/'+k+'#prices', RC=k=>O(k,'royalcanin');
-const LX=s=>'https://lix.by/catalog/korma-dlja-sobak/'+s+'/', AM=s=>'https://www.amd.by/korma-dlya-sobak/'+s+'/', WB=id=>'https://www.wildberries.by/catalog/'+id+'/detail.aspx';
-// [магазин, цена за пачку, ссылка, пометка]; dog — для какой собаки
-const D=[
- {line:'Bosch Adult',note:'Adult Lamb & Rice (Ягнёнок и рис), для взрослых собак всех пород',fl:[
-  {n:'Ягнёнок и рис',en:'Adult Lamb & Rice',w:[
-   {kg:3,o:[['Golden',47.90,O('adult_lambrice3')],['Интеллект',47.95,O('adult_lambrice3')],['Лепшы сябар',48.00,O('adult_lambrice3')],['21vek',48.07,O('adult_lambrice3')],['ZolotayaAkula',49.48,O('adult_lambrice3')],['Lix',48.00,LX('bosch-adult-lamb-rice-yagnenok-s-risom-3-kg')],[IMP,48.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')],['Wildberries',51.87,WB(212001997)]]},
-   {kg:6,o:[['Wildberries',103.31,WB(563949667)]]},
-   {kg:15,o:[['Лепшы сябар',196.00,O('adult_lambrice15')],['ZolotayaAkula',232.00,O('adult_lambrice15')],[IMP,198.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')],['Wildberries',227.70,WB(1479184869)],['Zoobazar',231.22,'https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_bosch_dlya_vzroslykh_sobak_s_yagnenkom_i_risom_adult_lamb_rice_15_kg/']]},
-   {kg:18,label:'15 + 3 кг',set:1,o:[[IMP,240.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')]]},
-   {kg:30,label:'2 × 15 кг',set:1,o:[[IMP,372.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')]]},
-   {kg:45,label:'3 × 15 кг',set:1,o:[[IMP,507.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')]]}]}
- ]},
- {line:'Bosch Light',note:'для собак, склонных к полноте',fl:[
-  {n:'Light',en:'Light',w:[
-   {kg:2.5,o:[['Лепшы сябар',36.20,O('bosch_light_2500')],['Интеллект',36.20,O('bosch_light_2500')],['21vek',36.26,O('bosch_light_2500')],['Lix',40.19,O('bosch_light_2500')],['Wildberries',41.62,WB(1479184874)]]},
-   {kg:12.5,o:[['Лепшы сябар',178.90,O('bosch_light_1250')],['Lix',178.90,O('bosch_light_1250')],['Интеллект',178.90,O('bosch_light_1250')],['21vek',179.18,O('bosch_light_1250')],['AMD',184.12,O('bosch_light_1250')],['ZolotayaAkula',192.40,O('bosch_light_1250')],['Wildberries',205.72,WB(1479185054)]]}]}
- ]},
- {line:'Bosch Senior',note:'для пожилых собак всех пород, от 7 лет',fl:[
-  {n:'Senior',en:'Senior',w:[
-   {kg:12.5,o:[['Лепшы сябар',173.10,O('senior_12500')],['Интеллект',176.61,O('senior_12500')],['Lix',177.91,O('senior_12500')],['21vek',179.18,O('senior_12500')],['Lix',175.12,LX('bosch-senior-12-5-kg-senior')],['AMD',184.12,AM('bosch-senior-12-5-kg-senior')],[IMP,178.90,KB('bosch_senior_dlya_pozhilykh_sobak')],['Wildberries',205.72,WB(1479185025)]]}]}
- ]},
- {line:'Bosch Junior',note:'Junior Lamb & Rice (Ягнёнок и рис), для щенков до 12 месяцев',fl:[
-  {n:'Ягнёнок и рис',en:'Junior Lamb & Rice',w:[
-   {kg:3,o:[['Lix',59.35,'https://lix.by/catalog/korma-dlja-sobak/bosch-junior-lamb-rice-3-kg-yunior-yagnenok-s-risom/'],['Интеллект',59.35,O('junior_lambrice3')],['Лепшы сябар',59.40,O('junior_lambrice3')],[IMP,59.40,KB('bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov')],['21vek',59.50,O('junior_lambrice3')],['AMD',64.48,AM('bosch-junior-lamb---rice-3-kg-yunior-yagnenok-s-risom')],['Wildberries',61.92,WB(211783717)]]},
-   {kg:15,o:[['Лепшы сябар',256.20,O('junior_lambric15')],['Lix',256.20,'https://lix.by/catalog/korma-dlja-sobak/bosch-junior-lamb-rice-15-kg-yunior-yagnenok-s-risom/'],['Интеллект',256.20,O('junior_lambric15')],[IMP,256.20,KB('bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov')],['21vek',256.60,O('junior_lambric15')],['AMD',261.29,AM('bosch-junior-lamb---rice-15-kg-yunior-yagnenok-s-risom')],['Wildberries',258.70,WB(211786501)]]},
-   {kg:45,label:'3 × 15 кг',set:1,o:[[IMP,723.60,KB('bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov')]]}]}
- ]},
- {line:'Bosch Sensitive',dog:'Дюка',note:'Sensitive Lamb & Rice (Ягнёнок и рис), для чувствительного пищеварения',fl:[
-  {n:'Ягнёнок и рис',en:'Sensitive Lamb & Rice',w:[
-   {kg:3,o:[[IMP,58.60,KB('bosch_sensitive_yagnenok_s_risom')],['Golden',67.28,O('sensitive_lamb_3')],['Интеллект',67.33,O('sensitive_lamb_3')],['Lix',67.83,O('sensitive_lamb_3')],['21vek',68.30,O('sensitive_lamb_3')],['Лепшы сябар',69.20,O('sensitive_lamb_3')],['ZolotayaAkula',73.10,O('sensitive_lamb_3')],['Wildberries',61.20,WB(211827413)],['Zoobazar',76.43,'https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_bosch_dlya_vzroslykh_sobak_s_chuvstvitelnym_pishchevareniem_s_yagnyenkom_i_risom_sensitive_with_2/']]},
-   {kg:15,o:[[IMP,248.80,KB('bosch_sensitive_yagnenok_s_risom')],['Лепшы сябар',248.90,O('sensitive_lamb15')],['Lix',248.90,O('sensitive_lamb15')],['21vek',249.28,O('sensitive_lamb15')],['Интеллект',251.20,O('sensitive_lamb15')],['AMD',259.51,O('sensitive_lamb15')],['TIG-shop',262.00,O('sensitive_lamb15')],['ZolotayaAkula',296.40,O('sensitive_lamb15')],['Wildberries',252.17,WB(211828921)]]},
-   {kg:18,label:'15 + 3 кг',set:1,o:[[IMP,275.00,KB('bosch_sensitive_yagnenok_s_risom')]]},
-   {kg:45,label:'3 × 15 кг',set:1,o:[[IMP,711.30,KB('bosch_sensitive_yagnenok_s_risom')]]}]}
- ]},
- {line:'Royal Canin Mini Digestive Care',dog:'Барби',note:'для мелких собак с чувствительным пищеварением',fl:[
-  {n:'Mini Digestive Care',en:'',w:[
-   {kg:1,o:[['ГиперЗОО',34.54,RC('minidigestivec1')],['Лепшы сябар',39.20,RC('minidigestivec1')],['ZolotayaAkula',39.30,RC('minidigestivec1')],['Wildberries',34.84,WB(2206842284)],['Zoobazar',35.22,'https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_royal_canin_mini_digestive_care_dlya_vzroslykh_i_stareyushchikh_sobak_melkikh_razmerov_s_chuvst/']]},
-   {kg:3,o:[['ГиперЗОО',90.44,RC('minidigestivec3')],['ZolotayaAkula',103.70,RC('minidigestivec3')],['Лепшы сябар',110.90,RC('minidigestivec3')],['Wildberries',94.84,WB(2206930496)]]},
-   {kg:8,o:[['ГиперЗОО',236.27,RC('minidigestivec8')],['Лепшы сябар',268.70,RC('minidigestivec8')],['Wildberries',232.93,WB(2229373135)]]}]}
- ]},
- {line:'Royal Canin Medium Digestive Care',dog:'Тома',note:'для средних собак с чувствительным пищеварением',fl:[
-  {n:'Medium Digestive Care',en:'',w:[
-   {kg:3,o:[['ГиперЗОО',88.62,RC('mediumdigc3')],['Лепшы сябар',100.70,RC('mediumdigc3')],['Wildberries',88.77,WB(327482290)]]}]}
- ]},
- {line:'Royal Canin Renal',dog:'Тумана',note:'ветеринарная диета при болезни почек',fl:[
-  {n:'Renal',en:'Renal Canine (RF14)',w:[
-   {kg:2,o:[['ГиперЗОО',74.34,RC('roycanrf162')],['Лепшы сябар',86.90,RC('roycanrf162')],['Wildberries',74.00,WB(188683378),'от, несколько продавцов'],['Zoobazar',76.77,'https://zoobazar.by/catalog/sobaki/veterinarnye_korma/sukhie/korm_royal_canin_renal_dieticheskiy_dlya_vzroslykh_sobak_dlya_podderzhaniya_funktsii_pochek_pri_ostr_1/']]}]},
-  {n:'Renal Select',en:'Renal Select Canine',w:[
-   {kg:2,o:[['ZolotayaAkula',82.09,RC('royarenalselectc')],['Лепшы сябар',131.00,RC('royarenalselectc')],['Wildberries',76.99,WB(192939011)]]}]}
- ]}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rub=v=>v.toFixed(2).replace('.',',');
-const kgs=v=>String(v).replace('.',',');
-const lab=w=>w.label||kgs(w.kg)+' кг';
-const bestKg=ws=>{let b=null;for(const w of ws){if(w.set)continue;for(const o of w.o){const p=o[1]/w.kg;if(!b||p<b.p)b={p,kg:w.kg,lb:lab(w),shop:o[0]};}}return b};
-// предложения с Onliner сворачиваем в одну плашку на каждую страницу каталога
-const plural=n=>n%10==1&&n%100!=11?'магазин':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'магазина':'магазинов';
-for(const L of D)for(const f of L.fl)for(const w of f.w){const g={},rest=[];for(const o of w.o){if(/onliner/.test(o[2])){(g[o[2]]=g[o[2]]||[]).push(o)}else rest.push(o)}
- for(const u in g){const a=g[u];const m=Math.min(...a.map(o=>o[1]));rest.push(['Onliner',m,u,a.length>1?'от, '+a.length+' '+plural(a.length):a[0][0]])}w.o=rest;}
-for(const L of D){for(const f of L.fl){f.b=bestKg(f.w);for(const w of f.w)w.o.sort((a,b)=>a[1]-b[1]);}
- L.b=L.fl.map(f=>f.b&&{...f.b,n:f.n}).filter(Boolean).sort((a,b)=>a.p-b.p)[0];}
-const kgTag=(b,extra)=>b?`<span class="kg"><em>${rub(b.p)} р/кг</em><small>${esc(extra)}</small></span>`:'<span class="kg"><small>нет предложений</small></span>';
-const via=u=>/onliner/.test(u)?'через Onliner':/wildberries/.test(u)?'на Wildberries':'сайт магазина';
-const chip=(o,w)=>`<a class="s${!w.set&&o[1]===w.o[0][1]?' top':''}" href="${esc(o[2])}" target="_blank" rel="noopener"><strong>${/^от/.test(o[3]||'')?'от ':''}${rub(o[1])} р</strong>${esc(o[0])} ↗${o[3]?` <i>· ${esc(o[3].replace(/^от,? ?/,''))}</i>`:''}<br><i>${rub(o[1]/w.kg)} р/кг · ${via(o[2])}</i></a>`;
-const weights=ws=>`<div class="ws">${ws.map(w=>`<div class="w${w.set?' set':''}"><b>${esc(lab(w))}${w.set?'<small>набор</small>':''}</b>${w.o.length?`<div class="shops">${w.o.map(o=>chip(o,w)).join('')}</div>`:'<div class="none">в снимке нет предложений</div>'}</div>`).join('')}</div>`;
-const line=(L,open)=>{const one=L.fl.length===1;const best=one?(L.b?L.b.lb+' · '+L.b.shop:''):(L.b?L.b.n+', '+L.b.lb:'');
- return `<details class="line"${open?' open':''}><summary><span class="n"><h2 style="display:inline">${esc(L.line)}</h2>${L.dog?` <span class="dog">для ${esc(L.dog)}</span>`:''}</span>${kgTag(L.b,best)}<span style="flex-basis:100%;color:var(--mute);font-size:14px">${esc(L.note)}</span></summary>
-${one?weights(L.fl[0].w):L.fl.map(f=>`<details class="fl"><summary><span class="n"><h3 style="display:inline">${esc(f.n)}</h3> <small style="color:var(--mute)">${esc(f.en)}</small></span>${kgTag(f.b,f.b?f.b.lb+' · '+f.b.shop:'')}</summary>${weights(f.w)}</details>`).join('')}
+<script type="module">
+import { buildView } from './js/model.mjs';
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rub=s=>String(s).replace('.',',');
+const VIA={onliner:'через Onliner',wildberries:'на Wildberries',ozon:'на Ozon',shop:'сайт магазина'};
+
+async function getJson(url, optional){
+  const r=await fetch(url,{cache:'no-store'});
+  if(optional&&r.status===404)return null;
+  if(!r.ok)throw new Error(url+': '+r.status);
+  return r.json();
+}
+
+const kgTag=(b,extra)=>b?`<span class="kg"><em>${rub(b.perKg)} р/кг</em><small>${esc(extra)}</small></span>`:'<span class="kg"><small>нет предложений</small></span>';
+const chip=c=>{
+  const head=c.inStock?`${c.fromPrice?'от ':''}${rub(c.price)} р`:'нет в наличии';
+  const tail=[c.inStock?`${rub(c.perKg)} р/кг`:'',VIA[c.via],c.checkedLabel].filter(Boolean).join(' · ');
+  return `<a class="s${c.top?' top':''}" href="${esc(c.url)}" target="_blank" rel="noopener"><strong>${head}</strong>${esc(c.shop)} ↗${c.note?` <i>· ${esc(c.note)}</i>`:''}<br><i>${esc(tail)}</i></a>`;
+};
+const weights=ws=>`<div class="ws">${ws.map(w=>`<div class="w${w.set?' set':''}"><b>${esc(w.label)}${w.set?'<small>набор</small>':''}</b>${w.chips.length?`<div class="shops">${w.chips.map(chip).join('')}</div>`:'<div class="none">нет предложений</div>'}</div>`).join('')}</div>`;
+const line=(L,open)=>{const one=L.flavors.length===1;const b=L.best;const best=b?(one?b.label+' · '+b.shop:b.flavor+', '+b.label):'';
+ return `<details class="line"${open?' open':''}><summary><span class="n"><h2 style="display:inline">${esc(L.title)}</h2>${L.dog?` <span class="dog">для ${esc(L.dog)}</span>`:''}</span>${kgTag(b,best)}<span style="flex-basis:100%;color:var(--mute);font-size:14px">${esc(L.note)}</span></summary>
+${one?weights(L.flavors[0].weights):L.flavors.map(f=>`<details class="fl"><summary><span class="n"><h3 style="display:inline">${esc(f.name)}</h3> <small style="color:var(--mute)">${esc(f.en)}</small></span>${kgTag(f.best,f.best?f.best.label+' · '+f.best.shop:'')}</summary>${weights(f.weights)}</details>`).join('')}
 </details>`};
-const gen=D.filter(L=>!L.dog), dogs=D.filter(L=>L.dog);
-document.getElementById('snap').textContent=SNAP;
-document.getElementById('best').innerHTML=gen.map(L=>`<div><span>${esc(L.line)}</span><b>${rub(L.b.p)} р/кг</b><span>${L.fl.length>1?esc(L.b.n)+', ':''}${esc(L.b.lb)} · ${esc(L.b.shop)}</span></div>`).join('');
-document.getElementById('tree').innerHTML=gen.map((L,i)=>line(L,i===0)).join('')+`<h2 class="sec">Для конкретных собак</h2>`+dogs.map(L=>line(L,false)).join('');
+
 const info=document.getElementById('info');
 document.getElementById('help').addEventListener('click',()=>{try{info.showModal()}catch(e){info.setAttribute('open','')}});
+
+let view;
+try{
+  const [catalog,prices,manual]=await Promise.all([
+    getJson('data/catalog.json'),getJson('data/prices.json'),getJson('data/manual.json',true).catch(()=>null)]);
+  view=buildView(catalog,prices,manual,new Date());
+}catch(e){
+  view=buildView(null,null,null,new Date());
+}
+const snap=document.getElementById('snap'), tree=document.getElementById('tree');
+if(view.error){
+  snap.textContent='';
+  tree.innerHTML=`<p class="none">Не получилось загрузить: ${esc(view.error)}. Обновите страницу чуть позже.</p>`;
+}else{
+  snap.textContent='Цены на '+view.collectedLabel+(view.stale?' · цены давно не обновлялись, перед покупкой проверьте':'');
+  document.getElementById('best').innerHTML=view.general.filter(L=>L.best).map(L=>`<div><span>${esc(L.title)}</span><b>${rub(L.best.perKg)} р/кг</b><span>${L.flavors.length>1?esc(L.best.flavor)+', ':''}${esc(L.best.label)} · ${esc(L.best.shop)}</span></div>`).join('');
+  tree.innerHTML=view.general.map((L,i)=>line(L,i===0)).join('')+(view.dogs.length?`<h2 class="sec">Для конкретных собак</h2>`+view.dogs.map(L=>line(L,false)).join(''):'');
 }
 </script>
 </body>

@@ -415,10 +415,10 @@ test('линии с dog уходят в view.dogs', ...)
 - Consumes: `buildView` (Task 12).
 - Изменения: убрать вписанный массив `D` и расчёты; `<script type="module">` загружает `data/catalog.json`, `data/prices.json`, `data/manual.json` (`cache: "no-store"`; 404 у `manual.json` → `null`), вызывает `buildView` и рисует тем же HTML/CSS, что сейчас. Под шапкой — «Цены на <дата сбора>», при `stale` — «цены давно не обновлялись». При `error` — текст ошибки на месте списка. В окне «?» строку «Откуда цены» переписать: цены собираются автоматически раз в день, Ozon — вручную.
 
-- [ ] **Step 1: Сгенерировать данные:** `korm run --force` (или скопировать `data/*.json` из Task 10).
-- [ ] **Step 2: Implement** изменения.
-- [ ] **Step 3: Проверить локально:** `python -m http.server` в корне, открыть `http://localhost:8000/` — те же линии, вкусы, плашки и подсветка, что в старой странице; переименовать `data/prices.json` → видно «цены не загрузились»; удалить `data/manual.json` → страница работает.
-- [ ] **Step 4: Commit** `git add index.html && git commit -m "страница берёт цены из data/"`
+- [x] **Step 1: Сгенерировать данные:** `korm run --force` (или скопировать `data/*.json` из Task 10).
+- [x] **Step 2: Implement** изменения.
+- [x] **Step 3: Проверить локально:** `python -m http.server` в корне, открыть `http://localhost:8000/` — те же линии, вкусы, плашки и подсветка, что в старой странице; переименовать `data/prices.json` → видно «цены не загрузились»; удалить `data/manual.json` → страница работает.
+- [x] **Step 4: Commit** `git add index.html && git commit -m "страница берёт цены из data/"`
 
 ### Task 14: Разбор Ozon `js/ozon.mjs`
 
