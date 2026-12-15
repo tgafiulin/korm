@@ -52,6 +52,8 @@ def parse_options(html: str) -> list[Variant]:
             raise SourceError("changed", "kormbosch: у варианта нет подписи .amount")
         p = div.select_one(".price")
         price = None
+        if p is None and "нет в наличии" not in div.get_text(" ").lower():
+            raise SourceError("changed", f"kormbosch: у варианта «{amount.get_text(' ', strip=True)}» нет ни цены, ни «Нет в наличии»")
         if p is not None:
             m = PRICE.search(p.get_text(" "))
             if not m:

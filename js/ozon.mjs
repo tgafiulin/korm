@@ -30,7 +30,7 @@ export function ozonMoney(s) {
 
 export function parseOzon(msg) {
   const url = String((msg && msg.url) || '');
-  const productId = ozonId(url);
+  const productId = /^https:\/\/(www\.)?ozon\.by\//.test(url) ? ozonId(url) : null;
   if (!productId) return { error: 'это не карточка товара Ozon' };
   const priceW = widget(msg.widgets, 'state-webPrice-');
   const price = priceW && ozonMoney(priceW.price);

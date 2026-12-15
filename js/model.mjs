@@ -99,7 +99,7 @@ function makeChip(weight, x, ctx) {
     shop: x.shop,
     price: x.price !== null ? money(x.price) : null,
     perKg: x.price !== null ? money(perKgCents(x.price, weight.kg)) : null,
-    url: x.url,
+    url: /^https?:\/\//i.test(String(x.url || '')) ? x.url : null,   // только http(s): ссылки идут в href
     via: x.via,
     fromPrice: !!x.fromPrice,
     top: false,

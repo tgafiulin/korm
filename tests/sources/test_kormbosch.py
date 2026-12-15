@@ -86,3 +86,10 @@ def test_option_can_name_the_variant_by_data_name_tail(http_body):
 def test_senior_2_5_bag_not_confused_with_pack_of_2_5(http_body):
     o = fetch(http_body, "2,5 кг", SENIOR)[0]
     assert o.in_stock and o.price == Decimal("38.80")
+
+
+def test_price_markup_changed_is_changed_not_out_of_stock(http_body):
+    html = ADULT.replace('class="price"', 'class="cost"')
+    with pytest.raises(SourceError) as e:
+        fetch(http_body, "15 кг", html)
+    assert e.value.kind == "changed"

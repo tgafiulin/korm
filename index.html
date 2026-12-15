@@ -118,7 +118,7 @@ const kgTag=(b,extra)=>b?`<span class="kg"><em>${rub(b.perKg)} р/кг</em><smal
 const chip=c=>{
   const head=c.inStock?`${c.fromPrice?'от ':''}${rub(c.price)} р`:'нет в наличии';
   const tail=[c.inStock?`${rub(c.perKg)} р/кг`:'',VIA[c.via],c.checkedLabel].filter(Boolean).join(' · ');
-  return `<a class="s${c.top?' top':''}" href="${esc(c.url)}" target="_blank" rel="noopener"><strong>${head}</strong>${esc(c.shop)} ↗${c.note?` <i>· ${esc(c.note)}</i>`:''}<br><i>${esc(tail)}</i></a>`;
+  return `<a class="s${c.top?' top':''}"${c.url?` href="${esc(c.url)}"`:''} target="_blank" rel="noopener"><strong>${head}</strong>${esc(c.shop)} ↗${c.note?` <i>· ${esc(c.note)}</i>`:''}<br><i>${esc(tail)}</i></a>`;
 };
 const weights=ws=>`<div class="ws">${ws.map(w=>`<div class="w${w.set?' set':''}"><b>${esc(w.label)}${w.set?'<small>набор</small>':''}</b>${w.chips.length?`<div class="shops">${w.chips.map(chip).join('')}</div>`:'<div class="none">нет предложений</div>'}</div>`).join('')}</div>`;
 const line=(L,open)=>{const one=L.flavors.length===1;const b=L.best;const best=b?(one?b.label+' · '+b.shop:b.flavor+', '+b.label):'';

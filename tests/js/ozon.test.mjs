@@ -119,3 +119,11 @@ test('второй конфликт и плохой токен — понятн�
   const bad = fakeGithub([[401, {}]]);
   await assert.rejects(saveOzonPrice({ token: 'T', entry: ENTRY, message: 'm', fetch: bad.fetch }), /токен/);
 });
+
+test('адрес не с ozon.by не принимается', () => {
+  assert.deepEqual(parseOzon({ ...synthetic, url: 'javascript:alert(1)//product/x-123456/' }),
+    { error: 'это не карточка товара Ozon' });
+  assert.deepEqual(parseOzon({ ...synthetic, url: 'https://evil.example/product/x-123456/' }),
+    { error: 'это не карточка товара Ozon' });
+  assert.equal(parseOzon({ ...synthetic, url: 'https://www.ozon.by/product/x-123456/' }).productId, '123456');
+});

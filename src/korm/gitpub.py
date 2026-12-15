@@ -32,13 +32,19 @@ def publish(repo: Path, files: list[str], message: str, run=subprocess.run) -> b
             raise PublishError(f"git {args[0]}: {(r.stderr or r.stdout or '').strip()}")
         return r
 
-    must("pull", "--rebase", "--autostash")
+    def pull() -> None:
+        r = git("pull", "--rebase", "--autostash")
+        if r.returncode != 0:
+            git("rebase", "--abort")  # не оставлять репозиторий посреди rebase; код не важен
+            raise PublishError(f"git pull: {(r.stderr or r.stdout or '').strip()}")
+
+    pull()
     must("add", "--", *files)
     if git("diff", "--cached", "--quiet", "--", *files).returncode == 0:
         return False
     must("commit", "-m", message, "--", *files)
     if git("push").returncode != 0:
         # скорее всего закладка Ozon успела обновить manual.json на GitHub
-        must("pull", "--rebase", "--autostash")
+        pull()
         must("push")
     return True

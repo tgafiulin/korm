@@ -65,3 +65,17 @@ def test_pull_failure_raises(tmp_path):
     git = FakeGit(pull=[1])
     with pytest.raises(PublishError, match="pull ошибка"):
         publish(tmp_path, FILES, "m", run=git)
+
+
+def test_failed_rebase_is_aborted(tmp_path):
+    git = FakeGit(diff=[1], push=[1], pull=[0, 1])
+    with pytest.raises(PublishError):
+        publish(tmp_path, FILES, "m", run=git)
+    assert git.calls[-1] == ["git", "rebase", "--abort"]
+
+
+def test_first_pull_failure_is_aborted_too(tmp_path):
+    git = FakeGit(pull=[1])
+    with pytest.raises(PublishError):
+        publish(tmp_path, FILES, "m", run=git)
+    assert git.calls[-1] == ["git", "rebase", "--abort"]

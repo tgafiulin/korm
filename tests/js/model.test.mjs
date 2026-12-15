@@ -141,3 +141,10 @@ test('вес с дробью подписан запятой', () => {
   assert.equal(w.label, '12,5 кг');
   assert.equal(w.chips[0].perKg, '14.73');
 });
+
+test('ссылка не http(s) не попадает в плашку', () => {
+  const manual = { ozon: { prices: [{ slot: S15, productId: '1', url: 'javascript:alert(1)', title: '', price: '190.00',
+    cardPrice: null, seller: '', checkedAt: T }], bindings: [] } };
+  const v = buildView(catalog, prices([]), manual, NOW);
+  assert.equal(weightOf(v, S15).chips[0].url, null);
+});
