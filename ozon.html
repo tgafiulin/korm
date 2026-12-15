@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Цена Ozon → korm</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1220);--ink:light-dark(#14181f,#eef1f7);--mute:light-dark(#5b6472,#9aa4b6);--line:light-dark(#e3e7ee,#232b3d);--acc:#ffc21a;--card:light-dark(#f6f8fb,#141b2c);--bad:light-dark(#b42318,#ff8a80)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1{font:700 28px/1.1 Rubik,system-ui,sans-serif;margin:0 0 16px}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin-bottom:16px}
+.found{font-size:18px;font-weight:600}
+.mute{color:var(--mute);font-size:14px}
+.bad{color:var(--bad)}
+label{display:block;font-weight:600;margin:12px 0 6px}
+select,input{width:100%;font:15px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:12px 8px 0 0}
+button.main{background:var(--acc);border-color:var(--acc);color:#14181f}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Цена Ozon → korm</h1>
+  <div class="box" id="status">Жду данные от закладки… Откройте карточку товара на ozon.by и нажмите закладку «Цена Ozon → korm».</div>
+
+  <div class="box" id="result" hidden>
+    <div class="found" id="found"></div>
+    <div class="mute" id="details"></div>
+    <div id="pick" hidden>
+      <label for="slot">Этого товара ещё нет в каталоге. Какая это позиция?</label>
+      <select id="slot"><option value="">— выберите линию, вкус и вес —</option></select>
+    </div>
+  </div>
+
+  <div class="box" id="tokenBox" hidden>
+    <label for="token">Токен GitHub</label>
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+    <div class="mute">Хранится только в этом браузере. Нужен fine-grained токен: только репозиторий korm, Contents: Read and write (см. README).</div>
+    <button type="button" id="forget">Забыть токен</button>
+  </div>
+
+  <button type="button" class="main" id="save" hidden disabled>Сохранить</button>
+  <button type="button" id="copy" hidden>Скопировать данные страницы</button>
+  <div class="box" id="done" hidden></div>
+</main>
+
+<script type="module">
+import { parseOzon, findSlot, saveOzonPrice } from './js/ozon.mjs';
+
+const OZON_ORIGINS = ['https://ozon.by', 'https://www.ozon.by'];
+const TOKEN_KEY = 'korm.githubToken';
+const $ = id => document.getElementById(id);
+const rub = s => String(s).replace('.', ',');
+
+let catalog = null, manual = null, message = null, parsed = null;
+
+async function getJson(url, optional) {
+  const r = await fetch(url, { cache: 'no-store' });
+  if (optional && r.status === 404) return null;
+  if (!r.ok) throw new Error(url + ': ' + r.status);
+  return r.json();
+}
+
+function slots() {
+  const out = [];
+  for (const line of catalog.lines) for (const f of line.flavors) for (const w of f.weights) {
+    const weight = w.label || `${String(w.kg).replace('.', ',')} кг`;
+    const parts = line.flavors.length > 1 ? [line.title, f.name, weight] : [line.title, weight];
+    out.push({ slot: w.slot, title: line.title, weight, label: parts.join(' · ') + (line.dog ? ` (для ${line.dog})` : '') });
+  }
+  return out;
+}
+
+function currentSlot() {
+  return parsed && (findSlot(parsed.productId, catalog, manual) || $('slot').value || null);
+}
+
+function refreshSave() {
+  const ok = parsed && currentSlot() && $('token').value.trim();
+  $('save').disabled = !ok;
+}
+
+function show(msg) {
+  message = msg;
+  const r = parseOzon(msg);
+  if (r.error) {
+    parsed = null;
+    $('status').innerHTML = '';
+    $('status').append(Object.assign(document.createElement('span'), { className: 'bad', textContent: `Не получилось: ${r.error}.` }),
+      ' Нажмите «Скопировать данные страницы» и пришлите их — по ним поправят разбор.');
+    $('copy').hidden = false;
+    return;
+  }
+  parsed = r;
+  $('status').hidden = true;
+  $('result').hidden = false;
+  $('tokenBox').hidden = false;
+  $('save').hidden = false;
+  $('copy').hidden = false;
+  const known = findSlot(r.productId, catalog, manual);
+  const s = slots().find(x => x.slot === known);
+  $('found').textContent = `${s ? s.label : r.title} — ${rub(r.price)} BYN${r.seller ? `, продавец ${r.seller}` : ''}`;
+  $('details').textContent = [r.cardPrice ? `с Ozon Картой ${rub(r.cardPrice)} BYN (в лучшую цену не идёт)` : '',
+    s ? r.title : '', `товар Ozon ${r.productId}`].filter(Boolean).join(' · ');
+  if (!known) {
+    $('pick').hidden = false;
+    const sel = $('slot');
+    for (const x of slots()) sel.append(new Option(x.label, x.slot));
+  }
+  refreshSave();
+}
+
+$('token').value = localStorage.getItem(TOKEN_KEY) || '';
+$('token').addEventListener('input', refreshSave);
+$('slot').addEventListener('change', () => {
+  const s = slots().find(x => x.slot === $('slot').value);
+  if (s && parsed) $('found').textContent = `${s.label} — ${rub(parsed.price)} BYN${parsed.seller ? `, продавец ${parsed.seller}` : ''}`;
+  refreshSave();
+});
+$('forget').addEventListener('click', () => { localStorage.removeItem(TOKEN_KEY); $('token').value = ''; refreshSave(); });
+$('copy').addEventListener('click', async () => {
+  const text = JSON.stringify(message, null, 1);
+  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Скопировано'; }
+  catch { prompt('Скопируйте данные вручную:', text); }
+});
+$('save').addEventListener('click', async () => {
+  const slot = currentSlot();
+  const token = $('token').value.trim();
+  const s = slots().find(x => x.slot === slot);
+  $('save').disabled = true;
+  $('done').hidden = false;
+  $('done').textContent = 'Сохраняю…';
+  try {
+    await saveOzonPrice({
+      token,
+      entry: { slot, productId: parsed.productId, url: parsed.url, title: parsed.title, price: parsed.price,
+        cardPrice: parsed.cardPrice, seller: parsed.seller, checkedAt: new Date().toISOString() },
+      message: `Ozon: ${s ? `${s.title} ${s.weight}` : slot} ${rub(parsed.price)}`,
+    });
+    localStorage.setItem(TOKEN_KEY, token);
+    $('done').textContent = 'Сохранено, на сайте появится через 1–2 минуты. Это окно можно закрыть.';
+  } catch (e) {
+    $('done').innerHTML = '';
+    $('done').append(Object.assign(document.createElement('span'), { className: 'bad', textContent: e.message }));
+    $('save').disabled = false;
+  }
+});
+
+try {
+  [catalog, manual] = await Promise.all([getJson('data/catalog.json'), getJson('data/manual.json', true).catch(() => null)]);
+} catch (e) {
+  $('status').textContent = 'Не загрузился каталог сайта (data/catalog.json). Обновите страницу позже.';
+}
+
+window.addEventListener('message', e => {
+  if (!OZON_ORIGINS.includes(e.origin) || !e.data || e.data.type !== 'korm-ozon' || !catalog) return;
+  show(e.data);
+});
+if (window.opener) {
+  for (const origin of OZON_ORIGINS) {
+    try { window.opener.postMessage({ type: 'korm-ready' }, origin); } catch { /* окно Ozon другого адреса */ }
+  }
+} else {
+  $('status').textContent = 'Эту страницу открывает закладка «Цена Ozon → korm» с карточки товара на ozon.by. Если вы нажали закладку, а здесь пусто — возможно, Ozon запрещает связь между окнами; сообщите об этом.';
+}
+</script>
+</body>
+</html>

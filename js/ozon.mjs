@@ -67,3 +67,51 @@ export function withOzonPrice(manual, entry) {
   bindings.push({ productId: id, slot: entry.slot });
   return { ...(manual || {}), ozon: { ...oz, prices, bindings } };
 }
+
+// ── запись в data/manual.json через GitHub API (токен владельца из localStorage) ──
+
+export const MANUAL_API = 'https://api.github.com/repos/tgafiulin/korm/contents/data/manual.json';
+
+export function b64encodeUtf8(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+export function b64decodeUtf8(b64) {
+  const bin = atob(String(b64).replace(/\s/g, ''));
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+}
+
+function githubError(status) {
+  if (status === 401 || status === 403) return new Error('GitHub не принял токен: проверьте его (доступ к репозиторию korm, Contents: Read and write)');
+  return new Error(`GitHub ответил ${status}`);
+}
+
+export async function saveOzonPrice({ token, entry, message, fetch = globalThis.fetch }) {
+  const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28' };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const r = await fetch(MANUAL_API, { headers, cache: 'no-store' });
+    let manual = null;
+    let sha;
+    if (r.status === 404) {
+      manual = null;
+    } else if (r.ok) {
+      const body = await r.json();
+      sha = body.sha;
+      manual = JSON.parse(b64decodeUtf8(body.content || '') || 'null');
+    } else {
+      throw githubError(r.status);
+    }
+    const next = withOzonPrice(manual, entry);
+    const put = await fetch(MANUAL_API, {
+      method: 'PUT', headers,
+      body: JSON.stringify({ message, content: b64encodeUtf8(JSON.stringify(next, null, 1) + '\n'), ...(sha ? { sha } : {}) }),
+    });
+    if (put.ok) return next;
+    if (put.status !== 409 && put.status !== 422) throw githubError(put.status);
+  }
+  throw new Error('manual.json одновременно меняли в другом месте — нажмите «Сохранить» ещё раз');
+}

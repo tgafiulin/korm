@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { bookmarkletHref } from '../../js/build-bookmarklet.mjs';
+
+const src = readFileSync(new URL('../../js/bookmarklet.js', import.meta.url), 'utf8');
+const SITE = 'https://tgafiulin.github.io';
+
+function runIn(hostname, { divs = [], opened = {} } = {}) {
+  const calls = { alerts: [], open: [], listeners: [], removed: 0 };
+  const win = {
+    open: (url, name) => { calls.open.push([url, name]); return opened.window === undefined ? opened : opened.window; },
+    addEventListener: (type, fn) => calls.listeners.push([type, fn]),
+    removeEventListener: () => { calls.removed += 1; },
+  };
+  const ctx = {
+    location: { hostname, href: `https://${hostname}/product/bosch-123456/?x=1` },
+    alert: m => calls.alerts.push(m),
+    document: { querySelectorAll: () => divs },
+    window: win,
+  };
+  vm.runInNewContext(decodeURIComponent(bookmarkletHref(src).slice('javascript:'.length)), ctx);
+  return calls;
+}
+
+test('однострочная закладка в index.html совпадает с js/bookmarklet.js', () => {
+  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  const m = /<a id="bm"[^>]*href="([^"]+)"/.exec(html);
+  assert.ok(m, 'в index.html нет ссылки-закладки id="bm"');
+  assert.equal(m[1], bookmarkletHref(src));
+});
+
+test('не на ozon.by — просит открыть карточку', () => {
+  const c = runIn('example.com');
+  assert.deepEqual(c.alerts, ['Откройте карточку товара на ozon.by']);
+  assert.equal(c.open.length, 0);
+});
+
+test('на ozon.by отдаёт данные только окну сайта после korm-ready', () => {
+  const posted = [];
+  const w = { postMessage: (m, origin) => posted.push([m, origin]) };
+  const divs = [
+    { id: 'state-webPrice-1', getAttribute: () => '{"price":"214,50 BYN"}' },
+    { id: 'state-webProductHeading-2', getAttribute: () => null },
+  ];
+  const c = runIn('ozon.by', { divs, opened: { window: w } });
+  assert.deepEqual(c.open, [[SITE + '/korm/ozon.html', 'korm-ozon']]);
+  const [[type, onMessage]] = c.listeners;
+  assert.equal(type, 'message');
+  onMessage({ origin: 'https://evil.example', source: w, data: { type: 'korm-ready' } });
+  onMessage({ origin: SITE, source: {}, data: { type: 'korm-ready' } });
+  assert.equal(posted.length, 0);
+  onMessage({ origin: SITE, source: w, data: { type: 'korm-ready' } });
+  assert.equal(posted.length, 1);
+  const [msg, origin] = posted[0];
+  assert.equal(origin, SITE);
+  assert.equal(msg.type, 'korm-ozon');
+  assert.equal(msg.url, 'https://ozon.by/product/bosch-123456/?x=1');
+  assert.deepEqual({ ...msg.widgets }, { 'state-webPrice-1': '{"price":"214,50 BYN"}' });
+});
+
+test('всплывающее окно запрещено — понятное сообщение', () => {
+  const c = runIn('www.ozon.by', { opened: { window: null } });
+  assert.match(c.alerts[0], /всплывающие окна/);
+});

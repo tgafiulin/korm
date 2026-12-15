@@ -67,3 +67,55 @@ test('повторное сохранение заменяет цену, а не
   assert.equal(m3.ozon.prices.length, 2);
   assert.equal(m3.ozon.bindings.length, 2);
 });
+
+import { saveOzonPrice, b64encodeUtf8, b64decodeUtf8 } from '../../js/ozon.mjs';
+
+const API = 'https://api.github.com/repos/tgafiulin/korm/contents/data/manual.json';
+const ENTRY = { slot: S15, productId: '123456', url: 'u', title: 't', price: '214.50', cardPrice: null, seller: 's',
+  checkedAt: '2026-12-16T10:00:00+03:00' };
+
+function fakeGithub(script) {
+  const calls = [];
+  const fetch = async (url, opts = {}) => {
+    calls.push({ url, method: opts.method || 'GET', headers: opts.headers, body: opts.body && JSON.parse(opts.body) });
+    const [status, body] = script.shift();
+    return { status, ok: status >= 200 && status < 300, json: async () => body };
+  };
+  return { fetch, calls };
+}
+
+test('base64 туда и обратно с кириллицей', () => {
+  assert.equal(b64decodeUtf8(b64encodeUtf8('Ягнёнок и рис')), 'Ягнёнок и рис');
+});
+
+test('manual.json ещё нет — создаётся новый файл', async () => {
+  const gh = fakeGithub([[404, {}], [201, {}]]);
+  await saveOzonPrice({ token: 'T', entry: ENTRY, message: 'Ozon: Bosch Adult 15 кг 214,50', fetch: gh.fetch });
+  assert.equal(gh.calls[0].url, API);
+  assert.equal(gh.calls[0].headers.Authorization, 'Bearer T');
+  const put = gh.calls[1];
+  assert.equal(put.method, 'PUT');
+  assert.equal(put.body.sha, undefined);
+  assert.equal(put.body.message, 'Ozon: Bosch Adult 15 кг 214,50');
+  assert.deepEqual(JSON.parse(b64decodeUtf8(put.body.content)).ozon.prices, [ENTRY]);
+});
+
+test('существующий файл дополняется, sha передаётся; 409 → перечитать и повторить', async () => {
+  const old = { ozon: { prices: [{ ...ENTRY, productId: '777', slot: 'x' }], bindings: [{ productId: '777', slot: 'x' }] } };
+  const content = b64encodeUtf8(JSON.stringify(old));
+  const gh = fakeGithub([[200, { sha: 'a1', content }], [409, {}], [200, { sha: 'b2', content }], [200, {}]]);
+  await saveOzonPrice({ token: 'T', entry: ENTRY, message: 'm', fetch: gh.fetch });
+  assert.deepEqual(gh.calls.map(c => c.method), ['GET', 'PUT', 'GET', 'PUT']);
+  assert.equal(gh.calls[1].body.sha, 'a1');
+  assert.equal(gh.calls[3].body.sha, 'b2');
+  const saved = JSON.parse(b64decodeUtf8(gh.calls[3].body.content));
+  assert.equal(saved.ozon.prices.length, 2);
+});
+
+test('второй конфликт и плохой токен — понятные ошибки', async () => {
+  const content = b64encodeUtf8('{}');
+  const gh = fakeGithub([[200, { sha: 'a', content }], [409, {}], [200, { sha: 'b', content }], [409, {}]]);
+  await assert.rejects(saveOzonPrice({ token: 'T', entry: ENTRY, message: 'm', fetch: gh.fetch }), /одновременно/);
+  const bad = fakeGithub([[401, {}]]);
+  await assert.rejects(saveOzonPrice({ token: 'T', entry: ENTRY, message: 'm', fetch: bad.fetch }), /токен/);
+});
