@@ -11,7 +11,10 @@
   `prices.offers.count`. Параметр `query` поиск НЕ фильтрует — фильтруйте по `full_name` сами.
 - Предложения по карточке: `GET https://shop.api.onliner.by/products/<key>/positions?town=all` →
   `positions.primary[]` (`shop_id`, `position_price.amount`, `shipping.term`), имена магазинов —
-  `shops[<shop_id>].title`. Нет предложений → пустой `primary`.
+  `shops[<shop_id>].title`. Нет предложений → пустой `primary`; но (проверено 16.12.2026) у карточки
+  без предложений `positions` отвечает **404** `{"message":"Not Found"}` — как и на несуществующий ключ.
+  Различаем по `GET https://catalog.onliner.by/sdapi/catalog.api/products/<key>`: 200 — карточка есть, предложений
+  нет; 404 — ключа нет. `shipping` у позиции бывает `null`.
 - Ссылка для людей: `https://catalog.onliner.by/foodfordog/<производитель>/<key>#prices`.
 - Магазины, встреченные по нашим кормам: Лепшы сябар, 21vek, Lix, Интеллект, Профсотрудничество
   (= импортёр kormbosch.by), Golden, ZolotayaAkula, AMD, ГиперЗОО, TIG-shop, Prozakaz, time-shop.

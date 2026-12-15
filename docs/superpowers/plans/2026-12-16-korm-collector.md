@@ -190,8 +190,8 @@ def test_pause_between_same_host_requests():
 - Consumes: `Http`, `Offer`, `SourceRef`, `SourceError`.
 - Produces: `OnlinerFetcher(http: Http)`, `.fetch(ref, slot, now) -> list[Offer]`: запрос `https://shop.api.onliner.by/products/{ref.key}/positions?town=all`; на каждую позицию из `positions.primary` — `Offer(site="onliner", shop=shops[shop_id].title, price=money(position_price.amount), in_stock=True, url=f"https://catalog.onliner.by/foodfordog/{ref.maker}/{ref.key}#prices", note=shipping.term or None)`. Нет `positions` → `changed`; пустой `primary` → `[]`.
 
-- [ ] **Step 1: Сохранить живые ответы:** `curl -s "https://shop.api.onliner.by/products/adult_lambrice15/positions?town=all" -o tests/fixtures/onliner/positions_adult_lambrice15.json`; для пустого — карточку без предложений (`adult_lambrice1`).
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 1: Сохранить живые ответы:** `curl -s "https://shop.api.onliner.by/products/adult_lambrice15/positions?town=all" -o tests/fixtures/onliner/positions_adult_lambrice15.json`; для пустого — карточку без предложений (`adult_lambrice1`).
+- [x] **Step 2: Write the failing tests**
 
 ```python
 def test_offers_from_positions():
@@ -203,8 +203,8 @@ def test_empty_primary_gives_no_offers(): ...
 def test_missing_positions_is_changed(): ...
 ```
 
-- [ ] **Step 3: Run — FAIL**  - [ ] **Step 4: Implement**  - [ ] **Step 5: Run — PASS**
-- [ ] **Step 6: Commit** `git commit -m "площадка Onliner"`
+- [x] **Step 3: Run — FAIL**  - [x] **Step 4: Implement**  - [x] **Step 5: Run — PASS**
+- [x] **Step 6: Commit** `git commit -m "площадка Onliner"`
 
 ### Task 5: Lix и AMD
 
