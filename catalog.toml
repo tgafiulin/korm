@@ -1,0 +1,286 @@
+# Каталог кормов приюта: линия → вкус → вес → карточки площадок.
+# Правится руками. После правки проверьте: .venv\Scripts\python -m pytest
+#
+# Площадки и обязательные поля карточки:
+#   onliner     key = "<ключ карточки в каталоге Onliner>"  (maker = "royalcanin" для Royal Canin)
+#   lix, amd    url = "<страница товара>"
+#   kormbosch   url = "<страница товара>", option = "<подпись варианта на сайте, например 15 кг>"
+#   zoobazar    url = "<страница товара>", query = "<начало названия товара на сайте>"
+#   wildberries id = <номер карточки>
+#   ozon        url = "<карточка ozon.by>"  (цену даёт только закладка)
+#
+# Набор (несколько мешков): label = "3 × 15 кг", set = true — в «лучшей цене» не участвует.
+# Корм конкретной собаки: dog = "Дюка" (родительный падеж — «для Дюка»).
+
+# ───────────────────────── Bosch Adult ─────────────────────────
+[[line]]
+id = "bosch-adult"
+title = "Bosch Adult"
+note = "Adult Lamb & Rice (Ягнёнок и рис), для взрослых собак всех пород"
+
+  [[line.flavor]]
+  id = "lamb-rice"
+  name = "Ягнёнок и рис"
+  en = "Adult Lamb & Rice"
+
+    [[line.flavor.weight]]
+    kg = 3
+    sources = [
+      { site = "onliner", key = "adult_lambrice3" },
+      { site = "lix", url = "https://lix.by/catalog/korma-dlja-sobak/bosch-adult-lamb-rice-yagnenok-s-risom-3-kg/" },
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/", option = "3 кг" },
+      { site = "wildberries", id = 212001997 },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 6
+    sources = [
+      { site = "wildberries", id = 563949667 },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 15
+    sources = [
+      { site = "onliner", key = "adult_lambrice15" },
+      { site = "lix", url = "https://lix.by/catalog/korma-dlja-sobak/bosch-adult-lamb-rice-yagnenok-s-risom-15-kg/" },
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/", option = "15 кг" },
+      { site = "wildberries", id = 1479184869 },
+      { site = "zoobazar", url = "https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_bosch_dlya_vzroslykh_sobak_s_yagnenkom_i_risom_adult_lamb_rice_15_kg/", query = "Корм Bosch для взрослых собак, с ягненком и рисом" },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 18
+    label = "15 + 3 кг"
+    set = true
+    sources = [
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/", option = "15 кг+ 3 кг" },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 30
+    label = "2 × 15 кг"
+    set = true
+    sources = [
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/", option = "15 кг+15кг" },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 45
+    label = "3 × 15 кг"
+    set = true
+    sources = [
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/", option = "15кг х 3 шт" },
+    ]
+
+# ───────────────────────── Bosch Light ─────────────────────────
+[[line]]
+id = "bosch-light"
+title = "Bosch Light"
+note = "для собак, склонных к полноте"
+
+  [[line.flavor]]
+  id = "light"
+  name = "Light"
+  en = "Light"
+
+    [[line.flavor.weight]]
+    kg = 2.5
+    sources = [
+      { site = "onliner", key = "bosch_light_2500" },
+      { site = "wildberries", id = 1479184874 },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 12.5
+    sources = [
+      { site = "onliner", key = "bosch_light_1250" },
+      { site = "wildberries", id = 1479185054 },
+    ]
+
+# ───────────────────────── Bosch Senior ─────────────────────────
+[[line]]
+id = "bosch-senior"
+title = "Bosch Senior"
+note = "для пожилых собак всех пород, от 7 лет"
+
+  [[line.flavor]]
+  id = "senior"
+  name = "Senior"
+  en = "Senior"
+
+    [[line.flavor.weight]]
+    kg = 12.5
+    sources = [
+      { site = "onliner", key = "senior_12500" },
+      { site = "lix", url = "https://lix.by/catalog/korma-dlja-sobak/bosch-senior-12-5-kg-senior/" },
+      { site = "amd", url = "https://www.amd.by/korma-dlya-sobak/bosch-senior-12-5-kg-senior/" },
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_senior_dlya_pozhilykh_sobak/", option = "12,5 кг" },
+      { site = "wildberries", id = 1479185025 },
+    ]
+
+# ───────────────────────── Bosch Junior ─────────────────────────
+[[line]]
+id = "bosch-junior"
+title = "Bosch Junior"
+note = "Junior Lamb & Rice (Ягнёнок и рис), для щенков до 12 месяцев"
+
+  [[line.flavor]]
+  id = "lamb-rice"
+  name = "Ягнёнок и рис"
+  en = "Junior Lamb & Rice"
+
+    [[line.flavor.weight]]
+    kg = 3
+    sources = [
+      { site = "onliner", key = "junior_lambrice3" },
+      { site = "lix", url = "https://lix.by/catalog/korma-dlja-sobak/bosch-junior-lamb-rice-3-kg-yunior-yagnenok-s-risom/" },
+      { site = "amd", url = "https://www.amd.by/korma-dlya-sobak/bosch-junior-lamb---rice-3-kg-yunior-yagnenok-s-risom/" },
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov/", option = "3 кг" },
+      { site = "wildberries", id = 211783717 },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 15
+    sources = [
+      { site = "onliner", key = "junior_lambric15" },
+      { site = "lix", url = "https://lix.by/catalog/korma-dlja-sobak/bosch-junior-lamb-rice-15-kg-yunior-yagnenok-s-risom/" },
+      { site = "amd", url = "https://www.amd.by/korma-dlya-sobak/bosch-junior-lamb---rice-15-kg-yunior-yagnenok-s-risom/" },
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov/", option = "15 кг" },
+      { site = "wildberries", id = 211786501 },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 45
+    label = "3 × 15 кг"
+    set = true
+    sources = [
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov/", option = "15кг х 3 шт" },
+    ]
+
+# ───────────────────── Для конкретных собак ─────────────────────
+
+[[line]]
+id = "bosch-sensitive"
+title = "Bosch Sensitive"
+dog = "Дюка"
+note = "Sensitive Lamb & Rice (Ягнёнок и рис), для чувствительного пищеварения"
+
+  [[line.flavor]]
+  id = "lamb-rice"
+  name = "Ягнёнок и рис"
+  en = "Sensitive Lamb & Rice"
+
+    [[line.flavor.weight]]
+    kg = 3
+    sources = [
+      { site = "onliner", key = "sensitive_lamb_3" },
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/", option = "3 кг" },
+      { site = "wildberries", id = 211827413 },
+      { site = "zoobazar", url = "https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_bosch_dlya_vzroslykh_sobak_s_chuvstvitelnym_pishchevareniem_s_yagnyenkom_i_risom_sensitive_with_2/", query = "Корм Bosch для взрослых собак с чувствительным пищеварением" },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 15
+    sources = [
+      { site = "onliner", key = "sensitive_lamb15" },
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/", option = "15 кг" },
+      { site = "wildberries", id = 211828921 },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 18
+    label = "15 + 3 кг"
+    set = true
+    sources = [
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/", option = "15 кг+ 3 кг" },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 45
+    label = "3 × 15 кг"
+    set = true
+    sources = [
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/", option = "15кг х 3 шт" },
+    ]
+
+[[line]]
+id = "rc-mini-digestive"
+title = "Royal Canin Mini Digestive Care"
+dog = "Барби"
+note = "для мелких собак с чувствительным пищеварением"
+
+  [[line.flavor]]
+  id = "mini-digestive"
+  name = "Mini Digestive Care"
+  en = ""
+
+    [[line.flavor.weight]]
+    kg = 1
+    sources = [
+      { site = "onliner", key = "minidigestivec1", maker = "royalcanin" },
+      { site = "wildberries", id = 2206842284 },
+      { site = "zoobazar", url = "https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_royal_canin_mini_digestive_care_dlya_vzroslykh_i_stareyushchikh_sobak_melkikh_razmerov_s_chuvst/", query = "Корм Royal Canin Mini Digestive Care" },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 3
+    sources = [
+      { site = "onliner", key = "minidigestivec3", maker = "royalcanin" },
+      { site = "wildberries", id = 2206930496 },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 8
+    sources = [
+      { site = "onliner", key = "minidigestivec8", maker = "royalcanin" },
+      { site = "wildberries", id = 2229373135 },
+    ]
+
+[[line]]
+id = "rc-medium-digestive"
+title = "Royal Canin Medium Digestive Care"
+dog = "Тома"
+note = "для средних собак с чувствительным пищеварением"
+
+  [[line.flavor]]
+  id = "medium-digestive"
+  name = "Medium Digestive Care"
+  en = ""
+
+    [[line.flavor.weight]]
+    kg = 3
+    sources = [
+      { site = "onliner", key = "mediumdigc3", maker = "royalcanin" },
+      { site = "wildberries", id = 327482290 },
+    ]
+
+[[line]]
+id = "rc-renal"
+title = "Royal Canin Renal"
+dog = "Тумана"
+note = "ветеринарная диета при болезни почек"
+
+  [[line.flavor]]
+  id = "renal"
+  name = "Renal"
+  en = "Renal Canine (RF14)"
+
+    [[line.flavor.weight]]
+    kg = 2
+    sources = [
+      { site = "onliner", key = "roycanrf162", maker = "royalcanin" },
+      { site = "wildberries", id = 188683378 },
+      { site = "zoobazar", url = "https://zoobazar.by/catalog/sobaki/veterinarnye_korma/sukhie/korm_royal_canin_renal_dieticheskiy_dlya_vzroslykh_sobak_dlya_podderzhaniya_funktsii_pochek_pri_ostr_1/", query = "Корм Royal Canin Renal диетический для взрослых собак" },
+    ]
+
+  [[line.flavor]]
+  id = "renal-select"
+  name = "Renal Select"
+  en = "Renal Select Canine"
+
+    [[line.flavor.weight]]
+    kg = 2
+    sources = [
+      { site = "onliner", key = "royarenalselectc", maker = "royalcanin" },
+      { site = "wildberries", id = 192939011 },
+    ]

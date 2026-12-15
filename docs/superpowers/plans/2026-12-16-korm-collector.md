@@ -79,7 +79,7 @@ README.md                      «Первая настройка», «Как д�
   - `catalog_to_json(c: Catalog) -> dict` (линии, вкусы, веса со `slot`, `kg` строкой, `label`, `set`, и у источников `ozon` — `url`).
 - Сайты: `onliner` (нужен `key`), `lix`/`amd`/`kormbosch` (нужен `url`; `kormbosch` ещё `option`), `zoobazar` (`url` и `query`), `wildberries` (`id`), `ozon` (`url`).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_money_rounds_half_up():
@@ -119,10 +119,10 @@ def test_catalog_to_json_has_slots_and_string_kg():
     assert w["slot"] == "bosch-adult/lamb-rice/15" and w["kg"] == "15"
 ```
 
-- [ ] **Step 2: Run tests — FAIL** (`pytest tests/test_money.py tests/test_catalog.py -v`, модулей нет)
-- [ ] **Step 3: Implement** `money.py`, `catalog.py` (`tomllib`; ошибки — `CatalogError` с путём «линия/вкус/вес»); `pyproject.toml` с `[project.scripts] korm = "korm.cli:main"` и зависимостями `httpx`, `beautifulsoup4`, `playwright`, `tzdata`, dev — `pytest`.
-- [ ] **Step 4: Run tests — PASS**
-- [ ] **Step 5: Commit** `git add pyproject.toml .gitignore src tests && git commit -m "каркас: деньги и каталог"`
+- [x] **Step 2: Run tests — FAIL** (`pytest tests/test_money.py tests/test_catalog.py -v`, модулей нет)
+- [x] **Step 3: Implement** `money.py`, `catalog.py` (`tomllib`; ошибки — `CatalogError` с путём «линия/вкус/вес»); `pyproject.toml` с `[project.scripts] korm = "korm.cli:main"` и зависимостями `httpx`, `beautifulsoup4`, `playwright`, `tzdata`, dev — `pytest`.
+- [x] **Step 4: Run tests — PASS**
+- [x] **Step 5: Commit** `git add pyproject.toml .gitignore src tests && git commit -m "каркас: деньги и каталог"`
 
 ### Task 2: Начальный `catalog.toml`
 
