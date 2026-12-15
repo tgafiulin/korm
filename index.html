@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Где дешевле корм для приюта</title>
+<meta name="claude:search" content="Страница сравнения цен на сухой корм для собак в магазинах Минска для помощи приюту. Корма сгруппированы по линейке, вкусу и весу упаковки, с лучшей ценой за килограмм и ценами за пачку по магазинам. Похоже на прайс-агрегатор или сравнение цен.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1220);--ink:light-dark(#14181f,#eef1f7);--mute:light-dark(#5b6472,#9aa4b6);--line:light-dark(#e3e7ee,#232b3d);--band:light-dark(#1e3a8a,#16275c);--acc:#ffc21a;--card:light-dark(#f6f8fb,#141b2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:34px 0 30px}
+header h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+header p{margin:10px 0 0;color:#cfd8f3;max-width:60ch}
+.best{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+.best div{background:#ffffff14;border-radius:12px;padding:12px 16px;flex:1 1 200px}
+.best b{display:block;font:700 28px/1.1 Rubik,sans-serif;color:var(--acc)}
+.best span{font-size:14px;color:#dfe6fa}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Где дешевле корм для приюта</h1>
+    <p>Bosch для взрослых собак, щенков и пожилых. Лучшая цена за килограмм по каждой линейке и вкусу, а внутри — цены за пачку по магазинам Минска.</p>
+    <div class="best" id="best"></div>
+  </div>
+</header>
+
+<style>
+main{padding:26px 0 40px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bar small{color:var(--mute)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details.line{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+details.line>summary{background:var(--card);padding:16px 18px}
+summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary h2{font-size:24px}
+summary h3{font-size:18px;font-weight:500}
+summary .n::before{content:"▸ ";color:var(--mute)}
+details[open]>summary .n::before{content:"▾ "}
+.kg{font-weight:600;white-space:nowrap}
+.kg em{font-style:normal;background:var(--acc);color:#14181f;border-radius:6px;padding:2px 8px}
+.kg small{font-weight:400;color:var(--mute);margin-left:6px}
+details.fl{border-top:1px solid var(--line)}
+details.fl>summary{padding:13px 18px 13px 30px}
+.ws{padding:0 18px 14px 30px;display:grid;gap:10px}
+.w{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}
+.w>b{font-family:Rubik,sans-serif;font-size:17px;padding-top:6px}
+.w>b small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mute)}
+.w.set{border-top:1px dashed var(--line);padding-top:10px}
+.shops{display:flex;flex-wrap:wrap;gap:8px}
+.s{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.3;color:inherit;text-decoration:none;min-height:44px}
+.s:hover{border-color:var(--ink)}
+.s:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.s strong{display:block;font-size:16px}
+.s.top{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.s i{font-style:normal;color:var(--mute);font-size:12.5px}
+.none{color:var(--mute);font-size:14px;padding-top:6px}
+.note{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+.note p{margin:6px 0}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <small id="snap"></small>
+    <button id="tog" type="button">Раскрыть всё</button>
+  </div>
+  <div id="tree"></div>
+  <div class="note">
+    <p><b>Как считать.</b> На уровне линейки и вкуса — лучшая цена за килограмм при покупке одного мешка (наборы в это сравнение не входят). Внутри веса — цена за пачку по магазинам, лучшая подсвечена. Доставка не учитывается: корм забирают самовывозом.</p>
+    <p><b>Наборы.</b> Импортёр Bosch в Беларуси (kormbosch.by, ООО «Профсотрудничество») продаёт наборы из нескольких мешков дешевле за килограмм — выгодно, если скидываться вместе. Самовывоз из их магазинов в Минске; сайт обещает дополнительную скидку при самовывозе.</p>
+    <p><b>Откуда цены.</b> Концепт: снимок 15 декабря 2026, цены из каталога Onliner и с сайтов Lix, AMD и kormbosch.by. Каждая цена — ссылка: на страницу товара в магазине или на страницу предложений в каталоге Onliner. Там собраны все магазины с этим кормом, и заказать можно у любого из них (продаёт сам магазин, Onliner — площадка). Ежедневное автоматическое обновление — следующий этап; перед покупкой проверьте цену.</p>
+  </div>
+</main>
+
+<script>
+{
+const SNAP='Цены на 15.12.2026, вечер';
+const KB=s=>'https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/'+s+'/', IMP='kormbosch.by (импортёр)';
+const O=k=>'https://catalog.onliner.by/foodfordog/boschpet/'+k+'#prices', LX=s=>'https://lix.by/catalog/korma-dlja-sobak/'+s+'/', AM=s=>'https://www.amd.by/korma-dlya-sobak/'+s+'/';
+// [магазин, цена за пачку, ссылка, пометка]
+const D=[
+ {line:'Bosch Adult',note:'для взрослых собак всех пород',fl:[
+  {n:'Птица и просо',en:'Poultry & Millet (в магазинах также Poultry & Spelt)',w:[
+   {kg:3,o:[['Лепшы сябар',56.00,O('adult_poultry_3')],['Lix',56.00,LX('bosch-adult-poultry-spelt-ptica-s-proso-3-kg')],['Интеллект',56.00,O('adult_poultry_3'),'под заказ'],[IMP,56.00,KB('bosch_adult_s_ptitsey_i_proso')],['21vek',56.09,O('adult_poultry_3')],['AMD',60.79,AM('bosch-adult-poultry---spelt-ptica-s-proso-3-kg')]]},
+   {kg:15,o:[['Лепшы сябар',187.10,O('adult_poultry_15')],['21vek',187.40,O('boscpetfoodadult'),'под заказ'],['Prozakaz',187.40,O('boscpetfoodadult')],['time-shop',187.40,O('boscpetfoodadult')]]}]},
+  {n:'Ягнёнок и рис',en:'Lamb & Rice',w:[
+   {kg:3,o:[['Лепшы сябар',48.00,O('adult_lambrice3')],['Lix',48.00,LX('bosch-adult-lamb-rice-yagnenok-s-risom-3-kg')],['Интеллект',48.00,O('adult_lambrice3')],[IMP,48.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')],['21vek',48.07,O('adult_lambrice3')],['ZolotayaAkula',49.48,O('adult_lambrice3')]]},
+   {kg:15,o:[['Лепшы сябар',196.00,O('adult_lambrice15')],[IMP,198.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')],['ZolotayaAkula',232.00,O('adult_lambrice15')]]},
+   {kg:18,label:'15 + 3 кг',set:1,o:[[IMP,240.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')]]},
+   {kg:30,label:'2 × 15 кг',set:1,o:[[IMP,372.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')]]},
+   {kg:45,label:'3 × 15 кг',set:1,o:[[IMP,507.00,KB('bosch_adult_bosh_edalt_s_yagnenkom_i_risom')]]}]},
+  {n:'Рыба и картофель',en:'Fish & Potato',w:[
+   {kg:3,o:[['Лепшы сябар',48.20,O('boadfp3')],['Lix',48.20,LX('bosch-adult-fish-potato-3-kg-edalt-ryba-s-kartofelem')],['Интеллект',48.20,O('boadfp3'),'под заказ'],[IMP,48.20,KB('bosch_adult_s_ryboy_i_kartofelem')],['21vek',48.28,O('boadfp3')]]},
+   {kg:15,o:[['Лепшы сябар',206.00,O('boadfp15')],['Lix',206.00,LX('bosch-adult-fish-potato-15-kg-edalt-ryba-s-kartofelem')],['Интеллект',206.00,O('boadfp15'),'под заказ'],[IMP,206.00,KB('bosch_adult_s_ryboy_i_kartofelem')],['21vek',206.31,O('boadfp15')],['AMD',212.01,AM('bosch-adult-fish---potato-15-kg-edalt-ryba-s-kartofelem')]]},
+   {kg:18,label:'15 + 3 кг',set:1,o:[[IMP,240.00,KB('bosch_adult_s_ryboy_i_kartofelem')]]},
+   {kg:30,label:'2 × 15 кг',set:1,o:[[IMP,358.00,KB('bosch_adult_s_ryboy_i_kartofelem')]]},
+   {kg:45,label:'3 × 15 кг',set:1,o:[[IMP,507.00,KB('bosch_adult_s_ryboy_i_kartofelem')]]}]},
+  {n:'Лосось и картофель',en:'Salmon & Potato',w:[
+   {kg:3,o:[['Лепшы сябар',58.60,O('adult_fish_pot_3')],['Lix',58.60,O('adult_fish_pot_3')],['Интеллект',58.60,O('adult_fish_pot_3'),'под заказ'],[IMP,58.60,KB('bosch_adult_s_lososem_i_kartofelem')],['21vek',58.68,O('adult_fish_pot_3')],['AMD',63.59,AM('bosch-adult-salmon---potato-losos-s-kartofelem-3-kg')]]},
+   {kg:15,o:[['Лепшы сябар',222.60,O('adult_fish_pot15')],['Lix',222.60,O('adult_fish_pot15')],['Интеллект',222.60,O('adult_fish_pot15'),'под заказ'],[IMP,222.60,KB('bosch_adult_s_lososem_i_kartofelem')],['21vek',222.94,O('adult_fish_pot15')],['AMD',227.02,AM('bosch-adult-salmon---potato-losos-s-kartofelem-15-kg')]]},
+   {kg:18,label:'15 + 3 кг',set:1,o:[[IMP,240.00,KB('bosch_adult_s_lososem_i_kartofelem')]]},
+   {kg:30,label:'2 × 15 кг',set:1,o:[[IMP,395.80,KB('bosch_adult_s_lososem_i_kartofelem')]]},
+   {kg:45,label:'3 × 15 кг',set:1,o:[[IMP,556.50,KB('bosch_adult_s_lososem_i_kartofelem')]]}]},
+  {n:'Утка и рис',en:'Duck & Rice',w:[
+   {kg:3,o:[['Лепшы сябар',55.30,O('807800152')]]},
+   {kg:15,o:[['21vek',229.00,O('80780015')],['Lix',229.00,LX('bosch-hpc-adult-duck-rice-utka-s-risom-15-kg')],['Интеллект',229.00,O('80780015')],['Лепшы сябар',229.40,O('80780015')],['time-shop',230.44,O('80780015')],['Prozakaz',261.86,O('80780015')]]}]}
+ ]},
+ {line:'Bosch Senior',note:'для пожилых собак всех пород, от 7 лет',fl:[
+  {n:'Senior',en:'Senior',w:[
+   {kg:12.5,o:[['Лепшы сябар',173.10,O('senior_12500')],['Lix',175.12,LX('bosch-senior-12-5-kg-senior')],['Интеллект',176.61,O('senior_12500'),'под заказ'],['21vek',179.18,O('senior_12500')],['AMD',184.12,AM('bosch-senior-12-5-kg-senior')]]}]}
+ ]},
+ {line:'Bosch Junior',note:'для щенков до 12 месяцев',fl:[
+  {n:'Ягнёнок и рис',en:'Junior Lamb & Rice',w:[
+   {kg:3,o:[['Lix',59.35,'https://lix.by/catalog/korma-dlja-sobak/bosch-junior-lamb-rice-3-kg-yunior-yagnenok-s-risom/'],['Интеллект',59.35,O('junior_lambrice3')],['Лепшы сябар',59.40,O('junior_lambrice3')],[IMP,59.40,KB('bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov')],['21vek',59.50,O('junior_lambrice3')],['AMD',64.48,AM('bosch-junior-lamb---rice-3-kg-yunior-yagnenok-s-risom')]]},
+   {kg:15,o:[['Лепшы сябар',256.20,O('junior_lambric15')],['Lix',256.20,'https://lix.by/catalog/korma-dlja-sobak/bosch-junior-lamb-rice-15-kg-yunior-yagnenok-s-risom/'],['Интеллект',256.20,O('junior_lambric15'),'под заказ'],[IMP,256.20,KB('bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov')],['21vek',256.60,O('junior_lambric15')],['AMD',261.29,AM('bosch-junior-lamb---rice-15-kg-yunior-yagnenok-s-risom')]]},
+   {kg:45,label:'3 × 15 кг',set:1,o:[[IMP,723.60,KB('bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov')]]}]}
+ ]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rub=v=>v.toFixed(2).replace('.',',');
+const kgs=v=>String(v).replace('.',',');
+const lab=w=>w.label||kgs(w.kg)+' кг';
+// best per-kg for a set of weights
+const bestKg=ws=>{let b=null;for(const w of ws){if(w.set)continue;for(const o of w.o){const p=o[1]/w.kg;if(!b||p<b.p)b={p,kg:w.kg,lb:lab(w),shop:o[0]};}}return b};
+// предложения с Onliner сворачиваем в одну плашку на каждую страницу каталога
+const plural=n=>n%10==1&&n%100!=11?'магазин':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'магазина':'магазинов';
+for(const L of D)for(const f of L.fl)for(const w of f.w){const g={},rest=[];for(const o of w.o){if(/onliner/.test(o[2])){(g[o[2]]=g[o[2]]||[]).push(o)}else rest.push(o)}
+ for(const u in g){const a=g[u];const m=Math.min(...a.map(o=>o[1]));rest.push(['Onliner',m,u,a.length>1?'от, '+a.length+' '+plural(a.length):a[0][0]])}w.o=rest;}
+for(const L of D){for(const f of L.fl){f.b=bestKg(f.w);for(const w of f.w)w.o.sort((a,b)=>a[1]-b[1]);}
+ L.fl.sort((a,b)=>(a.b?a.b.p:1e9)-(b.b?b.b.p:1e9));L.b=L.fl.map(f=>f.b&&{...f.b,n:f.n}).filter(Boolean).sort((a,b)=>a.p-b.p)[0];}
+D.sort((a,b)=>a.b.p-b.b.p);
+const kgTag=(b,extra)=>b?`<span class="kg"><em>${rub(b.p)} р/кг</em><small>${esc(extra)}</small></span>`:'<span class="kg"><small>нет предложений</small></span>';
+document.getElementById('snap').textContent=SNAP;
+document.getElementById('best').innerHTML=D.map(L=>`<div><span>${esc(L.line)}</span><b>${rub(L.b.p)} р/кг</b><span>${esc(L.b.n)}, ${esc(L.b.lb)} · ${esc(L.b.shop)}</span></div>`).join('');
+document.getElementById('tree').innerHTML=D.map((L,i)=>`
+<details class="line"${i===0?' open':''}><summary><span class="n"><h2 style="display:inline">${esc(L.line)}</h2></span>${kgTag(L.b,L.b.n+', '+L.b.lb)}<span style="flex-basis:100%;color:var(--mute);font-size:14px">${esc(L.note)}</span></summary>
+${L.fl.map((f,j)=>`<details class="fl"${i===0&&j===0?' open':''}><summary><span class="n"><h3 style="display:inline">${esc(f.n)}</h3> <small style="color:var(--mute)">${esc(f.en)}</small></span>${kgTag(f.b,f.b?f.b.lb+' · '+f.b.shop:'')}</summary>
+<div class="ws">${f.w.map(w=>`<div class="w${w.set?' set':''}"><b>${esc(lab(w))}${w.set?'<small>набор</small>':''}</b>${w.o.length?`<div class="shops">${w.o.map((o,k)=>`<a class="s${!w.set&&o[1]===w.o[0][1]?' top':''}" href="${esc(o[2])}" target="_blank" rel="noopener"><strong>${o[0]==='Onliner'&&/^от/.test(o[3]||'')?'от ':''}${rub(o[1])} р</strong>${esc(o[0])} ↗${o[3]?` <i>· ${esc(o[3].replace(/^от, /,''))}</i>`:''}<br><i>${rub(o[1]/w.kg)} р/кг · ${/onliner/.test(o[2])?'через Onliner':'сайт магазина'}</i></a>`).join('')}</div>`:'<div class="none">в снимке нет предложений</div>'}</div>`).join('')}</div></details>`).join('')}
+</details>`).join('');
+const tog=document.getElementById('tog');let open=false;
+tog.addEventListener('click',()=>{open=!open;document.querySelectorAll('#tree details').forEach(d=>d.open=open);tog.textContent=open?'Свернуть всё':'Раскрыть всё';});
+}
+</script>
+</body>
+</html>
