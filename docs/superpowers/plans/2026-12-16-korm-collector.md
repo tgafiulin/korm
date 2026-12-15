@@ -217,8 +217,8 @@ def test_missing_positions_is_changed(): ...
   - Lix: цена — `[itemprop=price]@content`; `"0"` или нет цены при «Нет в наличии» → `Offer(price=None, in_stock=False)`; нет ни цены, ни «Нет в наличии» → `changed`.
   - AMD: JSON-LD `offers.price` и `offers.availability` (`…/InStock` → в наличии); `OutOfStock` → `in_stock=False`, цена из JSON-LD сохраняется; нет JSON-LD → `changed`.
 
-- [ ] **Step 1: Сохранить страницы** (`curl -s -A "Mozilla/5.0" <url> -o …`): Lix — Junior 15 кг (в наличии) и Adult Lamb & Rice 15 кг (нет в наличии); AMD — Senior 12,5 кг (в наличии) и Adult Lamb & Rice 3 кг (нет).
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 1: Сохранить страницы** (`curl -s -A "Mozilla/5.0" <url> -o …`): Lix — Junior 15 кг (в наличии) и Adult Lamb & Rice 15 кг (нет в наличии); AMD — Senior 12,5 кг (в наличии) и Adult Lamb & Rice 3 кг (нет).
+- [x] **Step 2: Write the failing tests**
 
 ```python
 def test_lix_in_stock_price():  assert fetch("in_stock.html")[0].price == Decimal("256.20")
@@ -230,8 +230,8 @@ def test_amd_without_jsonld_is_changed(): ...
 ```
 (Цены в ассертах — те, что окажутся в сохранённых фикстурах.)
 
-- [ ] **Step 3: Run — FAIL**  - [ ] **Step 4: Implement**  - [ ] **Step 5: Run — PASS**
-- [ ] **Step 6: Commit** `git commit -m "площадки Lix и AMD"`
+- [x] **Step 3: Run — FAIL**  - [x] **Step 4: Implement**  - [x] **Step 5: Run — PASS**
+- [x] **Step 6: Commit** `git commit -m "площадки Lix и AMD"`
 
 ### Task 6: kormbosch.by
 
