@@ -242,8 +242,8 @@ def test_amd_without_jsonld_is_changed(): ...
 **Interfaces:**
 - Produces: `KormboschFetcher(http)`; `.fetch(ref, slot, now)` — загружает `ref.url`, разбирает блок «Опции товара» в список `(подпись, цена | None, в наличии)` и возвращает одно предложение для варианта с подписью `ref.option` (сравнение без пробелов и регистра; несколько вариантов с той же подписью в наличии → минимальная цена). `shop="kormbosch.by (импортёр)"`. Варианта нет на странице → `not_found`; нет блока «Опции товара» → `changed`.
 
-- [ ] **Step 1: Сохранить страницы** Adult Lamb & Rice (`bosch_adult_bosh_edalt_s_yagnenkom_i_risom`) и Light (`bosch_light_s_ponizhennym_soderzhaniem_zhira`, всё нет в наличии).
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 1: Сохранить страницы** Adult Lamb & Rice (`bosch_adult_bosh_edalt_s_yagnenkom_i_risom`) и Light (`bosch_light_s_ponizhennym_soderzhaniem_zhira`, всё нет в наличии).
+- [x] **Step 2: Write the failing tests**
 
 ```python
 @pytest.mark.parametrize("option, price", [("3 кг", "48.00"), ("15 кг", "198.00"), ("15кг х 3 шт", "507.00"), ("15 кг+15кг", "372.00")])
@@ -254,8 +254,8 @@ def test_unknown_option_is_not_found(): ...
 def test_no_options_block_is_changed(): ...
 ```
 
-- [ ] **Step 3: Run — FAIL**  - [ ] **Step 4: Implement**  - [ ] **Step 5: Run — PASS**
-- [ ] **Step 6: Commit** `git commit -m "площадка kormbosch.by"`
+- [x] **Step 3: Run — FAIL**  - [x] **Step 4: Implement**  - [x] **Step 5: Run — PASS**
+- [x] **Step 6: Commit** `git commit -m "площадка kormbosch.by"`
 
 ### Task 7: Zoobazar
 
