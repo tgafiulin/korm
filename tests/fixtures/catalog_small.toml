@@ -1,0 +1,32 @@
+[[line]]
+id = "bosch-adult"
+title = "Bosch Adult"
+note = "Adult Lamb & Rice (Ягнёнок и рис), для взрослых собак всех пород"
+
+  [[line.flavor]]
+  id = "lamb-rice"
+  name = "Ягнёнок и рис"
+  en = "Adult Lamb & Rice"
+
+    [[line.flavor.weight]]
+    kg = 3
+    sources = [
+      { site = "onliner", key = "adult_lambrice3" },
+      { site = "lix", url = "https://lix.by/catalog/korma-dlja-sobak/bosch-adult-lamb-rice-yagnenok-s-risom-3-kg/" },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 15
+    sources = [
+      { site = "onliner", key = "adult_lambrice15" },
+      { site = "wildberries", id = 1479184869 },
+      { site = "ozon", url = "https://ozon.by/product/bosch-adult-lamb-rice-15-kg-123456/" },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 45
+    label = "3 × 15 кг"
+    set = true
+    sources = [
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/", option = "15кг х 3 шт" },
+    ]
