@@ -19,6 +19,7 @@ def test_real_catalog_sets_and_royal_canin_maker():
     sets = {s for s, _, _, w in iter_slots(c) if w.is_set}
     assert sets == {
         "bosch-adult/lamb-rice/15 + 3 кг", "bosch-adult/lamb-rice/2 × 15 кг", "bosch-adult/lamb-rice/3 × 15 кг",
+        "bosch-senior/senior/5 × 2,5 кг",
         "bosch-junior/lamb-rice/3 × 15 кг",
         "bosch-sensitive/lamb-rice/15 + 3 кг", "bosch-sensitive/lamb-rice/3 × 15 кг",
     }

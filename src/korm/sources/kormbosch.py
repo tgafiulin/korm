@@ -1,7 +1,8 @@
 """kormbosch.by (импортёр Bosch): одна страница на товар, варианты веса и наборы внутри.
 
 Блок «Опции товара»: div.offer[data-offers-select-price] с подписью .amount и p.price
-(или «Нет в наличии»). Вариант выбирается по option из каталога (без пробелов и регистра).
+(или «Нет в наличии»). Вариант выбирается по option из каталога (без пробелов и регистра): это подпись варианта
+или конец его data-name (например «5шт по 2,5кг» — пачка, подписанная на сайте «12,5 кг»).
 
 Ловушка: подпись может повторяться. На странице Adult Lamb & Rice два варианта «15 кг» —
 мешок 15 кг и «3кг х 5 шт» (видно по data-name). Пачка из нескольких мешков (в подписи или
@@ -69,7 +70,8 @@ def _markers(*texts: str) -> set[str]:
 
 
 def _match(v: Variant, option: str) -> bool:
-    if norm(v.label) != norm(option):
+    # опция — подпись варианта («15 кг») или конец его data-name («5шт по 2,5кг»)
+    if norm(v.label) != norm(option) and not norm(v.name).endswith(norm(option)):
         return False
     # пачка/брак подходят только опции, которая сама их называет
     return _markers(v.label, v.name) <= _markers(option)

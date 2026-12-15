@@ -67,3 +67,17 @@ def test_no_options_block_is_changed(http_body):
     with pytest.raises(SourceError) as e:
         fetch(http_body, "15 кг", "<html><h1>Bosch</h1></html>")
     assert e.value.kind == "changed"
+
+
+SENIOR = (FIXTURES / "kormbosch" / "senior.html").read_text(encoding="utf-8")
+
+
+def test_senior_pack_of_five_is_not_a_12_5_bag(http_body):
+    # на сайте два варианта «12,5 кг»: мешок (нет в наличии) и «5шт по 2,5кг» за 178,90
+    o = fetch(http_body, "12,5 кг", SENIOR)[0]
+    assert o.in_stock is False and o.price is None
+
+
+def test_option_can_name_the_variant_by_data_name_tail(http_body):
+    o = fetch(http_body, "5шт по 2,5кг", SENIOR)[0]
+    assert o.in_stock and o.price == Decimal("178.90")

@@ -118,6 +118,15 @@ note = "для пожилых собак всех пород, от 7 лет"
       { site = "wildberries", id = 1479185025 },
     ]
 
+    # у импортёра под подписью «12,5 кг» продаётся и пачка из пяти мешков по 2,5 кг
+    [[line.flavor.weight]]
+    kg = 12.5
+    label = "5 × 2,5 кг"
+    set = true
+    sources = [
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_senior_dlya_pozhilykh_sobak/", option = "5шт по 2,5кг" },
+    ]
+
 # ───────────────────────── Bosch Junior ─────────────────────────
 [[line]]
 id = "bosch-junior"
