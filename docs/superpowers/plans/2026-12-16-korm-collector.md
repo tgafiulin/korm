@@ -284,8 +284,8 @@ def test_no_options_block_is_changed(): ...
   - `WildberriesFetcher(pages: PageGetter)`; `.fetch(ref, slot, now)` — карточка `https://www.wildberries.by/catalog/{ref.id}/detail.aspx`, ждёт до 20 с, пока на странице не появится цена (страница «Проверяем браузер» проходит сама); `shop="Wildberries"`, цена — основная цена карточки в BYN. Через 20 с всё ещё «Проверяем браузер» → `blocked`; «товар закончился»/«нет в наличии» → `in_stock=False`; нет цены → `changed`.
 - Разбор HTML — отдельная функция `parse_card(html: str) -> tuple[Decimal | None, bool]` (её и тестируем без браузера).
 
-- [ ] **Step 1: Сохранить HTML карточки** 1479184869 после загрузки (через `PlaywrightPages` вручную) и страницу проверки.
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 1: Сохранить HTML карточки** 1479184869 после загрузки (через `PlaywrightPages` вручную) и страницу проверки.
+- [x] **Step 2: Write the failing tests**
 
 ```python
 def test_parse_card_price(): assert parse_card(read("card_adult_15.html")) == (Decimal("227.70"), True)
@@ -293,8 +293,8 @@ def test_check_page_after_timeout_is_blocked(): ...   # фейковый PageGet
 def test_no_price_is_changed(): ...
 ```
 
-- [ ] **Step 3: Run — FAIL**  - [ ] **Step 4: Implement**  - [ ] **Step 5: Run — PASS**
-- [ ] **Step 6: Commit** `git commit -m "площадка Wildberries"`
+- [x] **Step 3: Run — FAIL**  - [x] **Step 4: Implement**  - [x] **Step 5: Run — PASS**
+- [x] **Step 6: Commit** `git commit -m "площадка Wildberries"`
 
 ### Task 9: Сбор и `prices.json`
 
