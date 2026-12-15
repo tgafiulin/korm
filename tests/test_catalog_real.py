@@ -19,7 +19,6 @@ def test_real_catalog_sets_and_royal_canin_maker():
     sets = {s for s, _, _, w in iter_slots(c) if w.is_set}
     assert sets == {
         "bosch-adult/lamb-rice/15 + 3 кг", "bosch-adult/lamb-rice/2 × 15 кг", "bosch-adult/lamb-rice/3 × 15 кг",
-        "bosch-senior/senior/5 × 2,5 кг",
         "bosch-junior/lamb-rice/3 × 15 кг",
         "bosch-sensitive/lamb-rice/15 + 3 кг", "bosch-sensitive/lamb-rice/3 × 15 кг",
     }
@@ -27,3 +26,9 @@ def test_real_catalog_sets_and_royal_canin_maker():
         for s in w.sources:
             if s.site == "onliner":
                 assert s.maker == ("royalcanin" if line.id.startswith("rc-") else "boschpet")
+
+
+def test_senior_has_2_5_and_12_5_bags_without_packs():
+    c = load_catalog(ROOT / "catalog.toml")
+    senior = [s for s, line, _, _ in iter_slots(c) if line.id == "bosch-senior"]
+    assert senior == ["bosch-senior/senior/2.5", "bosch-senior/senior/12.5"]

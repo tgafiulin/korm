@@ -199,3 +199,20 @@ def test_corrupt_previous_prices_does_not_stop_collection(tmp_repo):
     deps = make_deps()
     assert run(tmp_repo, False, deps) == 0
     assert deps.rec["fetchers"] == 1
+
+
+def test_suspicious_prices_go_to_log(tmp_repo, caplog):
+    deps = make_deps()
+    orig = deps.make_fetchers
+
+    class Cheap:
+        def fetch(self, ref, slot, now):
+            price = "1.00" if ref.site == "wildberries" else "10.00"
+            return [Offer(slot=slot, site=ref.site, shop=s, price=Decimal(price), in_stock=True,
+                          url=f"https://x/{s}", checked_at=now)
+                    for s in (["W"] if ref.site == "wildberries" else ["A", "B"])]
+
+    deps.make_fetchers = lambda: ({k: Cheap() for k in orig()[0]}, orig()[1])
+    with caplog.at_level(logging.INFO, logger="korm.test"):
+        run(tmp_repo, True, deps)
+    assert "подозрительно низкая цена" in caplog.text and "https://x/W" in caplog.text

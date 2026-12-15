@@ -12,7 +12,7 @@ from typing import Callable
 from zoneinfo import ZoneInfo
 
 from korm.catalog import CatalogError, catalog_to_json, load_catalog
-from korm.collect import collect
+from korm.collect import collect, suspicious_prices
 from korm.gitpub import PublishError
 from korm.prices import dump_prices, load_prices, write_json
 from korm.sources.base import Fetcher
@@ -120,6 +120,9 @@ def _run_locked(repo: Path, force: bool, deps: RunDeps) -> int:
             log.info("%s: %d %s, ok", site, st.offers, _plural_price(st.offers))
         else:
             log.info("%s: ошибка %s (новых цен: %d, прошлые оставлены с их датой)", site, st.error, st.offers)
+
+    for line in suspicious_prices(doc):
+        log.warning(line)
 
     write_json(repo / PRICES, dump_prices(doc))
     write_json(repo / CATALOG_JSON, catalog_to_json(catalog))

@@ -81,3 +81,8 @@ def test_senior_pack_of_five_is_not_a_12_5_bag(http_body):
 def test_option_can_name_the_variant_by_data_name_tail(http_body):
     o = fetch(http_body, "5шт по 2,5кг", SENIOR)[0]
     assert o.in_stock and o.price == Decimal("178.90")
+
+
+def test_senior_2_5_bag_not_confused_with_pack_of_2_5(http_body):
+    o = fetch(http_body, "2,5 кг", SENIOR)[0]
+    assert o.in_stock and o.price == Decimal("38.80")

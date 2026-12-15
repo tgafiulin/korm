@@ -133,3 +133,30 @@ def test_errors_are_logged_with_card(caplog):
     text = caplog.text
     assert "lix" in text and S3 in text and "blocked" in text
     assert "onliner" in text and "неожиданно" in text
+
+
+def _o(shop, price, slot=S3, in_stock=True, note=None):
+    return Offer(slot=slot, site="x", shop=shop, price=Decimal(price) if price else None, in_stock=in_stock,
+                 url=f"https://x/{shop}", checked_at=NOW, note=note)
+
+
+def test_suspicious_low_price_is_reported():
+    from korm.collect import suspicious_prices
+    doc = PricesDoc(collected_at=NOW, sites={}, offers=(
+        _o("A", "48.00"), _o("B", "47.90"), _o("C", "49.48"),
+        _o("Wildberries", "38.44", note="от, 5 предложений"),
+    ))
+    lines = suspicious_prices(doc)
+    assert len(lines) == 1
+    assert "Wildberries" in lines[0] and "38.44" in lines[0] and S3 in lines[0]
+    assert "48.00" in lines[0] and "https://x/Wildberries" in lines[0] and "от, 5 предложений" in lines[0]
+
+
+def test_normal_spread_and_thin_slots_are_not_suspicious():
+    from korm.collect import suspicious_prices
+    doc = PricesDoc(collected_at=NOW, sites={}, offers=(
+        _o("A", "48.00"), _o("B", "47.90"), _o("C", "42.00"),          # 42 ≥ 85% от 47.95
+        _o("Solo", "10.00", slot="s2"), _o("Other", "50.00", slot="s2"),  # меньше двух других — не судим
+        _o("Gone", None, in_stock=False), _o("Old", "1.00", in_stock=False),
+    ))
+    assert suspicious_prices(doc) == []

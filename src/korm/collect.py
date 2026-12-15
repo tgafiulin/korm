@@ -4,9 +4,11 @@ from __future__ import annotations
 import logging
 from dataclasses import replace
 from datetime import datetime
+from decimal import Decimal
 from typing import Mapping
 
 from korm.catalog import Catalog, iter_slots, people_url
+from korm.money import money_str
 from korm.prices import PricesDoc, SiteStatus
 from korm.sources.base import Fetcher, Offer, SourceError
 
@@ -45,3 +47,31 @@ def collect(catalog: Catalog, fetchers: Mapping[str, Fetcher], previous: PricesD
 
     sites = {s: SiteStatus(ok=ok[s], error=error[s], offers=count[s]) for s in ok}
     return PricesDoc(collected_at=now, sites=sites, offers=tuple(offers))
+
+
+SUSPICIOUS_RATIO = Decimal("0.85")
+
+
+def suspicious_prices(doc: PricesDoc, ratio: Decimal = SUSPICIOUS_RATIO) -> list[str]:
+    """Строки для журнала: цены в наличии ниже ratio × медианы остальных предложений того же веса.
+
+    Ничего не прячет — только просит владельца проверить глазами (например, «Все N предложений от X»
+    на Wildberries может оказаться другим товаром).
+    """
+    by_slot: dict[str, list[Offer]] = {}
+    for o in doc.offers:
+        if o.in_stock and o.price is not None:
+            by_slot.setdefault(o.slot, []).append(o)
+    lines = []
+    for slot, offers in by_slot.items():
+        for o in offers:
+            others = sorted(x.price for x in offers if x is not o)
+            if len(others) < 2:
+                continue
+            mid = len(others) // 2
+            median = others[mid] if len(others) % 2 else (others[mid - 1] + others[mid]) / 2
+            if o.price < median * ratio:
+                note = f", {o.note}" if o.note else ""
+                lines.append(f"подозрительно низкая цена: {slot} — {o.shop} {money_str(o.price)} BYN{note} "
+                             f"(у остальных обычно {money_str(median)}), проверьте: {o.url}")
+    return lines
