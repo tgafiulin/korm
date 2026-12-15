@@ -266,10 +266,10 @@ def test_no_options_block_is_changed(): ...
 **Interfaces:**
 - Produces: `ZoobazarFetcher(http)`; `.fetch(ref, slot, now)` — `GET https://zoobazar.by/local/ajax/search.php` с `id=11571, query=ref.query, limit=20, categories=0, fields=true`; элемент, у которого `"https://zoobazar.by" + url == ref.url`; `price` → `money`, `is_presence` → `in_stock`; `shop="Zoobazar"`. Элемента нет → `not_found`; нет `results.items` или `is_presence` не bool → `changed`.
 
-- [ ] **Step 1: Сохранить ответы** для `query="Корм Bosch для взрослых собак, с ягненком и рисом"` и пустой выдачи.
-- [ ] **Step 2: Write the failing tests** — цена 15 кг из фикстуры; `not_found` при чужом `url`; `changed` при `{"results": {}}`.
-- [ ] **Step 3: Run — FAIL**  - [ ] **Step 4: Implement**  - [ ] **Step 5: Run — PASS**
-- [ ] **Step 6: Commit** `git commit -m "площадка Zoobazar"`
+- [x] **Step 1: Сохранить ответы** для `query="Корм Bosch для взрослых собак, с ягненком и рисом"` и пустой выдачи.
+- [x] **Step 2: Write the failing tests** — цена 15 кг из фикстуры; `not_found` при чужом `url`; `changed` при `{"results": {}}`.
+- [x] **Step 3: Run — FAIL**  - [x] **Step 4: Implement**  - [x] **Step 5: Run — PASS**
+- [x] **Step 6: Commit** `git commit -m "площадка Zoobazar"`
 
 ### Task 8: Wildberries
 

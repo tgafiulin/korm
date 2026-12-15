@@ -61,6 +61,8 @@
 - `GET https://zoobazar.by/local/ajax/search.php?id=11571&query=<текст>&limit=20&categories=0&fields=true`
   → `results.items[]`: `name`, `url` (относительный), `price` (строка), `is_presence` (bool).
 - Поиск по-английски находит плохо; надёжнее начало русского названия. `/search/?q=` — 404.
+- Пустая выдача (16.12.2026) — `{"query":"","history":[]}` без `results`. Незнакомые слова поиск
+  выбрасывает («Корм Bosch кк ыыы» ищет просто «Bosch»), поэтому элемент выбираем строго по `url`.
 - Ловушка: «Royal Canin Renal Select Canine … для взрослых кошек 2кг» — название противоречит само
   себе, в каталог не добавлено.
 
