@@ -134,7 +134,7 @@ def test_catalog_to_json_has_slots_and_string_kg():
 - Consumes: `load_catalog`, `iter_slots` (Task 1).
 - Содержимое — все позиции и карточки текущей `index.html` (массив `D`): линии `bosch-adult`, `bosch-light`, `bosch-senior`, `bosch-junior`, `bosch-sensitive` (`dog = "Дюка"`), `rc-mini-digestive` (`dog = "Барби"`), `rc-medium-digestive` (`dog = "Тома"`), `rc-renal` (`dog = "Тумана"`, вкусы `renal`, `renal-select`). Onliner-ключи из функций `O(...)`/`RC(...)` (`maker = "royalcanin"` для Royal Canin), Lix/AMD/kormbosch/Zoobazar — полные адреса, Wildberries — `id`. kormbosch `option` — подпись варианта на сайте (`"3 кг"`, `"15 кг"`, `"15 кг+ 3 кг"`, `"15 кг+15кг"`, `"15кг х 3 шт"`). Zoobazar `query` — начало названия товара на сайте.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 def test_real_catalog_loads_and_has_all_lines():
@@ -146,10 +146,10 @@ def test_real_catalog_loads_and_has_all_lines():
     assert {l.dog for l in c.lines if l.dog} == {"Дюка", "Барби", "Тома", "Тумана"}
 ```
 
-- [ ] **Step 2: Run — FAIL** (файла нет)
-- [ ] **Step 3: Write `catalog.toml`** по `index.html`
-- [ ] **Step 4: Run — PASS**
-- [ ] **Step 5: Commit** `git add catalog.toml tests/test_catalog_real.py && git commit -m "каталог кормов приюта"`
+- [x] **Step 2: Run — FAIL** (файла нет)
+- [x] **Step 3: Write `catalog.toml`** по `index.html`
+- [x] **Step 4: Run — PASS**
+- [x] **Step 5: Commit** `git add catalog.toml tests/test_catalog_real.py && git commit -m "каталог кормов приюта"`
 
 ### Task 3: Предложение, ошибки площадок, HTTP
 
@@ -164,7 +164,7 @@ def test_real_catalog_loads_and_has_all_lines():
   - `class Fetcher(Protocol): def fetch(self, ref: SourceRef, slot: str, now: datetime) -> list[Offer]`
   - `class Http: __init__(self, client: httpx.Client | None = None, pause_s: float = 1.0, sleep=time.sleep)`; `get_text(url, params=None) -> str`; `get_json(url, params=None) -> Any`. 403/429/498 → `blocked`; 404 → `not_found`; иные ≥ 400, таймаут, сетевые ошибки → `network`; не-JSON в `get_json` → `changed`. Пауза `pause_s` между запросами к одному хосту. Заголовки — обычный User-Agent браузера, `Accept-Language: ru-BY,ru`.
 
-- [ ] **Step 1: Write the failing tests** (через `httpx.MockTransport`)
+- [x] **Step 1: Write the failing tests** (через `httpx.MockTransport`)
 
 ```python
 @pytest.mark.parametrize("status, kind", [(403, "blocked"), (429, "blocked"), (404, "not_found"), (500, "network")])
@@ -177,8 +177,8 @@ def test_pause_between_same_host_requests():
     assert slept == [1.0]
 ```
 
-- [ ] **Step 2: Run — FAIL**  - [ ] **Step 3: Implement**  - [ ] **Step 4: Run — PASS**
-- [ ] **Step 5: Commit** `git commit -m "площадки: общие типы и HTTP"` (с `git add` нужных путей)
+- [x] **Step 2: Run — FAIL**  - [x] **Step 3: Implement**  - [x] **Step 4: Run — PASS**
+- [x] **Step 5: Commit** `git commit -m "площадки: общие типы и HTTP"` (с `git add` нужных путей)
 
 ### Task 4: Onliner
 
