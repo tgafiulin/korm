@@ -3,14 +3,13 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from korm.catalog import SourceRef
+from korm.catalog import SourceRef, people_url
 from korm.money import money
 from korm.sources.base import Offer, SourceError
 from korm.sources.http import Http
 
 POSITIONS = "https://shop.api.onliner.by/products/{key}/positions"
 PRODUCT = "https://catalog.onliner.by/sdapi/catalog.api/products/{key}"
-PEOPLE_URL = "https://catalog.onliner.by/foodfordog/{maker}/{key}#prices"
 
 
 class OnlinerFetcher:
@@ -33,7 +32,7 @@ class OnlinerFetcher:
         if not isinstance(primary, list) or not isinstance(shops, dict):
             raise SourceError("changed", f"Onliner {ref.key}: нет positions.primary/shops")
 
-        url = PEOPLE_URL.format(maker=ref.maker, key=ref.key)
+        url = people_url(ref)
         offers = []
         for p in primary:
             try:

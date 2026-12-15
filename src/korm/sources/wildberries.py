@@ -17,11 +17,10 @@ from typing import Callable, Protocol
 
 from bs4 import BeautifulSoup
 
-from korm.catalog import SourceRef
+from korm.catalog import SourceRef, people_url
 from korm.money import money
 from korm.sources.base import Offer, SourceError
 
-CARD_URL = "https://www.wildberries.by/catalog/{id}/detail.aspx"
 TIMEOUT_S = 20
 BYN = re.compile(r"(\d[\d\s  ]*(?:[.,]\d{1,2})?)\s*BYN")
 OTHERS = re.compile(r"Все\s+(\d+)\s+предложени\w*\s+от\s+(\d[\d\s  ]*(?:[.,]\d{1,2})?)\s*BYN")
@@ -87,7 +86,7 @@ class WildberriesFetcher:
         self.pages = pages
 
     def fetch(self, ref: SourceRef, slot: str, now: datetime) -> list[Offer]:
-        url = CARD_URL.format(id=ref.id)
+        url = people_url(ref)
         html = self.pages.page_html(url, _ready, TIMEOUT_S)
         if is_check_page(html):
             raise SourceError("blocked", f"Wildberries: проверка браузера не прошла за {TIMEOUT_S} с")

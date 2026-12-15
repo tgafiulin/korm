@@ -309,7 +309,7 @@ def test_no_price_is_changed(): ...
   - `dump_prices(doc) -> dict` (цены строками, время ISO с +03:00), `load_prices(path: Path) -> PricesDoc | None` (нет файла → `None`), `write_json(path: Path, data: dict) -> None` (атомарно: временный файл + `os.replace`, UTF-8, `ensure_ascii=False`, отступ 1).
   - `collect(catalog, fetchers: Mapping[str, Fetcher], previous: PricesDoc | None, now: datetime) -> PricesDoc`: обходит все источники всех слотов, кроме `ozon`; площадки без фетчера пропускает. `SourceError` по источнику → прошлые предложения с тем же `slot`, `site` и `url` переносятся с `stale=True` и прежним `checked_at`; `sites[site].ok = False`, `error = kind` (первая ошибка площадки). Неожиданное исключение фетчера трактуется как `changed` и не прерывает сбор.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_collects_all_slots_with_fake_fetchers(): ...
@@ -326,8 +326,8 @@ def test_dump_and_load_round_trip(tmp_path):
 def test_prices_are_strings_in_json(): assert dump_prices(doc)["offers"][0]["price"] == "48.00"
 ```
 
-- [ ] **Step 2: Run — FAIL**  - [ ] **Step 3: Implement**  - [ ] **Step 4: Run — PASS**
-- [ ] **Step 5: Commit** `git commit -m "сбор цен и prices.json"`
+- [x] **Step 2: Run — FAIL**  - [x] **Step 3: Implement**  - [x] **Step 4: Run — PASS**
+- [x] **Step 5: Commit** `git commit -m "сбор цен и prices.json"`
 
 ### Task 10: Публикация, запуск, CLI, лог
 

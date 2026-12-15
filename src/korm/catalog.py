@@ -197,3 +197,12 @@ def catalog_to_json(c: Catalog) -> dict:
             for line in c.lines
         ]
     }
+
+
+def people_url(ref: SourceRef) -> str:
+    """Ссылка для людей, которую получают предложения этой карточки."""
+    if ref.site == "onliner":
+        return f"https://catalog.onliner.by/foodfordog/{ref.maker}/{ref.key}#prices"
+    if ref.site == "wildberries":
+        return f"https://www.wildberries.by/catalog/{ref.id}/detail.aspx"
+    return ref.url or ""
