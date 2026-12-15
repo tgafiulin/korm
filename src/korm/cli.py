@@ -13,6 +13,7 @@ from pathlib import Path
 from korm.catalog import SITES, SourceRef
 from korm.gitpub import publish
 from korm.runner import MINSK, RunDeps, is_online, make_fetchers, run
+from korm.task import TASK_NAME, TaskError, install_task, uninstall_task
 
 DEFAULT_REPO = Path(__file__).resolve().parents[2]
 
@@ -78,6 +79,38 @@ def _cmd_probe(args) -> int:
     return 0
 
 
+def is_windows() -> bool:
+    return sys.platform == "win32"
+
+
+def _cmd_install(args) -> int:
+    if not is_windows():
+        print("автозапуск — только для Windows")
+        return 2
+    repo = Path(args.repo).resolve() if args.repo else DEFAULT_REPO
+    pythonw = Path(sys.executable).with_name("pythonw.exe")
+    try:
+        install_task(repo, pythonw)
+    except TaskError as e:
+        print(f"не удалось создать задачу: {e}")
+        return 1
+    print(f"Готово: задача «{TASK_NAME}» запустит сбор через минуту после входа в Windows.")
+    return 0
+
+
+def _cmd_uninstall(args) -> int:
+    if not is_windows():
+        print("автозапуск — только для Windows")
+        return 2
+    try:
+        uninstall_task()
+    except TaskError as e:
+        print(f"не удалось удалить задачу: {e}")
+        return 1
+    print(f"Задача «{TASK_NAME}» удалена.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="korm", description="Цены на корм для приюта")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -87,12 +120,17 @@ def main(argv: list[str] | None = None) -> int:
     pr = sub.add_parser("probe", help="проверить одну карточку одной площадки")
     pr.add_argument("site")
     pr.add_argument("ref", help='карточка в JSON, например {"key": "adult_lambrice15"}')
+    it = sub.add_parser("install-task", help="включить автозапуск при входе в Windows")
+    it.add_argument("--repo", help="папка проекта (по умолчанию — эта)")
+    sub.add_parser("uninstall-task", help="выключить автозапуск")
     args = p.parse_args(argv)
     if args.cmd == "run":
         return _cmd_run(args)
     if args.cmd == "probe":
         return _cmd_probe(args)
-    return 2
+    if args.cmd == "install-task":
+        return _cmd_install(args)
+    return _cmd_uninstall(args)
 
 
 if __name__ == "__main__":
