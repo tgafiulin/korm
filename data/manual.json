@@ -20,6 +20,16 @@
     "cardPrice": null,
     "seller": "Хорошо и Вкусно",
     "checkedAt": "2026-12-16T00:24:47.044Z"
+   },
+   {
+    "slot": "bosch-adult/lamb-rice/3",
+    "productId": "1583740675",
+    "url": "https://ozon.by/product/korm-dlya-sobak-suhoy-bosch-adult-mit-lamm-reis-yagnenok-s-risom-3-kg-1583740675/",
+    "title": "Корм для собак сухой Bosch Adult mit Lamm & Reis ягненок с рисом 3 кг",
+    "price": "64.70",
+    "cardPrice": null,
+    "seller": "еврокормбел",
+    "checkedAt": "2026-12-16T00:32:22.158Z"
    }
   ],
   "bindings": [
@@ -29,6 +39,10 @@
    },
    {
     "productId": "5171441061",
+    "slot": "bosch-adult/lamb-rice/3"
+   },
+   {
+    "productId": "1583740675",
     "slot": "bosch-adult/lamb-rice/3"
    }
   ]
