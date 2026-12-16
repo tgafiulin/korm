@@ -103,6 +103,17 @@
     "seller": "Хорошо и Вкусно",
     "others": null,
     "checkedAt": "2026-12-16T20:27:20.882Z"
+   },
+   {
+    "slot": "bosch-sensitive/lamb-rice/3",
+    "productId": "5171445150",
+    "url": "https://ozon.by/product/bosch-korm-suhoy-dlya-vzroslyh-sobak-vseh-porod-gipoallergennyy-s-chuvstvitelnym-pishchevareniem-5171445150/",
+    "title": "BOSCH Корм сухой для взрослых собак всех пород гипоаллергенный, с чувствительным пищеварением Sensitive с ягнёнком и рисом, 3кг / Бош корм для собак мелких, средних, крупных пород супер премиум",
+    "price": "75.50",
+    "cardPrice": null,
+    "seller": "Хорошо и Вкусно",
+    "others": null,
+    "checkedAt": "2026-12-16T20:27:30.570Z"
    }
   ],
   "bindings": [
@@ -141,6 +152,10 @@
    {
     "productId": "5171442442",
     "slot": "bosch-sensitive/lamb-rice/15"
+   },
+   {
+    "productId": "5171445150",
+    "slot": "bosch-sensitive/lamb-rice/3"
    }
   ]
  }
