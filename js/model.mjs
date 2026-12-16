@@ -184,6 +184,12 @@ function bestOf(weights) {
   return best;
 }
 
+// подпись вкуса без повтора названия: «Renal» + «Renal Canine (RF14)» → «Canine (RF14)»
+function subOf(f) {
+  const en = f.en || '';
+  return f.name && en.startsWith(f.name + ' ') ? en.slice(f.name.length + 1) : en;
+}
+
 export function buildView(catalog, prices, manual, now) {
   if (!prices || !catalog) return { error: 'цены не загрузились', general: [], dogs: [], stale: false };
   now = now instanceof Date ? now : new Date(now);
@@ -225,11 +231,11 @@ export function buildView(catalog, prices, manual, now) {
     for (const f of flavors) if (f._b && (!lb || f._b._p < lb._p)) lb = { ...f._b, flavor: f.name };
     const pub = b => (b ? { perKg: money(b._p), label: b.label, shop: b.shop, flavor: b.flavor } : undefined);
     const fv = flavors.map(f => {
-      const out = { name: f.name, en: f.en, weights: f.weights };
+      const out = { name: f.name, en: f.en, sub: subOf(f), weights: f.weights };
       if (f._b) out.best = pub({ ...f._b, flavor: f.name });
       return out;
     });
-    const view = { title: line.title, note: line.note, dog: line.dog || null, flavors: fv };
+    const view = { id: line.id, title: line.title, note: line.note, dog: line.dog || null, flavors: fv };
     if (lb) view.best = pub(lb);
     return view;
   });

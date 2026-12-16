@@ -213,3 +213,15 @@ test('ссылка не http(s) не попадает в плашку', () => {
   const v = buildView(catalog, prices([]), manual, NOW);
   assert.equal(weightOf(v, S15).chips[0].url, null);
 });
+
+test('у линии есть id — для ссылок из шапки', () => {
+  const v = buildView(catalog, { collected_at: T, offers: [] }, null, NOW);
+  assert.equal(v.general[0].id, 'bosch-adult');
+  assert.equal(v.dogs[0].id, 'rc-renal');
+});
+
+test('подпись вкуса не повторяет его название', () => {
+  const v = buildView(catalog, { collected_at: T, offers: [] }, null, NOW);
+  assert.equal(v.general[0].flavors[0].sub, 'Adult Lamb & Rice');
+  assert.deepEqual(v.dogs[0].flavors.map(f => f.sub), ['Canine', 'Canine']);
+});

@@ -22,13 +22,27 @@ h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.05;margin:0}
 <style>
 header{background:var(--band);color:#fff;padding:34px 0 30px}
 header .wrap{position:relative}
+header{--focus:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #help{position:absolute;top:-6px;right:18px;width:44px;height:44px;border-radius:50%;border:2px solid #ffffff55;background:transparent;color:#fff;font:700 20px Rubik,sans-serif;padding:0}
 #help:hover{border-color:#fff}
 header h1{padding-right:56px}
 header h1{font-size:clamp(32px,6vw,50px);font-weight:700}
 header p{margin:10px 0 0;color:#cfd8f3;max-width:60ch}
 .best{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
-.best div{background:#ffffff14;border-radius:12px;padding:12px 16px;flex:1 1 200px}
+.best a{background:#ffffff14;border-radius:12px;padding:12px 16px;flex:1 1 200px;color:inherit;text-decoration:none;border:1px solid transparent}
+.best a:hover{border-color:#ffffff66}
+.dogs{margin-top:14px;font-size:14px;color:#cfd8f3;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.dogs a{color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;text-decoration:none}
+.dogs a:hover{border-color:#fff}
+@media (max-width:600px){
+  header{padding:24px 0 20px}
+  .best{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+  .best a{padding:10px 12px}
+  .best b{font-size:22px}
+  .best span{font-size:12.5px;line-height:1.35}
+  .dogs a{min-height:44px}
+}
 .best b{display:block;font:700 28px/1.1 Rubik,sans-serif;color:var(--acc)}
 .best span{font-size:14px;color:#dfe6fa}
 </style>
@@ -38,6 +52,7 @@ header p{margin:10px 0 0;color:#cfd8f3;max-width:60ch}
     <h1>Где дешевле корм для приюта</h1>
     <p>Bosch для взрослых собак, щенков и пожилых. Лучшая цена за килограмм по каждой линейке и вкусу, а внутри — цены за пачку по магазинам Минска.</p>
     <div class="best" id="best"></div>
+    <nav class="dogs" id="dogs" aria-label="Корма для конкретных собак" hidden></nav>
   </div>
 </header>
 
@@ -45,7 +60,7 @@ header p{margin:10px 0 0;color:#cfd8f3;max-width:60ch}
 main.wrap{padding-top:28px;padding-bottom:48px}
 #snap{display:block;color:var(--mute);font-size:14px;margin-bottom:14px}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus,var(--ink));outline-offset:2px}
 details.line{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
 details.line>summary{background:var(--card);padding:16px 18px}
 summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
@@ -67,10 +82,10 @@ details.fl>summary{padding:13px 18px 13px 30px}
 .shops{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
 .s{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.3;color:inherit;text-decoration:none;min-height:44px}
 .s:hover{border-color:var(--ink)}
-.s:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .s strong{display:block;font-size:16px}
 .s.top{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .s i{font-style:normal;color:var(--mute);font-size:12.5px}
+.nw{white-space:nowrap}
 .none{color:var(--mute);font-size:14px;padding-top:6px}
 .sx>summary{display:block}
 .sl{list-style:none;margin:6px 0 2px;padding:0;font-size:13.5px}
@@ -92,6 +107,10 @@ details.fl>summary{padding:13px 18px 13px 30px}
   .w>b small{display:inline;margin-left:8px}
   .shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .sx[open]{grid-column:1/-1}
+  .sl li{padding:0}
+  .sl a{display:inline-block;padding:12px 0;line-height:20px}
+  .out a{display:inline-block;line-height:44px;padding:0 6px;margin:0 -2px}
+  header p{display:none}
   .sx .sl{position:static;width:auto;max-width:none;border:0;box-shadow:none;padding:0;margin-top:6px}
 }
 details.line>.ws{padding-top:14px}
@@ -115,7 +134,7 @@ dialog form{text-align:right;margin-top:14px}
     <p><b>Как считать.</b> На уровне линейки и вкуса — лучшая цена за килограмм при покупке одного мешка (наборы в это сравнение не входят). Внутри веса — цена за пачку по магазинам, лучшая подсвечена. Доставка не учитывается: корм забирают самовывозом.</p>
     <p><b>Для конкретных собак.</b> Ниже общего списка — корма, которые едят отдельные собаки приюта; рядом с названием указано, для кого. Здесь показаны все фасовки, включая маленькие.</p>
     <p><b>Все площадки.</b> Показываем все найденные предложения, а не только самые дешёвые: кому-то удобнее конкретный магазин, пункт выдачи или скидочная карта. Самая низкая цена просто подсвечена.</p>
-    <p><b>«от».</b> Цена «от» — самая низкая среди нескольких магазинов (Onliner) или продавцов (Wildberries); по ссылке видны все с ценами, заказать можно у любого.</p>
+    <p><b>«от».</b> Цена «от» — самая низкая среди нескольких магазинов (Onliner) или продавцов (Wildberries, Ozon); по ссылке видны все с ценами, заказать можно у любого.</p>
     <p><b>Наборы.</b> Импортёр Bosch в Беларуси (kormbosch.by, ООО «Профсотрудничество») продаёт наборы из нескольких мешков дешевле за килограмм — выгодно, если скидываться вместе. Самовывоз из их магазинов в Минске; сайт обещает дополнительную скидку при самовывозе.</p>
     <p><b>Откуда цены.</b> Цены обновляются раз в день: каталог Onliner, Wildberries, Ozon и сайты Lix, AMD, Zoobazar и kormbosch.by. Дата — под шапкой. Если у цены написано «проверено ДД.ММ», в тот день её проверить не удалось и она могла измениться; «устарела» — цене больше недели. Перед покупкой проверьте цену по ссылке.</p>
   <form method="dialog"><button type="submit">Понятно</button></form>
@@ -126,7 +145,7 @@ import { buildView } from './js/model.mjs';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rub=s=>String(s).replace('.',',');
-const VIA={onliner:'через Onliner',wildberries:'на Wildberries',ozon:'на Ozon',shop:'сайт магазина'};
+const NEW=' <span aria-hidden="true">↗</span><span class="sr">(откроется в новой вкладке)</span>';
 
 async function getJson(url, optional){
   const r=await fetch(url,{cache:'no-store'});
@@ -138,24 +157,24 @@ async function getJson(url, optional){
 const kgTag=(b,extra)=>b?`<span class="kg"><em>${rub(b.perKg)} р/кг</em><small>${esc(extra)}</small></span>`:'<span class="kg"><small>нет предложений</small></span>';
 const chip=c=>{
   const head=c.inStock?`${c.fromPrice?'от ':''}${rub(c.price)} р`:'нет в наличии';
-  const tail=[c.inStock?`${rub(c.perKg)} р/кг`:'',VIA[c.via],c.checkedLabel].filter(Boolean).join(' · ');
+  const tail=[c.note,c.inStock?`${rub(c.perKg)} р/кг`:'',c.checkedLabel].filter(Boolean).map(x=>`<span class="nw">${esc(x)}</span>`).join(' · ');
   if(c.list){  // несколько карточек Ozon одного веса — выпадающий список
-    const items=c.list.map(x=>`<li><a${x.url?` href="${esc(x.url)}"`:''} target="_blank" rel="noopener">${x.price?rub(x.price)+' р':'нет цены'} — ${esc(x.seller)} ↗</a>${x.note?` <i>· ${esc(x.note)}</i>`:''}</li>`).join('');
+    const items=c.list.map(x=>`<li><a${x.url?` href="${esc(x.url)}"`:''} target="_blank" rel="noopener">${x.price?rub(x.price)+' р':'нет цены'} — ${esc(x.seller)}${NEW}</a>${x.note?` <i>· ${esc(x.note)}</i>`:''}</li>`).join('');
     const more=c.more?`<li class="more">ещё ${c.more} — в «других продавцах» на карточке Ozon</li>`:'';
-    return `<details class="s sx${c.top?' top':''}"><summary><span><strong>${head}</strong>${esc(c.shop)} ▾${c.note?` <i>· ${esc(c.note)}</i>`:''}<br><i>${esc(tail)}</i></span></summary><ul class="sl">${items}${more}</ul></details>`;
+    return `<details class="s sx${c.top?' top':''}"><summary><span><strong>${head}</strong>${esc(c.shop)} ▾<br><i>${tail}</i></span></summary><ul class="sl">${items}${more}</ul></details>`;
   }
-  return `<a class="s${c.top?' top':''}"${c.url?` href="${esc(c.url)}"`:''} target="_blank" rel="noopener"><strong>${head}</strong>${esc(c.shop)} ↗${c.note?` <i>· ${esc(c.note)}</i>`:''}<br><i>${esc(tail)}</i></a>`;
+  return `<a class="s${c.top?' top':''}"${c.url?` href="${esc(c.url)}"`:''} target="_blank" rel="noopener"><strong>${head}</strong>${esc(c.shop)}${NEW}<br><i>${tail}</i></a>`;
 };
 // «нет в наличии» — одной серой строкой под ценами (магазины — ссылками)
-const outs=cs=>cs.length?`<div class="out">Нет в наличии: ${cs.map(c=>c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.shop)}</a>`:esc(c.shop)).join(', ')}</div>`:'';
+const outs=cs=>cs.length?`<div class="out">Нет в наличии: ${cs.map(c=>c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.shop)}<span class="sr"> (откроется в новой вкладке)</span></a>`:esc(c.shop)).join(', ')}</div>`:'';
 const weights=ws=>`<div class="ws">${ws.map(w=>{
   const live=w.chips.filter(c=>c.inStock), out=w.chips.filter(c=>!c.inStock);
   const body=w.chips.length?`${live.length?`<div class="shops">${live.map(chip).join('')}</div>`:''}${outs(out)}`:'<div class="none">нет предложений</div>';
   return `<div class="w${w.set?' set':''}"><b>${esc(w.label)}${w.set?'<small>набор</small>':''}</b><div>${body}</div></div>`;
 }).join('')}</div>`;
 const line=(L,open)=>{const one=L.flavors.length===1;const b=L.best;const best=b?(one?b.label+' · '+b.shop:b.flavor+', '+b.label):'';
- return `<details class="line"${open?' open':''}><summary><span class="n"><h2 style="display:inline">${esc(L.title)}</h2>${L.dog?` <span class="dog">для ${esc(L.dog)}</span>`:''}</span>${kgTag(b,best)}<span style="flex-basis:100%;color:var(--mute);font-size:14px">${esc(L.note)}</span></summary>
-${one?weights(L.flavors[0].weights):L.flavors.map(f=>`<details class="fl"><summary><span class="n"><h3 style="display:inline">${esc(f.name)}</h3> <small style="color:var(--mute)">${esc(f.en)}</small></span>${kgTag(f.best,f.best?f.best.label+' · '+f.best.shop:'')}</summary>${weights(f.weights)}</details>`).join('')}
+ return `<details class="line" id="l-${esc(L.id)}"${open?' open':''}><summary><span class="n"><h2 style="display:inline">${esc(L.title)}</h2>${L.dog?` <span class="dog">для ${esc(L.dog)}</span>`:''}</span>${kgTag(b,best)}<span style="flex-basis:100%;color:var(--mute);font-size:14px">${esc(L.note)}</span></summary>
+${one?weights(L.flavors[0].weights):L.flavors.map(f=>`<details class="fl"><summary><span class="n"><h3 style="display:inline">${esc(f.name)}</h3> <small style="color:var(--mute)">${esc(f.sub)}</small></span>${kgTag(f.best,f.best?f.best.label+' · '+f.best.shop:'')}</summary>${weights(f.weights)}</details>`).join('')}
 </details>`};
 
 const info=document.getElementById('info');
@@ -175,9 +194,16 @@ if(view.error){
   tree.innerHTML=`<p class="none">Не получилось загрузить: ${esc(view.error)}. Обновите страницу чуть позже.</p>`;
 }else{
   snap.textContent='Цены на '+view.collectedLabel+(view.stale?' · цены давно не обновлялись, перед покупкой проверьте':'');
-  document.getElementById('best').innerHTML=view.general.filter(L=>L.best).map(L=>`<div><span>${esc(L.title)}</span><b>${rub(L.best.perKg)} р/кг</b><span>${L.flavors.length>1?esc(L.best.flavor)+', ':''}${esc(L.best.label)} · ${esc(L.best.shop)}</span></div>`).join('');
+  document.getElementById('best').innerHTML=view.general.filter(L=>L.best).map(L=>`<a href="#l-${esc(L.id)}"><span>${esc(L.title)}</span><b>${rub(L.best.perKg)} р/кг</b><span>${L.flavors.length>1?esc(L.best.flavor)+', ':''}${esc(L.best.label)} · ${esc(L.best.shop)}</span></a>`).join('');
+  const seen=new Set(), dogs=view.dogs.filter(L=>!seen.has(L.dog)&&seen.add(L.dog));
+  if(dogs.length){const nav=document.getElementById('dogs');nav.innerHTML='<span>Для конкретных собак:</span>'+dogs.map(L=>`<a href="#l-${esc(L.id)}">для ${esc(L.dog)}</a>`).join('');nav.hidden=false;}
   tree.innerHTML=view.general.map((L,i)=>line(L,i===0)).join('')+(view.dogs.length?`<h2 class="sec">Для конкретных собак</h2>`+view.dogs.map(L=>line(L,false)).join(''):'');
 }
+// ссылка из шапки: раскрыть линию и прокрутить к ней
+function openLine(){const d=location.hash.startsWith('#l-')&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true});}}
+addEventListener('hashchange',openLine);openLine();
+document.getElementById('best').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();openLine();}});
+document.getElementById('dogs').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();openLine();}});
 // список Ozon: закрыть по клику вне его и по Esc
 document.addEventListener('click',e=>{for(const d of document.querySelectorAll('details.sx[open]'))if(!d.contains(e.target))d.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('details.sx[open]'))d.open=false;});
