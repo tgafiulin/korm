@@ -26,6 +26,13 @@
        "ozon": []
       },
       {
+       "slot": "bosch-adult/lamb-rice/5 × 3 кг",
+       "kg": "15",
+       "label": "5 × 3 кг",
+       "set": true,
+       "ozon": []
+      },
+      {
        "slot": "bosch-adult/lamb-rice/15 + 3 кг",
        "kg": "18",
        "label": "15 + 3 кг",
@@ -102,6 +109,13 @@
        "kg": "12.5",
        "label": null,
        "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-senior/senior/5 × 2,5 кг",
+       "kg": "12.5",
+       "label": "5 × 2,5 кг",
+       "set": true,
        "ozon": []
       }
      ]
