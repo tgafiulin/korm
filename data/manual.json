@@ -128,6 +128,17 @@
      "count": 2
     },
     "checkedAt": "2026-12-16T20:28:01.342Z"
+   },
+   {
+    "slot": "bosch-sensitive/lamb-rice/15",
+    "productId": "1560207947",
+    "url": "https://ozon.by/product/korm-dlya-sobak-suhoy-sklonnyh-k-allergii-bosch-sensitive-yagnenok-s-risom-15-kg-1560207947/",
+    "title": "Корм для собак сухой склонных к аллергии Bosch Sensitive Ягненок с Рисом 15 кг",
+    "price": "340.31",
+    "cardPrice": null,
+    "seller": "еврокормбел",
+    "others": null,
+    "checkedAt": "2026-12-16T20:28:14.584Z"
    }
   ],
   "bindings": [
@@ -174,6 +185,10 @@
    {
     "productId": "1583716710",
     "slot": "bosch-sensitive/lamb-rice/3"
+   },
+   {
+    "productId": "1560207947",
+    "slot": "bosch-sensitive/lamb-rice/15"
    }
   ]
  }
