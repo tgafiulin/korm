@@ -153,6 +153,17 @@
      "count": 2
     },
     "checkedAt": "2026-12-16T20:31:42.183Z"
+   },
+   {
+    "slot": "bosch-senior/senior/12.5",
+    "productId": "3081517260",
+    "url": "https://ozon.by/product/korm-bosch-senior-dlya-sobak-12-5-kg-3081517260/",
+    "title": "Корм Bosch Senior для собак, 12,5 кг",
+    "price": "268.73",
+    "cardPrice": null,
+    "seller": "ПапаЗоо",
+    "others": null,
+    "checkedAt": "2026-12-16T20:32:31.530Z"
    }
   ],
   "bindings": [
@@ -207,6 +218,10 @@
    {
     "productId": "1583716676",
     "slot": "bosch-senior/senior/2.5"
+   },
+   {
+    "productId": "3081517260",
+    "slot": "bosch-senior/senior/12.5"
    }
   ]
  }
