@@ -131,11 +131,10 @@ function ozonChip(weight, entries, ctx) {
   if (entries.length > 1 || derived.length) {
     const http = u => (/^https?:\/\//i.test(String(u || '')) ? u : null);
     const own = entries.map(e => {
-      const p = cents(e.price), o = othersOf(e), c = cents(e.cardPrice);
+      const p = cents(e.price), c = cents(e.cardPrice);
       const item = { seller: e.seller || 'Ozon', price: p !== null ? money(p) : null,
         url: /^https?:\/\//i.test(String(e.url || '')) ? e.url : null };
       const ns = [];
-      if (o && !(o.sellers || []).length) ns.push(`ещё ${sellersLabel(Number(o.count))} от ${rubComma(cents(o.from))} BYN`);
       if (c !== null) ns.push(`с Ozon Картой ${rubComma(c)} BYN`);
       if (isOld(e)) ns.push(`устарела, проверено ${ddmm(e.checkedAt)}`);
       if (ns.length) item.note = ns.join(', ');
@@ -144,6 +143,7 @@ function ozonChip(weight, entries, ctx) {
     const fromModal = derived.map(d => [d._c, { seller: d.seller, price: money(d._c), url: http(d.url),
       note: d.old ? 'из «других продавцов» на карточке, устарела' : 'из «других продавцов» на карточке' }]);
     chip.list = [...own, ...fromModal].sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    if (n > chip.list.length) chip.more = n - chip.list.length;  // остальные — в «других продавцах» на карточке
   }
   return chip;
 }

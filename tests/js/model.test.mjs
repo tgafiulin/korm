@@ -127,7 +127,7 @@ test('несколько карточек Ozon одного веса — одн�
   const c = chips[0];
   assert.deepEqual([c.shop, c.price, c.fromPrice, c.url, c.note], ['Ozon', '64.70', true, 'https://ozon.by/product/x-1/', '3 продавца']);
   assert.deepEqual(c.list, [
-    { seller: 'еврокормбел', price: '64.70', url: 'https://ozon.by/product/x-1/', note: 'ещё 2 продавца от 66,09 BYN' },
+    { seller: 'еврокормбел', price: '64.70', url: 'https://ozon.by/product/x-1/' },
     { seller: 'Хорошо и Вкусно', price: '66.09', url: 'https://ozon.by/product/x-3/', note: 'с Ozon Картой 60,00 BYN' },
     { seller: 'ПапаЗоо', price: '95.60', url: 'https://ozon.by/product/x-2/' },
   ]);
@@ -151,6 +151,16 @@ test('продавец из окошка, чья карточка сохране
   assert.deepEqual(c.list.map(x => [x.seller, x.url]), [
     ['еврокормбел', 'https://ozon.by/product/x-1/'], ['Хорошо и Вкусно', 'https://ozon.by/product/x-1/'],
     ['ПапаЗоо', 'https://ozon.by/product/x-2/']]);
+});
+
+test('продавцов на Ozon больше, чем в списке, — chip.more, без подписей у строк', () => {
+  const [c] = ozChips([oz('1', '64.70', { others: { from: '66.09', count: 3 } }), oz('2', '70.00')]);
+  assert.equal(c.note, '4 продавца');
+  assert.equal(c.list.length, 2);
+  assert.equal(c.more, 2);
+  assert.ok(c.list.every(x => x.note === undefined));
+  const [d] = ozChips([oz('1', '64.70', { others: { from: '66.09', count: 1 } }), oz('2', '66.09')]);
+  assert.equal(d.more, undefined);
 });
 
 test('в списке Ozon устаревшие карточки подписаны и не дают цену плашки', () => {
