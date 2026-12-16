@@ -56,6 +56,17 @@
     "seller": "Хорошо и Вкусно",
     "others": null,
     "checkedAt": "2026-12-16T20:18:49.779Z"
+   },
+   {
+    "slot": "bosch-junior/lamb-rice/3",
+    "productId": "5171443661",
+    "url": "https://ozon.by/product/bosch-korm-suhoy-dlya-shchenkov-vseh-porod-s-chuvstvitelnym-pishchevareniem-gipoallergennyy-junior-s-5171443661/",
+    "title": "BOSCH Корм сухой для щенков всех пород с чувствительным пищеварением, гипоаллергенный Junior с ягнёнком и рисом, 3кг / Бош корм для щенков мелких, средних, крупных пород супер премиум",
+    "price": "79.71",
+    "cardPrice": null,
+    "seller": "Хорошо и Вкусно",
+    "others": null,
+    "checkedAt": "2026-12-16T20:20:47.986Z"
    }
   ],
   "bindings": [
@@ -78,6 +89,10 @@
    {
     "productId": "5171441471",
     "slot": "bosch-adult/lamb-rice/15"
+   },
+   {
+    "productId": "5171443661",
+    "slot": "bosch-junior/lamb-rice/3"
    }
   ]
  }
