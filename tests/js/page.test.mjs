@@ -9,9 +9,9 @@ test('плашки не повторяют площадку подписью «�
   assert.doesNotMatch(html, /через Onliner|на Wildberries'|сайт магазина/);
 });
 
-test('в окне «?» про «от» сказано и про Ozon', () => {
-  const p = page('index.html').match(/<p><b>«от».*?<\/p>/s)[0];
-  assert.match(p, /Ozon/);
+test('в окне «?» объяснены «от», «набор» и «р/кг»', () => {
+  const d = page('index.html').match(/<dialog.*?<\/dialog>/s)[0];
+  for (const w of ['<b>от</b>', '<b>набор</b>', '<b>р/кг</b>']) assert.ok(d.includes(w), w);
 });
 
 test('ozon.html ведёт на главную и на README', () => {
@@ -33,4 +33,10 @@ test('у кормов Тумана нет мелкой подписи', () => {
 
 test('у плашек Ozon нет выпадающего списка', () => {
   assert.doesNotMatch(page('index.html'), /details\.sx|class="s sx/);
+});
+
+test('справка «?» короткая: списком и не больше 90 слов', () => {
+  const d = page('index.html').match(/<dialog.*?<\/dialog>/s)[0];
+  assert.match(d, /<ul/);
+  assert.ok(d.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length <= 90);
 });
