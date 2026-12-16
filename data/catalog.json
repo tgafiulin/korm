@@ -1,0 +1,292 @@
+{
+ "lines": [
+  {
+   "id": "bosch-adult",
+   "title": "Bosch Adult",
+   "note": "Adult Lamb & Rice (Ягнёнок и рис), для взрослых собак всех пород",
+   "dog": null,
+   "flavors": [
+    {
+     "id": "lamb-rice",
+     "name": "Ягнёнок и рис",
+     "en": "Adult Lamb & Rice",
+     "weights": [
+      {
+       "slot": "bosch-adult/lamb-rice/3",
+       "kg": "3",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-adult/lamb-rice/6",
+       "kg": "6",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-adult/lamb-rice/15",
+       "kg": "15",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-adult/lamb-rice/15 + 3 кг",
+       "kg": "18",
+       "label": "15 + 3 кг",
+       "set": true,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-adult/lamb-rice/2 × 15 кг",
+       "kg": "30",
+       "label": "2 × 15 кг",
+       "set": true,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-adult/lamb-rice/3 × 15 кг",
+       "kg": "45",
+       "label": "3 × 15 кг",
+       "set": true,
+       "ozon": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosch-light",
+   "title": "Bosch Light",
+   "note": "для собак, склонных к полноте",
+   "dog": null,
+   "flavors": [
+    {
+     "id": "light",
+     "name": "Light",
+     "en": "Light",
+     "weights": [
+      {
+       "slot": "bosch-light/light/2.5",
+       "kg": "2.5",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-light/light/12.5",
+       "kg": "12.5",
+       "label": null,
+       "set": false,
+       "ozon": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosch-senior",
+   "title": "Bosch Senior",
+   "note": "для пожилых собак всех пород, от 7 лет",
+   "dog": null,
+   "flavors": [
+    {
+     "id": "senior",
+     "name": "Senior",
+     "en": "Senior",
+     "weights": [
+      {
+       "slot": "bosch-senior/senior/2.5",
+       "kg": "2.5",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-senior/senior/12.5",
+       "kg": "12.5",
+       "label": null,
+       "set": false,
+       "ozon": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosch-junior",
+   "title": "Bosch Junior",
+   "note": "Junior Lamb & Rice (Ягнёнок и рис), для щенков до 12 месяцев",
+   "dog": null,
+   "flavors": [
+    {
+     "id": "lamb-rice",
+     "name": "Ягнёнок и рис",
+     "en": "Junior Lamb & Rice",
+     "weights": [
+      {
+       "slot": "bosch-junior/lamb-rice/3",
+       "kg": "3",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-junior/lamb-rice/15",
+       "kg": "15",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-junior/lamb-rice/3 × 15 кг",
+       "kg": "45",
+       "label": "3 × 15 кг",
+       "set": true,
+       "ozon": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosch-sensitive",
+   "title": "Bosch Sensitive",
+   "note": "Sensitive Lamb & Rice (Ягнёнок и рис), для чувствительного пищеварения",
+   "dog": "Дюка",
+   "flavors": [
+    {
+     "id": "lamb-rice",
+     "name": "Ягнёнок и рис",
+     "en": "Sensitive Lamb & Rice",
+     "weights": [
+      {
+       "slot": "bosch-sensitive/lamb-rice/3",
+       "kg": "3",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-sensitive/lamb-rice/15",
+       "kg": "15",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-sensitive/lamb-rice/15 + 3 кг",
+       "kg": "18",
+       "label": "15 + 3 кг",
+       "set": true,
+       "ozon": []
+      },
+      {
+       "slot": "bosch-sensitive/lamb-rice/3 × 15 кг",
+       "kg": "45",
+       "label": "3 × 15 кг",
+       "set": true,
+       "ozon": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rc-mini-digestive",
+   "title": "Royal Canin Mini Digestive Care",
+   "note": "для мелких собак с чувствительным пищеварением",
+   "dog": "Барби",
+   "flavors": [
+    {
+     "id": "mini-digestive",
+     "name": "Mini Digestive Care",
+     "en": "",
+     "weights": [
+      {
+       "slot": "rc-mini-digestive/mini-digestive/1",
+       "kg": "1",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "rc-mini-digestive/mini-digestive/3",
+       "kg": "3",
+       "label": null,
+       "set": false,
+       "ozon": []
+      },
+      {
+       "slot": "rc-mini-digestive/mini-digestive/8",
+       "kg": "8",
+       "label": null,
+       "set": false,
+       "ozon": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rc-medium-digestive",
+   "title": "Royal Canin Medium Digestive Care",
+   "note": "для средних собак с чувствительным пищеварением",
+   "dog": "Тома",
+   "flavors": [
+    {
+     "id": "medium-digestive",
+     "name": "Medium Digestive Care",
+     "en": "",
+     "weights": [
+      {
+       "slot": "rc-medium-digestive/medium-digestive/3",
+       "kg": "3",
+       "label": null,
+       "set": false,
+       "ozon": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rc-renal",
+   "title": "Royal Canin Renal",
+   "note": "ветеринарная диета при болезни почек",
+   "dog": "Тумана",
+   "flavors": [
+    {
+     "id": "renal",
+     "name": "Renal",
+     "en": "Renal Canine (RF14)",
+     "weights": [
+      {
+       "slot": "rc-renal/renal/2",
+       "kg": "2",
+       "label": null,
+       "set": false,
+       "ozon": []
+      }
+     ]
+    },
+    {
+     "id": "renal-select",
+     "name": "Renal Select",
+     "en": "Renal Select Canine",
+     "weights": [
+      {
+       "slot": "rc-renal/renal-select/2",
+       "kg": "2",
+       "label": null,
+       "set": false,
+       "ozon": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
