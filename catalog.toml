@@ -271,7 +271,7 @@ note = "ветеринарная диета при болезни почек"
   [[line.flavor]]
   id = "renal"
   name = "Renal"
-  en = "Renal Canine (RF14)"
+  en = ""
 
     [[line.flavor.weight]]
     kg = 2
@@ -284,7 +284,7 @@ note = "ветеринарная диета при болезни почек"
   [[line.flavor]]
   id = "renal-select"
   name = "Renal Select"
-  en = "Renal Select Canine"
+  en = ""
 
     [[line.flavor.weight]]
     kg = 2

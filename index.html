@@ -72,8 +72,9 @@ details[open]>summary .n::before{content:"▾ "}
 .kg{font-weight:600;white-space:nowrap}
 .kg em{font-style:normal;background:var(--acc);color:#14181f;border-radius:6px;padding:2px 8px}
 .kg small{font-weight:400;color:var(--mute);margin-left:6px}
-details.fl{border-top:1px solid var(--line)}
-details.fl>summary{padding:13px 18px 13px 30px}
+.fl{border-top:1px solid var(--line)}
+.fh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;padding:13px 18px 10px 30px}
+.fh h3{font-size:18px;font-weight:500}
 .ws{padding:0 18px 14px 30px;display:grid;gap:10px}
 .w{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}
 .w>b{font-family:Rubik,sans-serif;font-size:17px;padding-top:6px}
@@ -101,6 +102,7 @@ details.fl>summary{padding:13px 18px 13px 30px}
 .out a{color:inherit}
 @media (max-width:600px){
   .ws{padding:0 12px 14px}
+  .fh{padding:12px 12px 8px}
   details.line>.ws{padding-top:12px}
   .w{grid-template-columns:minmax(0,1fr);gap:6px}
   .w>b{padding-top:0}
@@ -174,7 +176,7 @@ const weights=ws=>`<div class="ws">${ws.map(w=>{
 }).join('')}</div>`;
 const line=(L,open)=>{const one=L.flavors.length===1;const b=L.best;const best=b?(one?b.label+' · '+b.shop:b.flavor+', '+b.label):'';
  return `<details class="line" id="l-${esc(L.id)}"${open?' open':''}><summary><span class="n"><h2 style="display:inline">${esc(L.title)}</h2>${L.dog?` <span class="dog">для ${esc(L.dog)}</span>`:''}</span>${kgTag(b,best)}<span style="flex-basis:100%;color:var(--mute);font-size:14px">${esc(L.note)}</span></summary>
-${one?weights(L.flavors[0].weights):L.flavors.map(f=>`<details class="fl"><summary><span class="n"><h3 style="display:inline">${esc(f.name)}</h3> <small style="color:var(--mute)">${esc(f.sub)}</small></span>${kgTag(f.best,f.best?f.best.label+' · '+f.best.shop:'')}</summary>${weights(f.weights)}</details>`).join('')}
+${one?weights(L.flavors[0].weights):L.flavors.map(f=>`<section class="fl"><div class="fh"><span><h3 style="display:inline">${esc(f.name)}</h3>${f.sub?` <small style="color:var(--mute)">${esc(f.sub)}</small>`:''}</span>${kgTag(f.best,f.best?f.best.label+' · '+f.best.shop:'')}</div>${weights(f.weights)}</section>`).join('')}
 </details>`};
 
 const info=document.getElementById('info');

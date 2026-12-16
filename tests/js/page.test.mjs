@@ -19,3 +19,14 @@ test('ozon.html ведёт на главную и на README', () => {
   assert.match(html, /href="\.\/"/);
   assert.match(html, /href="https:\/\/github\.com\/tgafiulin\/korm#/);
 });
+
+test('вкусы внутри линии не сворачиваются — одно нажатие раскрывает всё', () => {
+  const html = page('index.html');
+  assert.doesNotMatch(html, /<details class="fl"/);
+});
+
+test('у кормов Тумана нет мелкой подписи', () => {
+  const c = JSON.parse(page('data/catalog.json'));
+  const renal = c.lines.find(l => l.id === 'rc-renal');
+  assert.deepEqual(renal.flavors.map(f => [f.name, f.en]), [['Renal', ''], ['Renal Select', '']]);
+});

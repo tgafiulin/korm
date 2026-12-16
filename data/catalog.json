@@ -261,7 +261,7 @@
     {
      "id": "renal",
      "name": "Renal",
-     "en": "Renal Canine (RF14)",
+     "en": "",
      "weights": [
       {
        "slot": "rc-renal/renal/2",
@@ -275,7 +275,7 @@
     {
      "id": "renal-select",
      "name": "Renal Select",
-     "en": "Renal Select Canine",
+     "en": "",
      "weights": [
       {
        "slot": "rc-renal/renal-select/2",
