@@ -202,7 +202,7 @@
     "checkedAt": "2026-12-16T20:36:36.609Z"
    },
    {
-    "slot": "rc-renal/renal/2",
+    "slot": "rc-renal/renal-select/2",
     "productId": "1881010626",
     "url": "https://ozon.by/product/suhoy-korm-royal-canin-renal-dlya-vzroslyh-sobak-vseh-porod-dlya-podderzhaniya-funktsii-pochek-1881010626/",
     "title": "Сухой корм, Royal Canin Renal для взрослых собак всех пород для поддержания функции почек (при острой или хронической болезни почек), 2 кг",
@@ -213,7 +213,7 @@
      "from": "124.19",
      "count": 20
     },
-    "checkedAt": "2026-12-16T20:37:51.351Z"
+    "checkedAt": "2026-12-16T20:38:17.452Z"
    }
   ],
   "bindings": [
@@ -287,7 +287,7 @@
    },
    {
     "productId": "1881010626",
-    "slot": "rc-renal/renal/2"
+    "slot": "rc-renal/renal-select/2"
    }
   ]
  }
