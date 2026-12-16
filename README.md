@@ -103,8 +103,8 @@ Ozon не пускает программы, поэтому его цены до
 
 **Один раз:**
 
-1. Откройте сайт, нажмите «?» справа вверху и перетащите жёлтую кнопку «Цена Ozon → korm» на панель
-   закладок (панель закладок: `Ctrl+Shift+B`).
+1. Откройте https://tgafiulin.github.io/korm/ozon.html (служебная страница, посетителям не показывается) и
+   перетащите жёлтую кнопку «Цена Ozon → korm» на панель закладок (панель закладок: `Ctrl+Shift+B`).
 2. Создайте токен GitHub: github.com → Settings → Developer settings → Personal access tokens →
    **Fine-grained tokens** → Generate new token. Repository access: **Only select repositories** → `korm`.
    Permissions → Repository permissions → **Contents: Read and write**. Срок — на ваше усмотрение (когда

@@ -24,11 +24,16 @@ function runIn(hostname, { divs = [], opened = {} } = {}) {
   return calls;
 }
 
-test('однострочная закладка в index.html совпадает с js/bookmarklet.js', () => {
-  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+test('однострочная закладка в ozon.html совпадает с js/bookmarklet.js', () => {
+  const html = readFileSync(new URL('../../ozon.html', import.meta.url), 'utf8');
   const m = /<a id="bm"[^>]*href="([^"]+)"/.exec(html);
-  assert.ok(m, 'в index.html нет ссылки-закладки id="bm"');
+  assert.ok(m, 'в ozon.html нет ссылки-закладки id="bm"');
   assert.equal(m[1], bookmarkletHref(src));
+});
+
+test('на публичной странице закладки нет', () => {
+  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  assert.ok(!html.includes('id="bm"') && !html.includes('javascript:'), 'закладка не для посетителей');
 });
 
 test('не на ozon.by — просит открыть карточку', () => {
