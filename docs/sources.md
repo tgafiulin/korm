@@ -92,6 +92,11 @@
   `div[id^="state-webPrice-"]` (`price`, `cardPrice`, `originalPrice`, `isAvailable`),
   `state-webProductHeading-` (`title`), `state-webCurrentSeller-` (`name`).
   Id товара — число в конце `/product/<slug>-<id>/`.
+- Проверено живой карточкой 16.12.2026 (закладка, 3098111340): `state-webPrice-…` → `price` «95,60 BYN»
+  (основная), `originalPrice` (зачёркнутая), `isAvailable`, `pricePerUnit`; поля `cardPrice` на этой карточке нет.
+  Сумма в BYN — «приблизительная», пересчёт по курсу. Продавец — `state-webCurrentSeller-…` →
+  `sellerCell.centerBlock.title.text` («ПапаЗоо»), поля `name` нет. Блока других продавцов закладка пока не
+  собирает. Фикстура (сокращённая) — `tests/js/fixtures/ozon_payload_live.json`.
 
 ## shop.by — не подключён
 

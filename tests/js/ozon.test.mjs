@@ -127,3 +127,14 @@ test('адрес не с ozon.by не принимается', () => {
     { error: 'это не карточка товара Ozon' });
   assert.equal(parseOzon({ ...synthetic, url: 'https://www.ozon.by/product/x-123456/' }).productId, '123456');
 });
+
+const live = JSON.parse(readFileSync(new URL('./fixtures/ozon_payload_live.json', import.meta.url), 'utf8'));
+
+test('живая карточка Ozon: цена, продавец из sellerCell, без цены с картой', () => {
+  assert.deepEqual(parseOzon(live), {
+    productId: '3098111340',
+    url: 'https://ozon.by/product/korm-bosch-adult-yagnenok-ris-dlya-sobak-3-kg-3098111340/',
+    title: 'Корм Bosch Adult (Ягненок, рис) для собак, 3 кг',
+    price: '95.60', cardPrice: null, seller: 'ПапаЗоо',
+  });
+});

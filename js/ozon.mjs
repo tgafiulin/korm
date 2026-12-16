@@ -1,10 +1,10 @@
 // Разбор данных карточки Ozon, которые присылает закладка, и запись цены в data/manual.json.
 //
 // Формат сообщения закладки: { type: "korm-ozon", url, widgets: { "<id div>": "<data-state>" } }.
-// Виджеты (по дизайну; формат НЕ проверен живой страницей — см. tests/js/fixtures):
+// Виджеты (проверено живой карточкой 16.12.2026 — tests/js/fixtures/ozon_payload_live.json):
 //   state-webPrice-…           { price, cardPrice, originalPrice, isAvailable }
 //   state-webProductHeading-…  { title }
-//   state-webCurrentSeller-…   { name }
+//   state-webCurrentSeller-…   { sellerCell: { centerBlock: { title: { text } } } }
 
 import { ozonId } from './model.mjs';
 
@@ -28,6 +28,13 @@ export function ozonMoney(s) {
   return `${m[1]}.${(m[2] || '0').padEnd(2, '0')}`;
 }
 
+// живая страница (16.12.2026): имя магазина в sellerCell.centerBlock.title.text; name — на всякий случай
+function sellerName(w) {
+  if (!w) return '';
+  const cell = w.sellerCell && w.sellerCell.centerBlock && w.sellerCell.centerBlock.title;
+  return String((cell && cell.text) || w.name || '').trim();
+}
+
 export function parseOzon(msg) {
   const url = String((msg && msg.url) || '');
   const productId = /^https:\/\/(www\.)?ozon\.by\//.test(url) ? ozonId(url) : null;
@@ -43,7 +50,7 @@ export function parseOzon(msg) {
     title: (heading && heading.title) || '',
     price,
     cardPrice: ozonMoney(priceW.cardPrice),
-    seller: (seller && seller.name) || '',
+    seller: sellerName(seller),
   };
 }
 

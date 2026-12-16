@@ -1,0 +1,10 @@
+{
+ "_comment": "Живая карточка ozon.by 16.12.2026 (3098111340), СОКРАЩЕНО: убраны trackingInfo, ссылка чата, метки из адреса, реквизиты продавца. Структура полей — как в живом ответе.",
+ "type": "korm-ozon",
+ "url": "https://ozon.by/product/korm-bosch-adult-yagnenok-ris-dlya-sobak-3-kg-3098111340/?at=X&sh=Y",
+ "widgets": {
+  "state-webPrice-3121879-default-1": "{\"isAvailable\": true, \"disclaimerPriceHeader\": \"Итого в BYN\", \"price\": \"95,60 BYN\", \"originalPrice\": \"215,27 BYN\", \"showOriginalPrice\": true, \"measurePerUnit\": \"за 100 гр\", \"pricePerUnit\": \"4,00 BYN\", \"lexemes\": {\"withOzonCard\": \"с Ozon Банком\", \"withoutOzonCard\": \"без Ozon Банка\"}}",
+  "state-webCurrentSeller-7772769-default-1": "{\"header\": {\"title\": {\"text\": \"Магазин\"}}, \"sellerCell\": {\"centerBlock\": {\"title\": {\"text\": \"ПапаЗоо\", \"maxLines\": 1}, \"subtitle\": {\"text\": \"Перейти\"}}, \"common\": {\"action\": {\"behavior\": \"BEHAVIOR_TYPE_REDIRECT\", \"link\": \"https://ozon.by/seller/papazoo/\"}}}}",
+  "state-webProductHeading-3385933-default-1": "{\"title\": \"Корм Bosch Adult (Ягненок, рис) для собак, 3 кг\", \"rowCount\": 3}"
+ }
+}
