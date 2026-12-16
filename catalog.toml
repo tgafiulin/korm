@@ -45,6 +45,15 @@ note = "Adult Lamb & Rice (Ягнёнок и рис), для взрослых с
     ]
 
     [[line.flavor.weight]]
+    kg = 15
+    label = "5 × 3 кг"
+    set = true
+    sources = [
+      # на сайте подписан «15 кг» — это 5 пачек по 3 кг; наборы импортёра показываем (решение владельца 17.12.2026)
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/", option = "3кг х 5 шт" },
+    ]
+
+    [[line.flavor.weight]]
     kg = 18
     label = "15 + 3 кг"
     set = true
@@ -117,9 +126,18 @@ note = "для пожилых собак всех пород, от 7 лет"
       { site = "onliner", key = "senior_12500" },
       { site = "lix", url = "https://lix.by/catalog/korma-dlja-sobak/bosch-senior-12-5-kg-senior/" },
       { site = "amd", url = "https://www.amd.by/korma-dlya-sobak/bosch-senior-12-5-kg-senior/" },
-      # «12,5 кг» за 178,90 на сайте — это пачка «5шт по 2,5кг», её не берём (решение владельца 16.12.2026)
+      # «12,5 кг» за 178,90 на сайте — это 5 пачек по 2,5 кг: она отдельно, набором «5 × 2,5 кг»
       { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_senior_dlya_pozhilykh_sobak/", option = "12,5 кг" },
       { site = "wildberries", id = 1479185025 },
+    ]
+
+    [[line.flavor.weight]]
+    kg = 12.5
+    label = "5 × 2,5 кг"
+    set = true
+    sources = [
+      # наборы импортёра показываем (решение владельца 17.12.2026)
+      { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_senior_dlya_pozhilykh_sobak/", option = "5шт по 2,5кг" },
     ]
 
 # ───────────────────────── Bosch Junior ─────────────────────────

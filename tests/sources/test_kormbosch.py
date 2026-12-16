@@ -93,3 +93,16 @@ def test_price_markup_changed_is_changed_not_out_of_stock(http_body):
     with pytest.raises(SourceError) as e:
         fetch(http_body, "15 кг", html)
     assert e.value.kind == "changed"
+
+
+SENIOR = (FIXTURES / "kormbosch" / "senior.html").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("option, html, price", [
+    ("3кг х 5 шт", ADULT, "198.00"),        # подписан на сайте «15 кг» — это 5 пачек по 3 кг
+    ("5шт по 2,5кг", SENIOR, "178.90"),     # подписан «12,5 кг» — 5 пачек по 2,5 кг
+])
+def test_multipack_by_data_name(http_body, option, html, price):
+    o = fetch(http_body, option, html)[0]
+    assert o.in_stock and o.price == Decimal(price)
+
