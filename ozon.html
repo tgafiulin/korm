@@ -116,8 +116,10 @@ function show(msg) {
   const s = slots().find(x => x.slot === known);
   $('found').textContent = `${s ? s.label : r.title} — ${rub(r.price)} BYN${r.seller ? `, продавец ${r.seller}` : ''}`;
   const modalLinks = (msg.modal || []).reduce((n, m) => n + ((m.links || []).length), 0);
-  $('details').textContent = [(msg.modal || []).length ? `открытое окошко Ozon поймано (ссылок на товары: ${modalLinks}) — для разбора нажмите «Скопировать данные страницы»` : '',
-    r.others ? `у других продавцов (${r.others.count}) от ${rub(r.others.from)} BYN — на сайте будет «от» минимальной` : '',
+  const sellers = (r.others && r.others.sellers) || [];
+  $('details').textContent = [sellers.length ? `другие продавцы из окошка: ${sellers.map(s => `${s.seller} ${rub(s.price)}`).join('; ')} — попадут в список на сайте` : '',
+    (msg.modal || []).length && !sellers.length ? `открытое окошко Ozon поймано (ссылок на товары: ${modalLinks}), продавцов в нём не нашёл — пришлите «Скопировать данные страницы»` : '',
+    r.others && !sellers.length ? `у других продавцов (${r.others.count}) от ${rub(r.others.from)} BYN — на сайте будет «от» минимальной` : '',
     r.cardPrice ? `с Ozon Картой ${rub(r.cardPrice)} BYN (в лучшую цену не идёт)` : '',
     s ? r.title : '', `товар Ozon ${r.productId}`].filter(Boolean).join(' · ');
   if (!known) {

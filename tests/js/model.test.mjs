@@ -133,6 +133,26 @@ test('несколько карточек Ozon одного веса — одн�
   ]);
 });
 
+const SELLERS = { from: '66.09', count: 2, sellers: [{ seller: 'Хорошо и Вкусно', price: '66.09' }, { seller: 'ПапаЗоо', price: '95.60' }] };
+
+test('продавцы из окошка Ozon — в списке, ссылка на карточку с окошком', () => {
+  const [c] = ozChips([oz('1', '64.70', { seller: 'еврокормбел', others: SELLERS })]);
+  assert.deepEqual([c.price, c.note, c.url], ['64.70', '3 продавца', 'https://ozon.by/product/x-1/']);
+  assert.deepEqual(c.list, [
+    { seller: 'еврокормбел', price: '64.70', url: 'https://ozon.by/product/x-1/' },
+    { seller: 'Хорошо и Вкусно', price: '66.09', url: 'https://ozon.by/product/x-1/', note: 'из «других продавцов» на карточке' },
+    { seller: 'ПапаЗоо', price: '95.60', url: 'https://ozon.by/product/x-1/', note: 'из «других продавцов» на карточке' },
+  ]);
+});
+
+test('продавец из окошка, чья карточка сохранена, не дублируется', () => {
+  const [c] = ozChips([oz('1', '64.70', { seller: 'еврокормбел', others: SELLERS }), oz('2', '95.60', { seller: 'ПапаЗоо' })]);
+  assert.equal(c.note, '3 продавца');
+  assert.deepEqual(c.list.map(x => [x.seller, x.url]), [
+    ['еврокормбел', 'https://ozon.by/product/x-1/'], ['Хорошо и Вкусно', 'https://ozon.by/product/x-1/'],
+    ['ПапаЗоо', 'https://ozon.by/product/x-2/']]);
+});
+
 test('в списке Ozon устаревшие карточки подписаны и не дают цену плашки', () => {
   const [c] = ozChips([oz('1', '70.00'), oz('2', '40.00', { checkedAt: '2026-12-01T20:00:00+03:00' })]);
   assert.deepEqual([c.price, c.url, c.top], ['70.00', 'https://ozon.by/product/x-1/', true]);

@@ -47,6 +47,30 @@ function otherSellers(w) {
   return from && count > 0 ? { from, count } : null;
 }
 
+// открытое окошко «Другие предложения от продавцов» (закладка v4, живой снимок 16.12.2026):
+// строки «<продавец>» / «Перейти в магазин» / … / «66,09 BYN»; ссылок на карточки в окошке нет
+export function modalSellers(modal) {
+  const out = [];
+  for (const m of modal || []) {
+    const lines = String((m && m.text) || '').split('\n').map(s => s.trim()).filter(Boolean);
+    for (let i = 1; i < lines.length; i++) {
+      if (lines[i] !== 'Перейти в магазин') continue;
+      for (let j = i + 1; j < lines.length && lines[j] !== 'Перейти в магазин'; j++) {
+        const price = /^\d[\d\s  ]*,\d{2}\s*BYN$/.test(lines[j]) ? ozonMoney(lines[j]) : null;
+        if (price) { out.push({ seller: lines[i - 1], price }); break; }
+      }
+    }
+  }
+  return out;
+}
+
+function withSellers(others, sellers) {
+  if (!sellers.length) return others;
+  if (others) return { ...others, sellers };
+  const from = sellers.map(s => s.price).sort((a, b) => Number(a) - Number(b))[0];
+  return { from, count: sellers.length, sellers };
+}
+
 export function parseOzon(msg) {
   const url = String((msg && msg.url) || '');
   const productId = /^https:\/\/(www\.)?ozon\.by\//.test(url) ? ozonId(url) : null;
@@ -63,7 +87,7 @@ export function parseOzon(msg) {
     price,
     cardPrice: ozonMoney(priceW.cardPrice),
     seller: sellerName(seller),
-    others: otherSellers(widget(msg.widgets, 'state-webBestSeller-')),
+    others: withSellers(otherSellers(widget(msg.widgets, 'state-webBestSeller-')), modalSellers(msg.modal)),
   };
 }
 

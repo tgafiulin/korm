@@ -110,26 +110,40 @@ function ozonChip(weight, entries, ctx) {
   const priced = pool.filter(e => eff(e) !== null).sort((a, b) => eff(a) - eff(b));
   const best = priced[0] || pool[0];
   const price = eff(best);
-  const n = Math.max(pool.length, ...pool.map(e => (othersOf(e) ? Number(othersOf(e).count) + 1 : 1)));
+  // продавцы из окошка «другие продавцы» (без своих карточек — ссылка на карточку, где окошко)
+  const key = s => String(s || '').trim().toLowerCase();
+  const saved = new Set(entries.map(e => key(e.seller)).filter(Boolean));
+  const derived = [];
+  for (const e of entries) {
+    for (const s of (othersOf(e) && othersOf(e).sellers) || []) {
+      if (!s || cents(s.price) === null || saved.has(key(s.seller)) || derived.some(d => key(d.seller) === key(s.seller))) continue;
+      derived.push({ seller: String(s.seller), _c: cents(s.price), url: e.url, old: isOld(e) });
+    }
+  }
+  const named = new Set([...saved, ...derived.map(d => key(d.seller))]).size;
+  const n = Math.max(pool.length, named, ...pool.map(e => (othersOf(e) ? Number(othersOf(e).count) + 1 : 1)));
   const notes = [];
   if (n > 1) notes.push(sellersLabel(n));
   const card = cents(best.cardPrice);
   if (entries.length === 1 && card !== null) notes.push(`с Ozon Картой ${rubComma(card)} BYN`);
   const chip = makeChip(weight, { shop: 'Ozon', price, inStock: price !== null, url: best.url, via: 'ozon',
     note: notes.join(', ') || undefined, fromPrice: n > 1, checkedAt: best.checkedAt, manual: true }, ctx);
-  if (entries.length > 1) {
-    const byPrice = [...entries].sort((a, b) => (cents(a.price) ?? Infinity) - (cents(b.price) ?? Infinity));
-    chip.list = byPrice.map(e => {
+  if (entries.length > 1 || derived.length) {
+    const http = u => (/^https?:\/\//i.test(String(u || '')) ? u : null);
+    const own = entries.map(e => {
       const p = cents(e.price), o = othersOf(e), c = cents(e.cardPrice);
       const item = { seller: e.seller || 'Ozon', price: p !== null ? money(p) : null,
         url: /^https?:\/\//i.test(String(e.url || '')) ? e.url : null };
       const ns = [];
-      if (o) ns.push(`ещё ${sellersLabel(Number(o.count))} от ${rubComma(cents(o.from))} BYN`);
+      if (o && !(o.sellers || []).length) ns.push(`ещё ${sellersLabel(Number(o.count))} от ${rubComma(cents(o.from))} BYN`);
       if (c !== null) ns.push(`с Ozon Картой ${rubComma(c)} BYN`);
       if (isOld(e)) ns.push(`устарела, проверено ${ddmm(e.checkedAt)}`);
       if (ns.length) item.note = ns.join(', ');
-      return item;
+      return [p ?? Infinity, item];
     });
+    const fromModal = derived.map(d => [d._c, { seller: d.seller, price: money(d._c), url: http(d.url),
+      note: d.old ? 'из «других продавцов» на карточке, устарела' : 'из «других продавцов» на карточке' }]);
+    chip.list = [...own, ...fromModal].sort((a, b) => a[0] - b[0]).map(x => x[1]);
   }
   return chip;
 }

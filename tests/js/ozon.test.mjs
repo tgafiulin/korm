@@ -164,3 +164,19 @@ test('без блока других продавцов others = null; биты�
   assert.equal(parseOzon(broken).others, null);
   assert.equal(parseOzon(broken).price, '64.70');
 });
+
+const liveModal = JSON.parse(readFileSync(new URL('./fixtures/ozon_payload_live_modal.json', import.meta.url), 'utf8'));
+
+test('живое окошко «Другие предложения от продавцов»: имена и цены продавцов', () => {
+  const r = parseOzon(liveModal);
+  assert.equal(r.price, '64.70');
+  assert.deepEqual(r.others, { from: '66.09', count: 2, sellers: [
+    { seller: 'Хорошо и Вкусно', price: '66.09' }, { seller: 'ПапаЗоо', price: '95.60' }] });
+});
+
+test('окошко без блока «У других продавцов» тоже даёт others', () => {
+  const m = { ...liveModal, widgets: { ...liveModal.widgets } };
+  delete m.widgets['state-webBestSeller-4993840-default-1'];
+  assert.deepEqual(parseOzon(m).others, { from: '66.09', count: 2, sellers: [
+    { seller: 'Хорошо и Вкусно', price: '66.09' }, { seller: 'ПапаЗоо', price: '95.60' }] });
+});
