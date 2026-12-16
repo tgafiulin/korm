@@ -23,7 +23,7 @@ from korm.money import money
 from korm.sources.base import Offer, SourceError
 from korm.sources.http import Http
 
-SHOP = "kormbosch.by (импортёр)"
+SHOP = "kormbosch.by"
 PRICE = re.compile(r"(\d[\d\s]*(?:[.,]\d+)?)\s*руб")
 MARKERS = ("шт", "+", "брак")
 

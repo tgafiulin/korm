@@ -23,7 +23,7 @@ def fetch(http_body, option, html=ADULT):
 def test_option_price(http_body, option, price):
     o = fetch(http_body, option)
     assert len(o) == 1 and o[0].price == Decimal(price) and o[0].in_stock
-    assert (o[0].shop, o[0].site, o[0].url) == ("kormbosch.by (импортёр)", "kormbosch", URL)
+    assert (o[0].shop, o[0].site, o[0].url) == ("kormbosch.by", "kormbosch", URL)
 
 
 def test_option_spacing_and_case_ignored(http_body):

@@ -113,7 +113,7 @@
   {
    "slot": "bosch-adult/lamb-rice/3",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "48.00",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/",
@@ -192,7 +192,7 @@
   {
    "slot": "bosch-adult/lamb-rice/15",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": null,
    "in_stock": false,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/",
@@ -226,7 +226,7 @@
   {
    "slot": "bosch-adult/lamb-rice/15 + 3 кг",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "240.00",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/",
@@ -237,7 +237,7 @@
   {
    "slot": "bosch-adult/lamb-rice/2 × 15 кг",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "372.00",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/",
@@ -248,7 +248,7 @@
   {
    "slot": "bosch-adult/lamb-rice/3 × 15 кг",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "507.00",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/",
@@ -393,7 +393,7 @@
   {
    "slot": "bosch-senior/senior/2.5",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "38.80",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_senior_dlya_pozhilykh_sobak/",
@@ -481,7 +481,7 @@
   {
    "slot": "bosch-senior/senior/12.5",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": null,
    "in_stock": false,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_senior_dlya_pozhilykh_sobak/",
@@ -603,7 +603,7 @@
   {
    "slot": "bosch-junior/lamb-rice/3",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "59.40",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov/",
@@ -714,7 +714,7 @@
   {
    "slot": "bosch-junior/lamb-rice/15",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "256.20",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov/",
@@ -737,7 +737,7 @@
   {
    "slot": "bosch-junior/lamb-rice/3 × 15 кг",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "723.60",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov/",
@@ -825,7 +825,7 @@
   {
    "slot": "bosch-sensitive/lamb-rice/3",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "58.60",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/",
@@ -958,7 +958,7 @@
   {
    "slot": "bosch-sensitive/lamb-rice/15",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "248.80",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/",
@@ -981,7 +981,7 @@
   {
    "slot": "bosch-sensitive/lamb-rice/15 + 3 кг",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "275.00",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/",
@@ -992,7 +992,7 @@
   {
    "slot": "bosch-sensitive/lamb-rice/3 × 15 кг",
    "site": "kormbosch",
-   "shop": "kormbosch.by (импортёр)",
+   "shop": "kormbosch.by",
    "price": "711.30",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/",

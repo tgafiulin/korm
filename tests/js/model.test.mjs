@@ -40,13 +40,13 @@ const weightOf = (v, slot) => [...v.general, ...v.dogs].flatMap(l => l.flavors).
 
 test('лучшая цена за кг без наборов и без «нет в наличии»', () => {
   const v = buildView(catalog, prices([
-    offer(S15, 'kormbosch', 'kormbosch.by (импортёр)', '196.00'),
+    offer(S15, 'kormbosch', 'kormbosch.by', '196.00'),
     offer(S3, 'lix', 'Lix', '45.00', { in_stock: false }),
     offer(S3, 'lix', 'Lix2', '48.00'),
-    offer(SET, 'kormbosch', 'kormbosch.by (импортёр)', '507.00'),
+    offer(SET, 'kormbosch', 'kormbosch.by', '507.00'),
   ]), null, NOW);
   const line = v.general[0];
-  assert.deepEqual(line.best, { perKg: '13.07', label: '15 кг', shop: 'kormbosch.by (импортёр)', flavor: 'Ягнёнок и рис' });
+  assert.deepEqual(line.best, { perKg: '13.07', label: '15 кг', shop: 'kormbosch.by', flavor: 'Ягнёнок и рис' });
   assert.deepEqual(line.flavors[0].best, line.best);
   const set = weightOf(v, SET);
   assert.equal(set.set, true);
