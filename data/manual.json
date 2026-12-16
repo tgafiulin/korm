@@ -1,0 +1,22 @@
+{
+ "ozon": {
+  "prices": [
+   {
+    "slot": "bosch-adult/lamb-rice/3",
+    "productId": "3098111340",
+    "url": "https://ozon.by/product/korm-bosch-adult-yagnenok-ris-dlya-sobak-3-kg-3098111340/",
+    "title": "Корм Bosch Adult (Ягненок, рис) для собак, 3 кг",
+    "price": "95.60",
+    "cardPrice": null,
+    "seller": "",
+    "checkedAt": "2026-12-16T00:14:18.920Z"
+   }
+  ],
+  "bindings": [
+   {
+    "productId": "3098111340",
+    "slot": "bosch-adult/lamb-rice/3"
+   }
+  ]
+ }
+}
