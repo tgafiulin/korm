@@ -81,6 +81,17 @@
      "count": 2
     },
     "checkedAt": "2026-12-16T20:21:01.462Z"
+   },
+   {
+    "slot": "bosch-junior/lamb-rice/15",
+    "productId": "1560203888",
+    "url": "https://ozon.by/product/korm-dlya-shchenkov-suhoy-bosch-junior-mit-lamb-rice-yagnenok-s-risom-15-kg-1560203888/",
+    "title": "Корм для щенков сухой Bosch Junior mit Lamb & Rice Ягненок с рисом 15 кг",
+    "price": "329.16",
+    "cardPrice": null,
+    "seller": "еврокормбел",
+    "others": null,
+    "checkedAt": "2026-12-16T20:22:06.787Z"
    }
   ],
   "bindings": [
@@ -110,6 +121,10 @@
    },
    {
     "productId": "5171442460",
+    "slot": "bosch-junior/lamb-rice/15"
+   },
+   {
+    "productId": "1560203888",
     "slot": "bosch-junior/lamb-rice/15"
    }
   ]
