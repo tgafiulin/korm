@@ -175,6 +175,17 @@
     "seller": "ЗооОптТорг.РФ",
     "others": null,
     "checkedAt": "2026-12-16T20:34:08.462Z"
+   },
+   {
+    "slot": "rc-mini-digestive/mini-digestive/3",
+    "productId": "363528058",
+    "url": "https://ozon.by/product/suhoy-korm-royal-canin-mini-digestive-care-dlya-sobak-melkih-porod-s-chuvstvitelnym-363528058/",
+    "title": "Сухой корм Royal Canin Mini Digestive Care для собак мелких пород с чувствительным пищеварением, Птица, 3 кг",
+    "price": "125.39",
+    "cardPrice": null,
+    "seller": "ЗооОптТорг.РФ",
+    "others": null,
+    "checkedAt": "2026-12-16T20:34:23.234Z"
    }
   ],
   "bindings": [
@@ -237,6 +248,10 @@
    {
     "productId": "363541838",
     "slot": "rc-mini-digestive/mini-digestive/1"
+   },
+   {
+    "productId": "363528058",
+    "slot": "rc-mini-digestive/mini-digestive/3"
    }
   ]
  }
