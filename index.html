@@ -116,23 +116,34 @@ dialog{max-width:560px;width:calc(100% - 32px);border:0;border-radius:16px;paddi
 dialog::backdrop{background:#0008}
 dialog h2{font-size:24px;margin-bottom:8px}
 dialog p{margin:10px 0;font-size:15px}
-dialog ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px}
-dialog li{padding:8px 0;border-top:1px solid var(--line)}
-dialog li:first-child{border-top:0}
-dialog .hl{background:var(--acc);color:#14181f;border-radius:4px;padding:0 4px}
-dialog p{color:var(--mute);font-size:14px}
+.key{display:grid;grid-template-columns:max-content 1fr;gap:14px 16px;align-items:baseline;margin:16px 0 0;font-size:15px;line-height:1.45}
+.key dt{margin:0;text-align:right}
+.key dd{margin:0}
+.ex{display:inline-block;white-space:nowrap;font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.ex.top{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.ex.kgx{background:var(--acc);border-color:var(--acc);color:#14181f}
+.ex.mute{border:0;padding:2px 0;font-weight:400;color:var(--mute)}
+dialog .fine{color:var(--mute);font-size:14px;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:420px){.key{grid-template-columns:minmax(0,1fr);gap:4px}.key dt{text-align:left}.key dd{margin-bottom:10px}}
 dialog form{text-align:right;margin-top:14px}
 </style>
-<dialog id="info">
-  <h2>Как читать</h2>
-  <ul>
-    <li><b class="hl">Жёлтым</b> — самая низкая цена. Остальные магазины тоже здесь: берите где удобно.</li>
-    <li><b>р/кг</b> — цена за килограмм, чтобы сравнивать разные пачки.</li>
-    <li><b>от</b> — у площадки несколько продавцов, это самый дешёвый. Все — по ссылке.</li>
-    <li><b>набор</b> — несколько мешков у импортёра kormbosch.by, дешевле за кг. Выгодно, если скинуться.</li>
-    <li><b>проверено 14.12</b> — в последний сбор цену проверить не удалось; <b>устарела</b> — ей больше недели.</li>
-  </ul>
-  <p>Цены обновляются раз в день, доставка не учтена. Перед покупкой проверьте цену по ссылке.</p>
+<dialog id="info" aria-labelledby="info-h">
+  <h2 id="info-h">Как читать цены</h2>
+  <dl class="key">
+    <dt><span class="ex top">38,44 р</span></dt>
+    <dd>Самая низкая цена. Остальные тоже подходят — берите где удобно.</dd>
+    <dt><span class="ex kgx">12,81 р/кг</span></dt>
+    <dd>Цена за килограмм — чтобы сравнить пачки разного веса.</dd>
+    <dt><span class="ex">от 38,44 р</span></dt>
+    <dd>На площадке несколько продавцов, это самый дешёвый. Остальные — по ссылке.</dd>
+    <dt><span class="ex mute">набор</span></dt>
+    <dd>Несколько мешков сразу у импортёра — дешевле за кг. Выгодно, если скинуться.</dd>
+    <dt><span class="ex mute">проверено 14.12</span></dt>
+    <dd>Сегодня магазин не ответил, цена — на 14 декабря.</dd>
+    <dt><span class="ex mute">устарела</span></dt>
+    <dd>Цене больше недели, скорее всего она уже другая.</dd>
+  </dl>
+  <p class="fine">Цены обновляются раз в день. Доставка не учтена. Перед покупкой проверьте цену по ссылке.</p>
   <form method="dialog"><button type="submit">Понятно</button></form>
 </dialog>
 

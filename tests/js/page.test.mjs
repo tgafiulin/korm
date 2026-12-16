@@ -9,9 +9,10 @@ test('плашки не повторяют площадку подписью «�
   assert.doesNotMatch(html, /через Onliner|на Wildberries'|сайт магазина/);
 });
 
-test('в окне «?» объяснены «от», «набор» и «р/кг»', () => {
+test('в окне «?» каждый пункт — образец с плашки и пояснение', () => {
   const d = page('index.html').match(/<dialog.*?<\/dialog>/s)[0];
-  for (const w of ['<b>от</b>', '<b>набор</b>', '<b>р/кг</b>']) assert.ok(d.includes(w), w);
+  for (const w of ['от 38,44 р', 'р/кг', 'набор', 'проверено 14.12', 'устарела']) assert.match(d, new RegExp(`class="ex[^"]*">[^<]*${w}`), w);
+  assert.match(d, /не ответил/);   // «проверено» объяснено словами, а не «сбором»
 });
 
 test('ozon.html ведёт на главную и на README', () => {
@@ -35,8 +36,7 @@ test('у плашек Ozon нет выпадающего списка', () => {
   assert.doesNotMatch(page('index.html'), /details\.sx|class="s sx/);
 });
 
-test('справка «?» короткая: списком и не больше 90 слов', () => {
+test('справка «?» короткая: не больше 90 слов', () => {
   const d = page('index.html').match(/<dialog.*?<\/dialog>/s)[0];
-  assert.match(d, /<ul/);
   assert.ok(d.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length <= 90);
 });
