@@ -34,6 +34,17 @@
      "count": 2
     },
     "checkedAt": "2026-12-16T00:44:43.854Z"
+   },
+   {
+    "slot": "bosch-adult/lamb-rice/15",
+    "productId": "1583711717",
+    "url": "https://ozon.by/product/korm-dlya-sobak-suhoy-bosch-adult-mit-lamm-reis-yagnenok-s-risom-15-kg-1583711717/",
+    "title": "Корм для собак сухой Bosch Adult mit Lamm & Reis ягненок с рисом 15 кг",
+    "price": "278.65",
+    "cardPrice": null,
+    "seller": "еврокормбел",
+    "others": null,
+    "checkedAt": "2026-12-16T20:18:27.312Z"
    }
   ],
   "bindings": [
@@ -48,6 +59,10 @@
    {
     "productId": "1583740675",
     "slot": "bosch-adult/lamb-rice/3"
+   },
+   {
+    "productId": "1583711717",
+    "slot": "bosch-adult/lamb-rice/15"
    }
   ]
  }
