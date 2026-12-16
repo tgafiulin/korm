@@ -45,6 +45,17 @@
     "seller": "еврокормбел",
     "others": null,
     "checkedAt": "2026-12-16T20:18:27.312Z"
+   },
+   {
+    "slot": "bosch-adult/lamb-rice/15",
+    "productId": "5171441471",
+    "url": "https://ozon.by/product/bosch-korm-suhoy-dlya-vzroslyh-sobak-vseh-porod-gipoallergennyy-s-chuvstvitelnym-pishchevareniem-5171441471/",
+    "title": "BOSCH Корм сухой для взрослых собак всех пород гипоаллергенный, с чувствительным пищеварением Adult с ягнёнком и рисом, 15кг / Бош корм для собак мелких, средних, крупных пород супер премиум",
+    "price": "265.75",
+    "cardPrice": null,
+    "seller": "Хорошо и Вкусно",
+    "others": null,
+    "checkedAt": "2026-12-16T20:18:49.779Z"
    }
   ],
   "bindings": [
@@ -62,6 +73,10 @@
    },
    {
     "productId": "1583711717",
+    "slot": "bosch-adult/lamb-rice/15"
+   },
+   {
+    "productId": "5171441471",
     "slot": "bosch-adult/lamb-rice/15"
    }
   ]
