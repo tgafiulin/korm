@@ -30,3 +30,7 @@ test('у кормов Тумана нет мелкой подписи', () => {
   const renal = c.lines.find(l => l.id === 'rc-renal');
   assert.deepEqual(renal.flavors.map(f => [f.name, f.en]), [['Renal', ''], ['Renal Select', '']]);
 });
+
+test('у плашек Ozon нет выпадающего списка', () => {
+  assert.doesNotMatch(page('index.html'), /details\.sx|class="s sx/);
+});

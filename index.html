@@ -88,15 +88,6 @@ details[open]>summary .n::before{content:"▾ "}
 .s i{font-style:normal;color:var(--mute);font-size:12.5px}
 .nw{white-space:nowrap}
 .none{color:var(--mute);font-size:14px;padding-top:6px}
-.sx>summary{display:block}
-.sl{list-style:none;margin:6px 0 2px;padding:0;font-size:13.5px}
-.sl li{border-top:1px solid var(--line);padding:5px 0}
-.sl a{color:inherit;font-weight:600}
-.sx{position:relative}
-.sx[open]{z-index:5}
-.sx .sl{position:absolute;left:-1px;top:calc(100% + 4px);margin:0;background:var(--bg);border:1px solid var(--ink);border-radius:10px;padding:2px 12px;width:max-content;max-width:min(380px,92vw);box-shadow:0 8px 24px #0003}
-.sl li:first-child{border-top:0}
-.sl .more{color:var(--mute)}
 .out{color:var(--mute);font-size:13.5px;margin-top:6px}
 .out:first-child{margin-top:0;padding-top:6px}
 .out a{color:inherit}
@@ -108,12 +99,8 @@ details[open]>summary .n::before{content:"▾ "}
   .w>b{padding-top:0}
   .w>b small{display:inline;margin-left:8px}
   .shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sx[open]{grid-column:1/-1}
-  .sl li{padding:0}
-  .sl a{display:inline-block;padding:12px 0;line-height:20px}
   .out a{display:inline-block;line-height:44px;padding:0 6px;margin:0 -2px}
   header p{display:none}
-  .sx .sl{position:static;width:auto;max-width:none;border:0;box-shadow:none;padding:0;margin-top:6px}
 }
 details.line>.ws{padding-top:14px}
 .dog{font:600 14px Inter,sans-serif;background:var(--band);color:#fff;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
@@ -160,11 +147,6 @@ const kgTag=(b,extra)=>b?`<span class="kg"><em>${rub(b.perKg)} р/кг</em><smal
 const chip=c=>{
   const head=c.inStock?`${c.fromPrice?'от ':''}${rub(c.price)} р`:'нет в наличии';
   const tail=[c.note,c.inStock?`${rub(c.perKg)} р/кг`:'',c.checkedLabel].filter(Boolean).map(x=>`<span class="nw">${esc(x)}</span>`).join(' · ');
-  if(c.list){  // несколько карточек Ozon одного веса — выпадающий список
-    const items=c.list.map(x=>`<li><a${x.url?` href="${esc(x.url)}"`:''} target="_blank" rel="noopener">${x.price?rub(x.price)+' р':'нет цены'} — ${esc(x.seller)}${NEW}</a>${x.note?` <i>· ${esc(x.note)}</i>`:''}</li>`).join('');
-    const more=c.more?`<li class="more">ещё ${c.more} — в «других продавцах» на карточке Ozon</li>`:'';
-    return `<details class="s sx${c.top?' top':''}"><summary><span><strong>${head}</strong>${esc(c.shop)} ▾<br><i>${tail}</i></span></summary><ul class="sl">${items}${more}</ul></details>`;
-  }
   return `<a class="s${c.top?' top':''}"${c.url?` href="${esc(c.url)}"`:''} target="_blank" rel="noopener"><strong>${head}</strong>${esc(c.shop)}${NEW}<br><i>${tail}</i></a>`;
 };
 // «нет в наличии» — одной серой строкой под ценами (магазины — ссылками)
@@ -206,9 +188,6 @@ function openLine(){const d=location.hash.startsWith('#l-')&&document.getElement
 addEventListener('hashchange',openLine);openLine();
 document.getElementById('best').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();openLine();}});
 document.getElementById('dogs').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();openLine();}});
-// список Ozon: закрыть по клику вне его и по Esc
-document.addEventListener('click',e=>{for(const d of document.querySelectorAll('details.sx[open]'))if(!d.contains(e.target))d.open=false;});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('details.sx[open]'))d.open=false;});
 </script>
 </body>
 </html>

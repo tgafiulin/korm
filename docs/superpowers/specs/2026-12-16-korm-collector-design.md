@@ -123,7 +123,7 @@ note = "Adult Lamb & Rice (Ягнёнок и рис), для взрослых с
 
 | Площадка | Как | Что даёт |
 |---|---|---|
-| Onliner | `GET https://shop.api.onliner.by/products/<key>/positions?town=all` (JSON, без авторизации), имена магазинов — `shops[shop_id].title` | все магазины Onliner по карточке: цена, срок; на странице — одна плашка «от X, N магазинов», ссылка `https://catalog.onliner.by/foodfordog/<производитель>/<key>#prices` |
+| Onliner | `GET https://shop.api.onliner.by/products/<key>/positions?town=all` (JSON, без авторизации), имена магазинов — `shops[shop_id].title` | все магазины Onliner по карточке: цена, срок; на странице — одна плашка «от X» (без числа магазинов), ссылка `https://catalog.onliner.by/foodfordog/<производитель>/<key>#prices` |
 | Lix | страница товара, `[itemprop=price]@content`; `0` или «Нет в наличии» → нет в наличии | цена Lix |
 | AMD | страница товара, JSON-LD `offers.price`, `availability` | цена AMD |
 | kormbosch.by (импортёр) | страница товара, варианты веса и наборы с ценой и «В наличии/Нет в наличии»; `option` в каталоге выбирает вариант | цены одиночных мешков и наборов |

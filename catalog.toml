@@ -32,11 +32,7 @@ note = "Adult Lamb & Rice (Ягнёнок и рис), для взрослых с
       { site = "wildberries", id = 212001997 },
     ]
 
-    [[line.flavor.weight]]
-    kg = 6
-    sources = [
-      { site = "wildberries", id = 563949667 },
-    ]
+    # 6 кг не берём: на Wildberries это 2 пачки по 3 кг и дороже (решение владельца 17.12.2026)
 
     [[line.flavor.weight]]
     kg = 15

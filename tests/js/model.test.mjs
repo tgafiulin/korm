@@ -57,7 +57,7 @@ test('лучшая цена за кг без наборов и без «нет �
   assert.deepEqual(w3.chips.map(c => [c.shop, c.inStock, c.top]), [['Lix2', true, true], ['Lix', false, false]]);
 });
 
-test('Onliner одной карточки сворачивается в одну плашку «от»', () => {
+test('Onliner одной карточки — одна плашка «от» без числа магазинов', () => {
   const v = buildView(catalog, prices([
     offer(S15, 'onliner', 'Лепшы сябар', '196.00', { url: ONL, note: 'послезавтра' }),
     offer(S15, 'onliner', 'ZolotayaAkula', '232.00', { url: ONL }),
@@ -69,8 +69,8 @@ test('Onliner одной карточки сворачивается в одну
   assert.equal(chips.length, 2);
   assert.deepEqual(
     { shop: chips[0].shop, price: chips[0].price, fromPrice: chips[0].fromPrice, note: chips[0].note, via: chips[0].via, url: chips[0].url, top: chips[0].top },
-    { shop: 'Onliner', price: '196.00', fromPrice: true, note: '3 магазина', via: 'onliner', url: ONL, top: true });
-  assert.deepEqual([chips[1].via, chips[1].fromPrice, chips[1].note], ['wildberries', true, '8 предложений']);
+    { shop: 'Onliner', price: '196.00', fromPrice: true, note: undefined, via: 'onliner', url: ONL, top: true });
+  assert.deepEqual([chips[1].via, chips[1].fromPrice, chips[1].note], ['wildberries', true, undefined]);  // число продавцов не пишем
   const one = weightOf(v, S3).chips[0];
   assert.deepEqual([one.shop, one.fromPrice, one.note], ['Onliner', false, 'Golden']);
 });
@@ -112,61 +112,31 @@ const oz = (id, price, extra = {}) => ({ slot: S3, productId: id, url: `https://
 const ozChips = manualPrices => weightOf(buildView(catalog, prices([]), { ozon: { prices: manualPrices, bindings: [] } }, NOW), S3)
   .chips.filter(c => c.via === 'ozon');
 
-test('одна карточка Ozon с «У других продавцов»: «от» минимум, без списка', () => {
+test('одна карточка Ozon с «У других продавцов»: «от» минимум, без числа продавцов', () => {
   const [a] = ozChips([oz('1', '64.70', { others: { from: '66.09', count: 2 } })]);
-  assert.deepEqual([a.price, a.fromPrice, a.note, a.list], ['64.70', true, '3 продавца', undefined]);
+  assert.deepEqual([a.price, a.fromPrice, a.note, a.list], ['64.70', true, undefined, undefined]);
   const [b] = ozChips([oz('2', '95.60', { others: { from: '61.00', count: 1 } })]);
-  assert.deepEqual([b.price, b.fromPrice, b.note], ['61.00', true, '2 продавца']);
+  assert.deepEqual([b.price, b.fromPrice, b.url], ['61.00', true, 'https://ozon.by/product/x-2/']);
 });
 
-test('несколько карточек Ozon одного веса — одна плашка со списком', () => {
+test('несколько карточек Ozon одного веса — одна плашка со ссылкой на самую дешёвую, без списка', () => {
   const chips = ozChips([oz('2', '95.60', { seller: 'ПапаЗоо' }),
     oz('1', '64.70', { seller: 'еврокормбел', others: { from: '66.09', count: 2 } }),
     oz('3', '66.09', { seller: 'Хорошо и Вкусно', cardPrice: '60.00' })]);
   assert.equal(chips.length, 1);
   const c = chips[0];
-  assert.deepEqual([c.shop, c.price, c.fromPrice, c.url, c.note], ['Ozon', '64.70', true, 'https://ozon.by/product/x-1/', '3 продавца']);
-  assert.deepEqual(c.list, [
-    { seller: 'еврокормбел', price: '64.70', url: 'https://ozon.by/product/x-1/' },
-    { seller: 'Хорошо и Вкусно', price: '66.09', url: 'https://ozon.by/product/x-3/', note: 'с Ozon Картой 60,00 BYN' },
-    { seller: 'ПапаЗоо', price: '95.60', url: 'https://ozon.by/product/x-2/' },
-  ]);
+  assert.deepEqual([c.shop, c.price, c.fromPrice, c.url, c.note, c.list, c.more],
+    ['Ozon', '64.70', true, 'https://ozon.by/product/x-1/', undefined, undefined, undefined]);
 });
 
-const SELLERS = { from: '66.09', count: 2, sellers: [{ seller: 'Хорошо и Вкусно', price: '66.09' }, { seller: 'ПапаЗоо', price: '95.60' }] };
-
-test('продавцы из окошка Ozon — в списке, ссылка на карточку с окошком', () => {
-  const [c] = ozChips([oz('1', '64.70', { seller: 'еврокормбел', others: SELLERS })]);
-  assert.deepEqual([c.price, c.note, c.url], ['64.70', '3 продавца', 'https://ozon.by/product/x-1/']);
-  assert.deepEqual(c.list, [
-    { seller: 'еврокормбел', price: '64.70', url: 'https://ozon.by/product/x-1/' },
-    { seller: 'Хорошо и Вкусно', price: '66.09', url: 'https://ozon.by/product/x-1/', note: 'из «других продавцов» на карточке' },
-    { seller: 'ПапаЗоо', price: '95.60', url: 'https://ozon.by/product/x-1/', note: 'из «других продавцов» на карточке' },
-  ]);
+test('у самой дешёвой карточки Ozon — цена с Ozon Картой', () => {
+  const [c] = ozChips([oz('1', '70.00', { cardPrice: '66.00' }), oz('2', '80.00')]);
+  assert.deepEqual([c.price, c.note], ['70.00', 'с Ozon Картой 66,00 BYN']);
 });
 
-test('продавец из окошка, чья карточка сохранена, не дублируется', () => {
-  const [c] = ozChips([oz('1', '64.70', { seller: 'еврокормбел', others: SELLERS }), oz('2', '95.60', { seller: 'ПапаЗоо' })]);
-  assert.equal(c.note, '3 продавца');
-  assert.deepEqual(c.list.map(x => [x.seller, x.url]), [
-    ['еврокормбел', 'https://ozon.by/product/x-1/'], ['Хорошо и Вкусно', 'https://ozon.by/product/x-1/'],
-    ['ПапаЗоо', 'https://ozon.by/product/x-2/']]);
-});
-
-test('продавцов на Ozon больше, чем в списке, — chip.more, без подписей у строк', () => {
-  const [c] = ozChips([oz('1', '64.70', { others: { from: '66.09', count: 3 } }), oz('2', '70.00')]);
-  assert.equal(c.note, '4 продавца');
-  assert.equal(c.list.length, 2);
-  assert.equal(c.more, 2);
-  assert.ok(c.list.every(x => x.note === undefined));
-  const [d] = ozChips([oz('1', '64.70', { others: { from: '66.09', count: 1 } }), oz('2', '66.09')]);
-  assert.equal(d.more, undefined);
-});
-
-test('в списке Ozon устаревшие карточки подписаны и не дают цену плашки', () => {
+test('Ozon: устаревшие карточки не дают цену плашки', () => {
   const [c] = ozChips([oz('1', '70.00'), oz('2', '40.00', { checkedAt: '2026-12-01T20:00:00+03:00' })]);
-  assert.deepEqual([c.price, c.url, c.top], ['70.00', 'https://ozon.by/product/x-1/', true]);
-  assert.deepEqual(c.list.map(x => [x.price, x.note]), [['40.00', 'устарела, проверено 01.12'], ['70.00', undefined]]);
+  assert.deepEqual([c.price, c.url, c.top, c.note], ['70.00', 'https://ozon.by/product/x-1/', true, undefined]);
   const [d] = ozChips([oz('2', '40.00', { checkedAt: '2026-12-01T20:00:00+03:00' }), oz('3', '45.00', { checkedAt: '2026-12-02T20:00:00+03:00' })]);
   assert.match(d.note, /устарела/);
   assert.equal(d.top, false);
