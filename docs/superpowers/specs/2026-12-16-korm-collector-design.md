@@ -128,6 +128,7 @@ note = "Adult Lamb & Rice (Ягнёнок и рис), для взрослых с
 | AMD | страница товара, JSON-LD `offers.price`, `availability` | цена AMD |
 | kormbosch.by (импортёр) | страница товара, варианты веса и наборы с ценой и «В наличии/Нет в наличии»; `option` в каталоге выбирает вариант | цены одиночных мешков и наборов |
 | Zoobazar | `GET https://zoobazar.by/local/ajax/search.php?id=11571&query=<название>&limit=20&categories=0&fields=true`, элемент с нужным `url`; `price`, `is_presence` | цена Zoobazar |
+| stox.by | страница товара, JSON-LD `offers.price`, `priceCurrency`, `availability` | цена stox.by |
 | Wildberries | карточка `https://www.wildberries.by/catalog/<id>/detail.aspx`; сайт показывает проверку браузера, которая проходит сама за несколько секунд в обычном (видимом) окне Playwright | минимальная цена по карточке |
 | Ozon | только закладка (ниже) | цена, продавец, дата |
 

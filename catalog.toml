@@ -198,6 +198,7 @@ note = "Sensitive Lamb & Rice (Ягнёнок и рис), для чувстви�
       { site = "onliner", key = "sensitive_lamb_3" },
       { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/", option = "3 кг" },
       { site = "wildberries", id = 211827413 },
+      { site = "stox", url = "https://stox.by/product/suhoj-korm-dla-sobak-bosch-sensitive-lamb-rice-3-kg-sensitiv-agnenok-s-risom" },
       { site = "zoobazar", url = "https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_bosch_dlya_vzroslykh_sobak_s_chuvstvitelnym_pishchevareniem_s_yagnyenkom_i_risom_sensitive_with_2/", query = "Корм Bosch для взрослых собак с чувствительным пищеварением" },
     ]
 
@@ -207,6 +208,7 @@ note = "Sensitive Lamb & Rice (Ягнёнок и рис), для чувстви�
       { site = "onliner", key = "sensitive_lamb15" },
       { site = "kormbosch", url = "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/", option = "15 кг" },
       { site = "wildberries", id = 211828921 },
+      { site = "stox", url = "https://stox.by/product/suhoj-korm-dla-sobak-bosch-sensitive-lamb-rice-15-kg-sensitiv-agnenok-s-risom" },
     ]
 
     [[line.flavor.weight]]

@@ -15,6 +15,7 @@ SITES: dict[str, tuple[str, ...]] = {
     "kormbosch": ("url", "option"),
     "zoobazar": ("url", "query"),
     "wildberries": ("id",),
+    "stox": ("url",),
     "ozon": ("url",),
 }
 REF_FIELDS = ("site", "key", "maker", "url", "id", "option", "query")

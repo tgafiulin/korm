@@ -34,3 +34,16 @@ def test_senior_bags_2_5_and_12_5_pack_of_5_is_a_set():
     senior = [(s, w.is_set) for s, line, _, w in iter_slots(c) if line.id == "bosch-senior"]
     assert senior == [("bosch-senior/senior/2.5", False), ("bosch-senior/senior/12.5", False),
                       ("bosch-senior/senior/5 × 2,5 кг", True)]
+
+
+def test_stox_cards_for_sensitive_and_every_catalog_site_has_a_fetcher():
+    from korm.catalog import SITES
+    from korm.runner import make_fetchers
+    c = load_catalog(ROOT / "catalog.toml")
+    stox = sorted(s for s, _, _, w in iter_slots(c) for r in w.sources if r.site == "stox")
+    assert stox == ["bosch-sensitive/lamb-rice/15", "bosch-sensitive/lamb-rice/3"]
+    fetchers, close = make_fetchers()
+    try:
+        assert set(SITES) - {"ozon"} == set(fetchers)
+    finally:
+        close()

@@ -82,6 +82,7 @@ note = "Adult Lamb & Rice (Ягнёнок и рис), для взрослых с
       { site = "amd", url = "https://www.amd.by/korma-dlya-sobak/..." },
       { site = "kormbosch", url = "https://kormbosch.by/catalog/...", option = "15 кг" },  # подпись варианта
       { site = "zoobazar", url = "https://zoobazar.by/catalog/...", query = "Корм Bosch для взрослых собак" },
+      { site = "stox", url = "https://stox.by/product/..." },
       { site = "wildberries", id = 1479184869 },               # номер из адреса карточки
       { site = "ozon", url = "https://ozon.by/product/...-123456/" },  # цену даёт только закладка
     ]

@@ -152,6 +152,7 @@ def make_fetchers() -> tuple[dict[str, Fetcher], Callable[[], None]]:
     from korm.sources.kormbosch import KormboschFetcher
     from korm.sources.lix import LixFetcher
     from korm.sources.onliner import OnlinerFetcher
+    from korm.sources.stox import StoxFetcher
     from korm.sources.wildberries import PlaywrightPages, WildberriesFetcher
     from korm.sources.zoobazar import ZoobazarFetcher
 
@@ -163,6 +164,7 @@ def make_fetchers() -> tuple[dict[str, Fetcher], Callable[[], None]]:
         "amd": AmdFetcher(http),
         "kormbosch": KormboschFetcher(http),
         "zoobazar": ZoobazarFetcher(http),
+        "stox": StoxFetcher(http),
         "wildberries": WildberriesFetcher(pages),
     }
 
