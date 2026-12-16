@@ -139,6 +139,20 @@
     "seller": "еврокормбел",
     "others": null,
     "checkedAt": "2026-12-16T20:28:14.584Z"
+   },
+   {
+    "slot": "bosch-senior/senior/2.5",
+    "productId": "1583716676",
+    "url": "https://ozon.by/product/korm-dlya-pozhilyh-sobak-bosch-senior-bosh-senor-2-5-kg-1583716676/",
+    "title": "Корм для пожилых собак Bosch Senior Бош Сеньор 2,5 кг",
+    "price": "57.77",
+    "cardPrice": null,
+    "seller": "еврокормбел",
+    "others": {
+     "from": "60.55",
+     "count": 2
+    },
+    "checkedAt": "2026-12-16T20:31:42.183Z"
    }
   ],
   "bindings": [
@@ -189,6 +203,10 @@
    {
     "productId": "1560207947",
     "slot": "bosch-sensitive/lamb-rice/15"
+   },
+   {
+    "productId": "1583716676",
+    "slot": "bosch-senior/senior/2.5"
    }
   ]
  }
