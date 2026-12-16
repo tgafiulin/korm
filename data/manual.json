@@ -186,6 +186,20 @@
     "seller": "ЗооОптТорг.РФ",
     "others": null,
     "checkedAt": "2026-12-16T20:34:23.234Z"
+   },
+   {
+    "slot": "rc-medium-digestive/medium-digestive/3",
+    "productId": "1884564468",
+    "url": "https://ozon.by/product/suhoy-korm-royal-canin-medium-digestive-care-dlya-vzroslyh-sobak-srednih-porod-vesom-11-25-kg-1884564468/",
+    "title": "Сухой корм, Royal Canin Medium Digestive Care, для взрослых собак средних пород (весом 11-25 кг) с чувствительной пищеварительной системой, 3 кг",
+    "price": "118.08",
+    "cardPrice": null,
+    "seller": "Мой питомец",
+    "others": {
+     "from": "118.58",
+     "count": 12
+    },
+    "checkedAt": "2026-12-16T20:36:36.609Z"
    }
   ],
   "bindings": [
@@ -252,6 +266,10 @@
    {
     "productId": "363528058",
     "slot": "rc-mini-digestive/mini-digestive/3"
+   },
+   {
+    "productId": "1884564468",
+    "slot": "rc-medium-digestive/medium-digestive/3"
    }
   ]
  }
