@@ -138,3 +138,11 @@ test('живая карточка Ozon: цена, продавец из sellerCe
     price: '95.60', cardPrice: null, seller: 'ПапаЗоо',
   });
 });
+
+import { isOldBookmark } from '../../js/ozon.mjs';
+
+test('старая закладка распознаётся', () => {
+  assert.equal(isOldBookmark({ type: 'korm-ozon' }), true);
+  assert.equal(isOldBookmark({ type: 'korm-ozon', v: 2 }), true);
+  assert.equal(isOldBookmark({ type: 'korm-ozon', v: 3 }), false);
+});

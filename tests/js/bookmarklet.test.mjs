@@ -86,3 +86,15 @@ test('закладка забирает и блоки продавцов и пр
     'state-webProductHeading-2', 'state-webSellerList-4',
   ]);
 });
+
+test('в сообщении версия закладки и имена всех блоков страницы (без содержимого)', () => {
+  const posted = [];
+  const w = { postMessage: m => posted.push(m) };
+  const div = (id, state = '{"x":1}') => ({ id, getAttribute: () => state });
+  const c = runIn('ozon.by', { divs: [div('state-webPrice-1'), div('state-webGallery-7'), div('state-webAspects-9', null)],
+    opened: { window: w } });
+  c.listeners[0][1]({ origin: SITE, source: w, data: { type: 'korm-ready' } });
+  assert.equal(posted[0].v, 3);
+  assert.deepEqual([...posted[0].ids], ['state-webPrice-1', 'state-webGallery-7', 'state-webAspects-9']);
+  assert.deepEqual(Object.keys(posted[0].widgets), ['state-webPrice-1']);
+});

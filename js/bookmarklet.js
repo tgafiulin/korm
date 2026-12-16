@@ -11,14 +11,17 @@
     return;
   }
   const widgets = {};
+  const ids = [];
   // цена, название, продавец и всё, что похоже на блоки продавцов/предложений (другие продавцы)
   const wanted = /^state-web(Price|ProductHeading|CurrentSeller)-|^state-.*(seller|offer)/i;
   document.querySelectorAll('div[id^="state-"]')
     .forEach(d => {
+      ids.push(d.id);
       const s = d.getAttribute('data-state');
       if (s && wanted.test(d.id)) widgets[d.id] = s;
     });
-  const msg = { type: 'korm-ozon', url: location.href, widgets };
+  // v — версия закладки; ids — имена всех блоков страницы (для починки разбора, без содержимого)
+  const msg = { type: 'korm-ozon', v: 3, url: location.href, widgets, ids };
   const w = window.open(PAGE, 'korm-ozon');
   if (!w) {
     alert('Браузер не дал открыть окно: разрешите всплывающие окна для ozon.by и нажмите закладку ещё раз');

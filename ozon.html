@@ -31,7 +31,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <div class="box" id="status">Жду данные от закладки… Откройте карточку товара на ozon.by и нажмите закладку «Цена Ozon → korm».</div>
 
   <div class="box" id="setup" hidden>
-    <b>Как добавить закладку (один раз).</b> Перетащите кнопку <a id="bm" class="bm" href="javascript:(()%20%3D%3E%20%7B%20const%20SITE%20%3D%20'https%3A%2F%2Ftgafiulin.github.io'%3B%20const%20PAGE%20%3D%20SITE%20%2B%20'%2Fkorm%2Fozon.html'%3B%20if%20(!%2F(%5E%7C%5C.)ozon%5C.by%24%2F.test(location.hostname))%20%7B%20alert('%D0%9E%D1%82%D0%BA%D1%80%D0%BE%D0%B9%D1%82%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D1%83%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%20%D0%BD%D0%B0%20ozon.by')%3B%20return%3B%20%7D%20const%20widgets%20%3D%20%7B%7D%3B%20const%20wanted%20%3D%20%2F%5Estate-web(Price%7CProductHeading%7CCurrentSeller)-%7C%5Estate-.*(seller%7Coffer)%2Fi%3B%20document.querySelectorAll('div%5Bid%5E%3D%22state-%22%5D')%20.forEach(d%20%3D%3E%20%7B%20const%20s%20%3D%20d.getAttribute('data-state')%3B%20if%20(s%20%26%26%20wanted.test(d.id))%20widgets%5Bd.id%5D%20%3D%20s%3B%20%7D)%3B%20const%20msg%20%3D%20%7B%20type%3A%20'korm-ozon'%2C%20url%3A%20location.href%2C%20widgets%20%7D%3B%20const%20w%20%3D%20window.open(PAGE%2C%20'korm-ozon')%3B%20if%20(!w)%20%7B%20alert('%D0%91%D1%80%D0%B0%D1%83%D0%B7%D0%B5%D1%80%20%D0%BD%D0%B5%20%D0%B4%D0%B0%D0%BB%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D0%BE%D0%BA%D0%BD%D0%BE%3A%20%D1%80%D0%B0%D0%B7%D1%80%D0%B5%D1%88%D0%B8%D1%82%D0%B5%20%D0%B2%D1%81%D0%BF%D0%BB%D1%8B%D0%B2%D0%B0%D1%8E%D1%89%D0%B8%D0%B5%20%D0%BE%D0%BA%D0%BD%D0%B0%20%D0%B4%D0%BB%D1%8F%20ozon.by%20%D0%B8%20%D0%BD%D0%B0%D0%B6%D0%BC%D0%B8%D1%82%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D1%83%20%D0%B5%D1%89%D1%91%20%D1%80%D0%B0%D0%B7')%3B%20return%3B%20%7D%20const%20onMessage%20%3D%20e%20%3D%3E%20%7B%20if%20(e.origin%20%3D%3D%3D%20SITE%20%26%26%20e.source%20%3D%3D%3D%20w%20%26%26%20e.data%20%26%26%20e.data.type%20%3D%3D%3D%20'korm-ready')%20%7B%20w.postMessage(msg%2C%20SITE)%3B%20window.removeEventListener('message'%2C%20onMessage)%3B%20%7D%20%7D%3B%20window.addEventListener('message'%2C%20onMessage)%3B%20%7D)()%3B">Цена Ozon → korm</a>
+    <b>Как добавить закладку (один раз).</b> Перетащите кнопку <a id="bm" class="bm" href="javascript:(()%20%3D%3E%20%7B%20const%20SITE%20%3D%20'https%3A%2F%2Ftgafiulin.github.io'%3B%20const%20PAGE%20%3D%20SITE%20%2B%20'%2Fkorm%2Fozon.html'%3B%20if%20(!%2F(%5E%7C%5C.)ozon%5C.by%24%2F.test(location.hostname))%20%7B%20alert('%D0%9E%D1%82%D0%BA%D1%80%D0%BE%D0%B9%D1%82%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D1%83%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%20%D0%BD%D0%B0%20ozon.by')%3B%20return%3B%20%7D%20const%20widgets%20%3D%20%7B%7D%3B%20const%20ids%20%3D%20%5B%5D%3B%20const%20wanted%20%3D%20%2F%5Estate-web(Price%7CProductHeading%7CCurrentSeller)-%7C%5Estate-.*(seller%7Coffer)%2Fi%3B%20document.querySelectorAll('div%5Bid%5E%3D%22state-%22%5D')%20.forEach(d%20%3D%3E%20%7B%20ids.push(d.id)%3B%20const%20s%20%3D%20d.getAttribute('data-state')%3B%20if%20(s%20%26%26%20wanted.test(d.id))%20widgets%5Bd.id%5D%20%3D%20s%3B%20%7D)%3B%20const%20msg%20%3D%20%7B%20type%3A%20'korm-ozon'%2C%20v%3A%203%2C%20url%3A%20location.href%2C%20widgets%2C%20ids%20%7D%3B%20const%20w%20%3D%20window.open(PAGE%2C%20'korm-ozon')%3B%20if%20(!w)%20%7B%20alert('%D0%91%D1%80%D0%B0%D1%83%D0%B7%D0%B5%D1%80%20%D0%BD%D0%B5%20%D0%B4%D0%B0%D0%BB%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D0%BE%D0%BA%D0%BD%D0%BE%3A%20%D1%80%D0%B0%D0%B7%D1%80%D0%B5%D1%88%D0%B8%D1%82%D0%B5%20%D0%B2%D1%81%D0%BF%D0%BB%D1%8B%D0%B2%D0%B0%D1%8E%D1%89%D0%B8%D0%B5%20%D0%BE%D0%BA%D0%BD%D0%B0%20%D0%B4%D0%BB%D1%8F%20ozon.by%20%D0%B8%20%D0%BD%D0%B0%D0%B6%D0%BC%D0%B8%D1%82%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D1%83%20%D0%B5%D1%89%D1%91%20%D1%80%D0%B0%D0%B7')%3B%20return%3B%20%7D%20const%20onMessage%20%3D%20e%20%3D%3E%20%7B%20if%20(e.origin%20%3D%3D%3D%20SITE%20%26%26%20e.source%20%3D%3D%3D%20w%20%26%26%20e.data%20%26%26%20e.data.type%20%3D%3D%3D%20'korm-ready')%20%7B%20w.postMessage(msg%2C%20SITE)%3B%20window.removeEventListener('message'%2C%20onMessage)%3B%20%7D%20%7D%3B%20window.addEventListener('message'%2C%20onMessage)%3B%20%7D)()%3B">Цена Ozon → korm</a>
     на панель закладок браузера (показать панель: Ctrl+Shift+B). Потом на карточке корма на ozon.by нажмите закладку —
     здесь откроется найденная цена. Подробнее — в README проекта.
   </div>
@@ -55,10 +55,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <button type="button" class="main" id="save" hidden disabled>Сохранить</button>
   <button type="button" id="copy" hidden>Скопировать данные страницы</button>
   <div class="box" id="done" hidden></div>
+  <div class="box mute" id="old" hidden>Закладка устарела: удалите её и перетащите заново кнопку с этой страницы (откройте ozon.html без закладки).</div>
 </main>
 
 <script type="module">
-import { parseOzon, findSlot, saveOzonPrice } from './js/ozon.mjs';
+import { parseOzon, findSlot, saveOzonPrice, isOldBookmark } from './js/ozon.mjs';
 
 const OZON_ORIGINS = ['https://ozon.by', 'https://www.ozon.by'];
 const TOKEN_KEY = 'korm.githubToken';
@@ -95,6 +96,7 @@ function refreshSave() {
 
 function show(msg) {
   message = msg;
+  $('old').hidden = !isOldBookmark(msg);
   const r = parseOzon(msg);
   if (r.error) {
     parsed = null;
