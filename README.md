@@ -46,7 +46,7 @@ python -m http.server                  # страница локально: http
 16.12 09:14 сбор начат
 16.12 09:16 onliner: 66 цен, ok
 16.12 09:16 lix: ошибка blocked (новых цен: 0, прошлые оставлены с их датой)
-16.12 09:16 подозрительно низкая цена: bosch-adult/lamb-rice/3 — Wildberries 38.44 BYN, от, 5 предложений (у остальных обычно 48.00), проверьте: https://www.wildberries.by/catalog/212001997/detail.aspx
+16.12 09:16 подозрительно низкая цена: bosch-adult/lamb-rice/3 — Wildberries 38.44 BYN, от, 5 предложений (у остальных обычно 48.00), проверьте: https://www.wildberries.by/catalog/2374100298/other-sellers
 16.12 09:16 git: опубликовано
 ```
 

@@ -48,3 +48,13 @@ def test_write_json_is_utf8_and_readable(tmp_path):
 
 def test_load_missing_file_is_none(tmp_path):
     assert load_prices(tmp_path / "nope.json") is None
+
+
+def test_card_round_trip_and_absent_when_none(tmp_path):
+    o = Offer(slot="s", site="wildberries", shop="Wildberries", price=Decimal("1.00"), in_stock=True,
+              url="https://wb/2/other-sellers", checked_at=NOW, card="https://wb/1/detail.aspx")
+    d = PricesDoc(collected_at=NOW, sites={}, offers=(o,))
+    p = tmp_path / "p.json"
+    write_json(p, dump_prices(d))
+    assert load_prices(p) == d
+    assert "card" not in dump_prices(doc())["offers"][0]

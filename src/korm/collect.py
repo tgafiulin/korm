@@ -40,7 +40,7 @@ def collect(catalog: Catalog, fetchers: Mapping[str, Fetcher], previous: PricesD
                     ok[ref.site], error[ref.site] = False, kind
                 url = people_url(ref)
                 offers.extend(replace(o, stale=True) for o in prev
-                              if o.slot == slot and o.site == ref.site and o.url == url)
+                              if o.slot == slot and o.site == ref.site and (o.card or o.url) == url)
                 continue
             offers.extend(got)
             count[ref.site] += len(got)

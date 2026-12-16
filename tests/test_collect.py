@@ -160,3 +160,15 @@ def test_normal_spread_and_thin_slots_are_not_suspicious():
         _o("Gone", None, in_stock=False), _o("Old", "1.00", in_stock=False),
     ))
     assert suspicious_prices(doc) == []
+
+
+def test_failed_site_keeps_offer_whose_url_differs_from_card():
+    # Wildberries ссылается на страницу продавцов самого дешёвого артикула; переносим по card
+    card = "https://www.wildberries.by/catalog/1479184869/detail.aspx"
+    prev = doc_with(Offer(slot="bosch-adult/lamb-rice/15", site="wildberries", shop="Wildberries",
+                          price=Decimal("200.00"), in_stock=True, url="https://www.wildberries.by/catalog/1/other-sellers",
+                          checked_at=YESTERDAY, card=card))
+    f = all_fetchers()
+    f["wildberries"] = Raising("blocked")
+    wb = [o for o in collect(CAT, f, prev, NOW).offers if o.site == "wildberries"]
+    assert len(wb) == 1 and wb[0].stale and wb[0].card == card

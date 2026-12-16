@@ -1,11 +1,14 @@
-"""Wildberries (wildberries.by): карточка в видимом окне Chromium.
+"""Wildberries (wildberries.by): страница «Предложения продавцов» в видимом окне Chromium.
 
 Обычный HTTP-запрос получает 498 и страницу «Проверяем браузер» (антибот). В обычном видимом
 окне Playwright со штатными настройками проверка проходит сама за несколько секунд — ничего
 не нажимаем и не маскируем. Не прошла за 20 с → blocked.
 
-Цена — элемент с классом priceBlockFinalPrice--<хеш>. На карточке бывает «Все N предложений
-от X BYN» (другие продавцы того же товара): берём минимальную цену по карточке.
+Берём https://www.wildberries.by/catalog/<id>/other-sellers: первая строка — наша карточка,
+дальше другие продавцы того же товара (у них свои артикулы). Цена — минимальная; ссылка — на
+страницу продавцов самого дешёвого артикула: там он основной, остальные списком (решение
+владельца 16.12.2026). Каждая строка — блок productLine--<хеш> со ссылкой /catalog/<id>/detail.aspx
+и ценой productLinePriceNow--<хеш>; продавцы — li.item--<хеш> с ценой priceNow--<хеш>.
 """
 from __future__ import annotations
 
@@ -21,12 +24,14 @@ from korm.catalog import SourceRef, people_url
 from korm.money import money
 from korm.sources.base import Offer, SourceError
 
+SELLERS_URL = "https://www.wildberries.by/catalog/{id}/other-sellers"
 TIMEOUT_S = 20
-BYN = re.compile(r"(\d[\d\s  ]*(?:[.,]\d{1,2})?)\s*BYN")
-OTHERS = re.compile(r"Все\s+(\d+)\s+предложени\w*\s+от\s+(\d[\d\s  ]*(?:[.,]\d{1,2})?)\s*BYN")
+BYN = re.compile(r"(\d[\d\s\u00a0\u202f]*(?:[.,]\d{1,2})?)\s*BYN")
 SOLD_OUT = ("нет в наличии", "товар закончился", "закончился")
-FINAL_PRICE = re.compile(r"^priceBlockFinalPrice--")
-LINE_PRICE = re.compile(r"^productLinePriceNow--")
+LINE = re.compile(r"^productLine--")          # наша карточка
+ITEM = re.compile(r"^item--")                  # строки других продавцов: li.item--<хеш>
+LINE_PRICE = re.compile(r"^(productLinePriceNow|priceNow)--")
+ARTICLE = re.compile(r"/catalog/(\d+)/detail")
 
 
 class PageGetter(Protocol):
@@ -39,38 +44,31 @@ def is_check_page(html: str) -> bool:
 
 def _byn(text: str) -> Decimal | None:
     m = BYN.search(text)
-    return money(re.sub(r"[\s  ]", "", m.group(1))) if m else None
+    return money(re.sub(r"[\s\u00a0\u202f]", "", m.group(1))) if m else None
 
 
-def parse_others(html: str) -> tuple[int, Decimal] | None:
-    text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
-    m = OTHERS.search(text)
-    if not m:
-        return None
-    return int(m.group(1)), money(re.sub(r"[\s  ]", "", m.group(2)))
-
-
-def parse_card(html: str) -> tuple[Decimal | None, bool]:
-    """(цена, в наличии). Цены нет и нет пометки «нет в наличии» → (None, True): разметка сменилась."""
+def parse_sellers(html: str) -> list[tuple[int, Decimal]]:
+    """[(артикул, цена)] — первой идёт наша карточка; строки без цены пропускаются."""
     soup = BeautifulSoup(html, "html.parser")
-    tag = soup.find(class_=FINAL_PRICE) or soup.find(class_=LINE_PRICE)
-    price = _byn(tag.get_text(" ", strip=True)) if tag is not None else None
-    if price is None:
-        text = soup.get_text(" ", strip=True).lower()
-        if any(s in text for s in SOLD_OUT):
-            return None, False
-        return None, True
-    others = parse_others(html)
-    if others and others[1] < price:
-        price = others[1]
-    return price, True
+    out = []
+    for line in [*soup.find_all(class_=LINE), *soup.find_all("li", class_=ITEM)]:
+        link = line.find("a", href=ARTICLE)
+        price_tag = line.find(class_=LINE_PRICE)
+        if link is None or price_tag is None:
+            continue
+        price = _byn(price_tag.get_text(" ", strip=True))
+        if price is not None:
+            out.append((int(ARTICLE.search(link["href"]).group(1)), price))
+    return out
+
+
+def _sold_out(html: str) -> bool:
+    text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True).lower()
+    return any(s in text for s in SOLD_OUT)
 
 
 def _ready(html: str) -> bool:
-    if is_check_page(html):
-        return False
-    price, in_stock = parse_card(html)
-    return price is not None or not in_stock
+    return not is_check_page(html) and (bool(parse_sellers(html)) or _sold_out(html))
 
 
 def _plural(n: int) -> str:
@@ -86,19 +84,22 @@ class WildberriesFetcher:
         self.pages = pages
 
     def fetch(self, ref: SourceRef, slot: str, now: datetime) -> list[Offer]:
-        url = people_url(ref)
+        url = SELLERS_URL.format(id=ref.id)
         html = self.pages.page_html(url, _ready, TIMEOUT_S)
         if is_check_page(html):
             raise SourceError("blocked", f"Wildberries: проверка браузера не прошла за {TIMEOUT_S} с")
-        price, in_stock = parse_card(html)
-        if price is None and in_stock:
-            raise SourceError("changed", f"Wildberries: цена не найдена: {url}")
-        note = None
-        others = parse_others(html) if price is not None else None
-        if others and others[1] <= price:
-            note = f"от, {others[0]} {_plural(others[0])}"
-        return [Offer(slot=slot, site="wildberries", shop="Wildberries", price=price, in_stock=in_stock,
-                      url=url, checked_at=now, note=note)]
+        sellers = parse_sellers(html)
+        card = people_url(ref)
+        if not sellers:
+            if _sold_out(html):
+                return [Offer(slot=slot, site="wildberries", shop="Wildberries", price=None, in_stock=False,
+                              url=url, checked_at=now, card=card)]
+            raise SourceError("changed", f"Wildberries: цены не найдены: {url}")
+        article, price = min(sellers, key=lambda s: s[1])
+        n = len(sellers)
+        note = f"от, {n} {_plural(n)}" if n > 1 else None
+        return [Offer(slot=slot, site="wildberries", shop="Wildberries", price=price, in_stock=True,
+                      url=SELLERS_URL.format(id=article), checked_at=now, note=note, card=card)]
 
 
 class PlaywrightPages:

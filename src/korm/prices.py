@@ -46,6 +46,7 @@ def dump_prices(doc: PricesDoc) -> dict:
                 "checked_at": _iso(o.checked_at),
                 "note": o.note,
                 "stale": o.stale,
+                **({"card": o.card} if o.card else {}),
             }
             for o in doc.offers
         ],
@@ -58,7 +59,7 @@ def _offer(d: dict) -> Offer:
         price=money(d["price"]) if d.get("price") is not None else None,
         in_stock=bool(d["in_stock"]), url=d["url"],
         checked_at=datetime.fromisoformat(d["checked_at"]),
-        note=d.get("note"), stale=bool(d.get("stale", False)),
+        note=d.get("note"), stale=bool(d.get("stale", False)), card=d.get("card"),
     )
 
 

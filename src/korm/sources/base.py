@@ -23,6 +23,7 @@ class Offer:
     checked_at: datetime
     note: str | None = None
     stale: bool = False
+    card: str | None = None  # карточка из каталога, если url предложения ведёт в другое место
 
 
 class SourceError(Exception):
