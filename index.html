@@ -64,7 +64,7 @@ details.fl>summary{padding:13px 18px 13px 30px}
 .w>b{font-family:Rubik,sans-serif;font-size:17px;padding-top:6px}
 .w>b small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mute)}
 .w.set{border-top:1px dashed var(--line);padding-top:10px}
-.shops{display:flex;flex-wrap:wrap;gap:8px}
+.shops{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
 .s{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.3;color:inherit;text-decoration:none;min-height:44px}
 .s:hover{border-color:var(--ink)}
 .s:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -72,6 +72,10 @@ details.fl>summary{padding:13px 18px 13px 30px}
 .s.top{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .s i{font-style:normal;color:var(--mute);font-size:12.5px}
 .none{color:var(--mute);font-size:14px;padding-top:6px}
+.sx>summary{display:block}
+.sl{list-style:none;margin:6px 0 2px;padding:0;font-size:13.5px}
+.sl li{border-top:1px solid var(--line);padding:5px 0}
+.sl a{color:inherit;font-weight:600}
 details.line>.ws{padding-top:14px}
 .dog{font:600 14px Inter,sans-serif;background:var(--band);color:#fff;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
 .sec{font-size:24px;margin:30px 0 12px}
@@ -117,6 +121,10 @@ const kgTag=(b,extra)=>b?`<span class="kg"><em>${rub(b.perKg)} р/кг</em><smal
 const chip=c=>{
   const head=c.inStock?`${c.fromPrice?'от ':''}${rub(c.price)} р`:'нет в наличии';
   const tail=[c.inStock?`${rub(c.perKg)} р/кг`:'',VIA[c.via],c.checkedLabel].filter(Boolean).join(' · ');
+  if(c.list){  // несколько карточек Ozon одного веса — выпадающий список
+    const items=c.list.map(x=>`<li><a${x.url?` href="${esc(x.url)}"`:''} target="_blank" rel="noopener">${x.price?rub(x.price)+' р':'нет цены'} — ${esc(x.seller)} ↗</a>${x.note?` <i>· ${esc(x.note)}</i>`:''}</li>`).join('');
+    return `<details class="s sx${c.top?' top':''}"><summary><span><strong>${head}</strong>${esc(c.shop)} ▾${c.note?` <i>· ${esc(c.note)}</i>`:''}<br><i>${esc(tail)}</i></span></summary><ul class="sl">${items}</ul></details>`;
+  }
   return `<a class="s${c.top?' top':''}"${c.url?` href="${esc(c.url)}"`:''} target="_blank" rel="noopener"><strong>${head}</strong>${esc(c.shop)} ↗${c.note?` <i>· ${esc(c.note)}</i>`:''}<br><i>${esc(tail)}</i></a>`;
 };
 const weights=ws=>`<div class="ws">${ws.map(w=>`<div class="w${w.set?' set':''}"><b>${esc(w.label)}${w.set?'<small>набор</small>':''}</b>${w.chips.length?`<div class="shops">${w.chips.map(chip).join('')}</div>`:'<div class="none">нет предложений</div>'}</div>`).join('')}</div>`;

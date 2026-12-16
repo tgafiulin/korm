@@ -144,7 +144,8 @@ import { isOldBookmark } from '../../js/ozon.mjs';
 test('старая закладка распознаётся', () => {
   assert.equal(isOldBookmark({ type: 'korm-ozon' }), true);
   assert.equal(isOldBookmark({ type: 'korm-ozon', v: 2 }), true);
-  assert.equal(isOldBookmark({ type: 'korm-ozon', v: 3 }), false);
+  assert.equal(isOldBookmark({ type: 'korm-ozon', v: 3 }), true);
+  assert.equal(isOldBookmark({ type: 'korm-ozon', v: 4 }), false);
 });
 
 const liveOthers = JSON.parse(readFileSync(new URL('./fixtures/ozon_payload_live_others.json', import.meta.url), 'utf8'));

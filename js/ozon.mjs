@@ -136,7 +136,7 @@ export async function saveOzonPrice({ token, entry, message, fetch = globalThis.
   throw new Error('manual.json одновременно меняли в другом месте — нажмите «Сохранить» ещё раз');
 }
 
-export const BOOKMARK_VERSION = 3;  // как v в js/bookmarklet.js
+export const BOOKMARK_VERSION = 4;  // как v в js/bookmarklet.js
 
 export function isOldBookmark(msg) {
   return !(msg && Number(msg.v) >= BOOKMARK_VERSION);

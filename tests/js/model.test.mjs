@@ -107,15 +107,39 @@ test('Ozon из manual.json встаёт в свой вес; старше 7 дн
   assert.equal(weightOf(v, S3).chips.find(c => c.shop === 'AMD').top, true);
 });
 
-test('Ozon с другими продавцами: цена «от» — минимум, в подписи число продавцов', () => {
-  const e = (id, price, from, count) => ({ slot: S3, productId: id, url: `https://ozon.by/product/x-${id}/`, title: '',
-    price, cardPrice: null, seller: 'X', checkedAt: '2026-12-15T20:00:00+03:00', others: { from, count } });
-  const manual = { ozon: { prices: [e('1', '64.70', '66.09', 2), e('2', '95.60', '61.00', 1)], bindings: [] } };
-  const chips = weightOf(buildView(catalog, prices([]), manual, NOW), S3).chips;
-  const a = chips.find(c => c.url.endsWith('x-1/')), b = chips.find(c => c.url.endsWith('x-2/'));
-  assert.deepEqual([a.price, a.fromPrice, a.note], ['64.70', true, '3 продавца']);
+const oz = (id, price, extra = {}) => ({ slot: S3, productId: id, url: `https://ozon.by/product/x-${id}/`, title: '',
+  price, cardPrice: null, seller: `S${id}`, checkedAt: '2026-12-15T20:00:00+03:00', ...extra });
+const ozChips = manualPrices => weightOf(buildView(catalog, prices([]), { ozon: { prices: manualPrices, bindings: [] } }, NOW), S3)
+  .chips.filter(c => c.via === 'ozon');
+
+test('одна карточка Ozon с «У других продавцов»: «от» минимум, без списка', () => {
+  const [a] = ozChips([oz('1', '64.70', { others: { from: '66.09', count: 2 } })]);
+  assert.deepEqual([a.price, a.fromPrice, a.note, a.list], ['64.70', true, '3 продавца', undefined]);
+  const [b] = ozChips([oz('2', '95.60', { others: { from: '61.00', count: 1 } })]);
   assert.deepEqual([b.price, b.fromPrice, b.note], ['61.00', true, '2 продавца']);
-  assert.equal(b.top, true);
+});
+
+test('несколько карточек Ozon одного веса — одна плашка со списком', () => {
+  const chips = ozChips([oz('2', '95.60', { seller: 'ПапаЗоо' }),
+    oz('1', '64.70', { seller: 'еврокормбел', others: { from: '66.09', count: 2 } }),
+    oz('3', '66.09', { seller: 'Хорошо и Вкусно', cardPrice: '60.00' })]);
+  assert.equal(chips.length, 1);
+  const c = chips[0];
+  assert.deepEqual([c.shop, c.price, c.fromPrice, c.url, c.note], ['Ozon', '64.70', true, 'https://ozon.by/product/x-1/', '3 продавца']);
+  assert.deepEqual(c.list, [
+    { seller: 'еврокормбел', price: '64.70', url: 'https://ozon.by/product/x-1/', note: 'ещё 2 продавца от 66,09 BYN' },
+    { seller: 'Хорошо и Вкусно', price: '66.09', url: 'https://ozon.by/product/x-3/', note: 'с Ozon Картой 60,00 BYN' },
+    { seller: 'ПапаЗоо', price: '95.60', url: 'https://ozon.by/product/x-2/' },
+  ]);
+});
+
+test('в списке Ozon устаревшие карточки подписаны и не дают цену плашки', () => {
+  const [c] = ozChips([oz('1', '70.00'), oz('2', '40.00', { checkedAt: '2026-12-01T20:00:00+03:00' })]);
+  assert.deepEqual([c.price, c.url, c.top], ['70.00', 'https://ozon.by/product/x-1/', true]);
+  assert.deepEqual(c.list.map(x => [x.price, x.note]), [['40.00', 'устарела, проверено 01.12'], ['70.00', undefined]]);
+  const [d] = ozChips([oz('2', '40.00', { checkedAt: '2026-12-01T20:00:00+03:00' }), oz('3', '45.00', { checkedAt: '2026-12-02T20:00:00+03:00' })]);
+  assert.match(d.note, /устарела/);
+  assert.equal(d.top, false);
 });
 
 test('сбор старше 3 дней → view.stale', () => {

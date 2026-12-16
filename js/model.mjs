@@ -78,21 +78,7 @@ function chipsFor(weight, offers, ozon, ctx) {
       note: n > 1 ? `${n} ${plural(n, 'магазин', 'магазина', 'магазинов')}` : group[0].shop,
       fromPrice: n > 1, checkedAt: oldest }, ctx));
   }
-  for (const e of ozon) {
-    const card = cents(e.cardPrice);
-    let price = cents(e.price);
-    const notes = [];
-    // «У других продавцов от X» на карточке: цена — минимум, ссылка — та же карточка (там список)
-    const others = e.others && cents(e.others.from) !== null && Number(e.others.count) > 0 ? e.others : null;
-    if (others) {
-      const n = Number(others.count) + 1;
-      if (price === null || cents(others.from) < price) price = cents(others.from);
-      notes.push(`${n} ${plural(n, 'продавец', 'продавца', 'продавцов')}`);
-    }
-    if (card !== null) notes.push(`с Ozon Картой ${rubComma(card)} BYN`);
-    chips.push(makeChip(weight, { shop: 'Ozon', price, inStock: price !== null, url: e.url,
-      via: 'ozon', note: notes.join(', ') || undefined, fromPrice: !!others, checkedAt: e.checkedAt, manual: true }, ctx));
-  }
+  if (ozon.length) chips.push(ozonChip(weight, ozon, ctx));
 
   // по цене, «нет в наличии» — в конце
   chips.sort((a, b) => (a.inStock === b.inStock ? (a._c ?? 0) - (b._c ?? 0) : a.inStock ? -1 : 1));
@@ -100,6 +86,52 @@ function chipsFor(weight, offers, ozon, ctx) {
   const low = live.length ? Math.min(...live.map(c => c._c)) : null;
   for (const c of chips) c.top = !weight.set && low !== null && c.inStock && !c._outdated && c._c === low;
   return chips;
+}
+
+// «У других продавцов от X» на карточке Ozon (из закладки)
+function othersOf(e) {
+  const o = e.others;
+  return o && cents(o.from) !== null && Number(o.count) > 0 ? o : null;
+}
+
+const sellersLabel = n => `${n} ${plural(n, 'продавец', 'продавца', 'продавцов')}`;
+
+// Все сохранённые карточки Ozon одного веса — одна плашка: цена «от» — минимум среди свежих
+// (своя цена или «у других продавцов от»), ссылка — на карточку с этим минимумом; при нескольких
+// карточках — список (chip.list) для выпадающего меню.
+function ozonChip(weight, entries, ctx) {
+  const isOld = e => !!e.checkedAt && ctx.now - new Date(e.checkedAt) > OUTDATED_DAYS * DAY;
+  const eff = e => {
+    const p = cents(e.price), o = othersOf(e);
+    return o && (p === null || cents(o.from) < p) ? cents(o.from) : p;
+  };
+  const fresh = entries.filter(e => !isOld(e) && eff(e) !== null);
+  const pool = fresh.length ? fresh : entries;
+  const priced = pool.filter(e => eff(e) !== null).sort((a, b) => eff(a) - eff(b));
+  const best = priced[0] || pool[0];
+  const price = eff(best);
+  const n = Math.max(pool.length, ...pool.map(e => (othersOf(e) ? Number(othersOf(e).count) + 1 : 1)));
+  const notes = [];
+  if (n > 1) notes.push(sellersLabel(n));
+  const card = cents(best.cardPrice);
+  if (entries.length === 1 && card !== null) notes.push(`с Ozon Картой ${rubComma(card)} BYN`);
+  const chip = makeChip(weight, { shop: 'Ozon', price, inStock: price !== null, url: best.url, via: 'ozon',
+    note: notes.join(', ') || undefined, fromPrice: n > 1, checkedAt: best.checkedAt, manual: true }, ctx);
+  if (entries.length > 1) {
+    const byPrice = [...entries].sort((a, b) => (cents(a.price) ?? Infinity) - (cents(b.price) ?? Infinity));
+    chip.list = byPrice.map(e => {
+      const p = cents(e.price), o = othersOf(e), c = cents(e.cardPrice);
+      const item = { seller: e.seller || 'Ozon', price: p !== null ? money(p) : null,
+        url: /^https?:\/\//i.test(String(e.url || '')) ? e.url : null };
+      const ns = [];
+      if (o) ns.push(`ещё ${sellersLabel(Number(o.count))} от ${rubComma(cents(o.from))} BYN`);
+      if (c !== null) ns.push(`с Ozon Картой ${rubComma(c)} BYN`);
+      if (isOld(e)) ns.push(`устарела, проверено ${ddmm(e.checkedAt)}`);
+      if (ns.length) item.note = ns.join(', ');
+      return item;
+    });
+  }
+  return chip;
 }
 
 function makeChip(weight, x, ctx) {

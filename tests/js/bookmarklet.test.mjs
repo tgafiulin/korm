@@ -7,7 +7,7 @@ import { bookmarkletHref } from '../../js/build-bookmarklet.mjs';
 const src = readFileSync(new URL('../../js/bookmarklet.js', import.meta.url), 'utf8');
 const SITE = 'https://tgafiulin.github.io';
 
-function runIn(hostname, { divs = [], opened = {} } = {}) {
+function runIn(hostname, { divs = [], modals = [], opened = {} } = {}) {
   const calls = { alerts: [], open: [], listeners: [], removed: 0 };
   const win = {
     open: (url, name) => { calls.open.push([url, name]); return opened.window === undefined ? opened : opened.window; },
@@ -17,7 +17,7 @@ function runIn(hostname, { divs = [], opened = {} } = {}) {
   const ctx = {
     location: { hostname, href: `https://${hostname}/product/bosch-123456/?x=1` },
     alert: m => calls.alerts.push(m),
-    document: { querySelectorAll: () => divs },
+    document: { querySelectorAll: sel => (sel.includes('state-') ? divs : modals) },
     window: win,
   };
   vm.runInNewContext(decodeURIComponent(bookmarkletHref(src).slice('javascript:'.length)), ctx);
@@ -94,7 +94,21 @@ test('в сообщении версия закладки и имена всех
   const c = runIn('ozon.by', { divs: [div('state-webPrice-1'), div('state-webGallery-7'), div('state-webAspects-9', null)],
     opened: { window: w } });
   c.listeners[0][1]({ origin: SITE, source: w, data: { type: 'korm-ready' } });
-  assert.equal(posted[0].v, 3);
+  assert.equal(posted[0].v, 4);
   assert.deepEqual([...posted[0].ids], ['state-webPrice-1', 'state-webGallery-7', 'state-webAspects-9']);
   assert.deepEqual(Object.keys(posted[0].widgets), ['state-webPrice-1']);
+});
+
+test('v4: из открытого окошка забирает текст и ссылки на товары (без меток в адресе)', () => {
+  const posted = [];
+  const w = { postMessage: m => posted.push(m) };
+  const a = (href, innerText) => ({ href, innerText });
+  const modal = { innerText: 'Предложения продавцов\nеврокормбел 64,70 BYN\nХорошо и Вкусно 66,09 BYN',
+    querySelectorAll: () => [a('https://ozon.by/product/x-5171441061/?at=abc', 'Хорошо и Вкусно'), a('https://ozon.by/seller/papazoo/', 'ПапаЗоо')] };
+  const c = runIn('ozon.by', { modals: [modal], opened: { window: w } });
+  c.listeners[0][1]({ origin: SITE, source: w, data: { type: 'korm-ready' } });
+  assert.deepEqual(JSON.parse(JSON.stringify(posted[0].modal)), [{
+    text: 'Предложения продавцов\nеврокормбел 64,70 BYN\nХорошо и Вкусно 66,09 BYN',
+    links: [{ href: 'https://ozon.by/product/x-5171441061/', text: 'Хорошо и Вкусно' }],
+  }]);
 });
