@@ -80,10 +80,18 @@ function chipsFor(weight, offers, ozon, ctx) {
   }
   for (const e of ozon) {
     const card = cents(e.cardPrice);
+    let price = cents(e.price);
     const notes = [];
+    // «У других продавцов от X» на карточке: цена — минимум, ссылка — та же карточка (там список)
+    const others = e.others && cents(e.others.from) !== null && Number(e.others.count) > 0 ? e.others : null;
+    if (others) {
+      const n = Number(others.count) + 1;
+      if (price === null || cents(others.from) < price) price = cents(others.from);
+      notes.push(`${n} ${plural(n, 'продавец', 'продавца', 'продавцов')}`);
+    }
     if (card !== null) notes.push(`с Ozon Картой ${rubComma(card)} BYN`);
-    chips.push(makeChip(weight, { shop: 'Ozon', price: cents(e.price), inStock: cents(e.price) !== null, url: e.url,
-      via: 'ozon', note: notes.join(', ') || undefined, fromPrice: false, checkedAt: e.checkedAt, manual: true }, ctx));
+    chips.push(makeChip(weight, { shop: 'Ozon', price, inStock: price !== null, url: e.url,
+      via: 'ozon', note: notes.join(', ') || undefined, fromPrice: !!others, checkedAt: e.checkedAt, manual: true }, ctx));
   }
 
   // по цене, «нет в наличии» — в конце

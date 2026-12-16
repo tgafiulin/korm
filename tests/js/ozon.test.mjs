@@ -14,7 +14,7 @@ test('цена и цена с картой разбираются раздель
   const r = parseOzon(synthetic);
   assert.deepEqual(r, {
     productId: '123456', url: 'https://ozon.by/product/korm-bosch-adult-lamb-rice-15-kg-123456/',
-    title: 'Корм Bosch Adult Lamb & Rice, 15 кг', price: '214.50', cardPrice: '199.00', seller: 'ЗооМир',
+    title: 'Корм Bosch Adult Lamb & Rice, 15 кг', price: '214.50', cardPrice: '199.00', seller: 'ЗооМир', others: null,
   });
 });
 
@@ -135,7 +135,7 @@ test('живая карточка Ozon: цена, продавец из sellerCe
     productId: '3098111340',
     url: 'https://ozon.by/product/korm-bosch-adult-yagnenok-ris-dlya-sobak-3-kg-3098111340/',
     title: 'Корм Bosch Adult (Ягненок, рис) для собак, 3 кг',
-    price: '95.60', cardPrice: null, seller: 'ПапаЗоо',
+    price: '95.60', cardPrice: null, seller: 'ПапаЗоо', others: null,
   });
 });
 
@@ -145,4 +145,21 @@ test('старая закладка распознаётся', () => {
   assert.equal(isOldBookmark({ type: 'korm-ozon' }), true);
   assert.equal(isOldBookmark({ type: 'korm-ozon', v: 2 }), true);
   assert.equal(isOldBookmark({ type: 'korm-ozon', v: 3 }), false);
+});
+
+const liveOthers = JSON.parse(readFileSync(new URL('./fixtures/ozon_payload_live_others.json', import.meta.url), 'utf8'));
+
+test('живая карточка с блоком «У других продавцов»: минимум и число', () => {
+  const r = parseOzon(liveOthers);
+  assert.equal(r.price, '64.70');
+  assert.equal(r.seller, 'еврокормбел');
+  assert.deepEqual(r.others, { from: '66.09', count: 2 });
+});
+
+test('без блока других продавцов others = null; битый блок не ломает разбор', () => {
+  assert.equal(parseOzon(live).others, null);
+  const broken = { ...liveOthers, widgets: { ...liveOthers.widgets,
+    'state-webBestSeller-4993840-default-1': '{"textRs":[{"content":"Быстрее у других"}],"count":"1"}' } };
+  assert.equal(parseOzon(broken).others, null);
+  assert.equal(parseOzon(broken).price, '64.70');
 });

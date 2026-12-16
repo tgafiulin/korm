@@ -5,6 +5,7 @@
 //   state-webPrice-…           { price, cardPrice, originalPrice, isAvailable }
 //   state-webProductHeading-…  { title }
 //   state-webCurrentSeller-…   { sellerCell: { centerBlock: { title: { text } } } }
+//   state-webBestSeller-…      { textRs: [«У других продавцов», «от 66,09 BYN»], count } — не на всех карточках
 
 import { ozonId } from './model.mjs';
 
@@ -35,6 +36,17 @@ function sellerName(w) {
   return String((cell && cell.text) || w.name || '').trim();
 }
 
+// блок «У других продавцов / от 66,09 BYN», count — сколько других продавцов (живая карточка 16.12.2026)
+function otherSellers(w) {
+  if (!w || !Array.isArray(w.textRs)) return null;
+  const text = w.textRs.map(x => (x && x.content) || '').join(' ');
+  if (!/других продавц/i.test(text)) return null;
+  const m = /от\s+([\d\s  ]+(?:[.,]\d{1,2})?)\s*BYN/i.exec(text);
+  const from = m && ozonMoney(m[1]);
+  const count = parseInt(w.count, 10);
+  return from && count > 0 ? { from, count } : null;
+}
+
 export function parseOzon(msg) {
   const url = String((msg && msg.url) || '');
   const productId = /^https:\/\/(www\.)?ozon\.by\//.test(url) ? ozonId(url) : null;
@@ -51,6 +63,7 @@ export function parseOzon(msg) {
     price,
     cardPrice: ozonMoney(priceW.cardPrice),
     seller: sellerName(seller),
+    others: otherSellers(widget(msg.widgets, 'state-webBestSeller-')),
   };
 }
 

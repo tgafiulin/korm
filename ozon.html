@@ -115,7 +115,8 @@ function show(msg) {
   const known = findSlot(r.productId, catalog, manual);
   const s = slots().find(x => x.slot === known);
   $('found').textContent = `${s ? s.label : r.title} — ${rub(r.price)} BYN${r.seller ? `, продавец ${r.seller}` : ''}`;
-  $('details').textContent = [r.cardPrice ? `с Ozon Картой ${rub(r.cardPrice)} BYN (в лучшую цену не идёт)` : '',
+  $('details').textContent = [r.others ? `у других продавцов (${r.others.count}) от ${rub(r.others.from)} BYN — на сайте будет «от» минимальной` : '',
+    r.cardPrice ? `с Ozon Картой ${rub(r.cardPrice)} BYN (в лучшую цену не идёт)` : '',
     s ? r.title : '', `товар Ozon ${r.productId}`].filter(Boolean).join(' · ');
   if (!known) {
     $('pick').hidden = false;
@@ -149,7 +150,7 @@ $('save').addEventListener('click', async () => {
     await saveOzonPrice({
       token,
       entry: { slot, productId: parsed.productId, url: parsed.url, title: parsed.title, price: parsed.price,
-        cardPrice: parsed.cardPrice, seller: parsed.seller, checkedAt: new Date().toISOString() },
+        cardPrice: parsed.cardPrice, seller: parsed.seller, others: parsed.others, checkedAt: new Date().toISOString() },
       message: `Ozon: ${s ? `${s.title} ${s.weight}` : slot} ${rub(parsed.price)}`,
     });
     localStorage.setItem(TOKEN_KEY, token);

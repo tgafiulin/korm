@@ -1,0 +1,12 @@
+{
+ "_comment": "Живая карточка ozon.by 16.12.2026 (1583740675) с блоком «У других продавцов», СОКРАЩЕНО: убраны trackingInfo, ссылка чата, метки из адреса, реквизиты, список ids.",
+ "type": "korm-ozon",
+ "v": 3,
+ "url": "https://ozon.by/product/korm-dlya-sobak-suhoy-bosch-adult-mit-lamm-reis-yagnenok-s-risom-3-kg-1583740675/?at=X&sh=Y",
+ "widgets": {
+  "state-webPrice-3121879-default-1": "{\"isAvailable\": true, \"price\": \"64,70 BYN\", \"originalPrice\": \"121,93 BYN\", \"showOriginalPrice\": true, \"measurePerUnit\": \"за 100 гр\", \"pricePerUnit\": \"3,00 BYN\"}",
+  "state-webProductHeading-3385933-default-1": "{\"title\": \"Корм для собак сухой Bosch Adult mit Lamm & Reis ягненок с рисом 3 кг\"}",
+  "state-webBestSeller-4993840-default-1": "{\"textRs\": [{\"type\": \"textGray\", \"content\": \"У других продавцов\"}, {\"type\": \"newLine\"}, {\"type\": \"textMediumBold\", \"content\": \"от 66,09 BYN\"}], \"count\": \"2\", \"modalLink\": \"/modal/otherOffersFromSellers?product_id=1583740675&sort=price\", \"params\": {\"mode\": \"cheaperOrFasterWithModal\"}}",
+  "state-webCurrentSeller-7772769-default-1": "{\"header\": {\"title\": {\"text\": \"Магазин\"}}, \"sellerCell\": {\"centerBlock\": {\"title\": {\"text\": \"еврокормбел\"}, \"subtitle\": {\"text\": \"Перейти\"}}, \"common\": {\"action\": {\"link\": \"https://ozon.by/seller/evrokormbel/\"}}}}"
+ }
+}

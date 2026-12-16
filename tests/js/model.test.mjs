@@ -107,6 +107,17 @@ test('Ozon из manual.json встаёт в свой вес; старше 7 дн
   assert.equal(weightOf(v, S3).chips.find(c => c.shop === 'AMD').top, true);
 });
 
+test('Ozon с другими продавцами: цена «от» — минимум, в подписи число продавцов', () => {
+  const e = (id, price, from, count) => ({ slot: S3, productId: id, url: `https://ozon.by/product/x-${id}/`, title: '',
+    price, cardPrice: null, seller: 'X', checkedAt: '2026-12-15T20:00:00+03:00', others: { from, count } });
+  const manual = { ozon: { prices: [e('1', '64.70', '66.09', 2), e('2', '95.60', '61.00', 1)], bindings: [] } };
+  const chips = weightOf(buildView(catalog, prices([]), manual, NOW), S3).chips;
+  const a = chips.find(c => c.url.endsWith('x-1/')), b = chips.find(c => c.url.endsWith('x-2/'));
+  assert.deepEqual([a.price, a.fromPrice, a.note], ['64.70', true, '3 продавца']);
+  assert.deepEqual([b.price, b.fromPrice, b.note], ['61.00', true, '2 продавца']);
+  assert.equal(b.top, true);
+});
+
 test('сбор старше 3 дней → view.stale', () => {
   assert.equal(buildView(catalog, prices([], '2026-12-12T09:00:00+03:00'), null, NOW).stale, true);
   assert.equal(buildView(catalog, prices([], '2026-12-14T09:00:00+03:00'), null, NOW).stale, false);
