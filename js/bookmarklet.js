@@ -1,6 +1,7 @@
 // Закладка «Цена Ozon → korm». Исходник; в ozon.html — его однострочная версия в href="javascript:…"
 // (tests/js/bookmarklet.test.mjs следит, чтобы они совпадали; пересобрать: node js/build-bookmarklet.mjs).
-// На карточке товара ozon.by собирает данные виджетов цены, названия и продавца, открывает
+// На карточке товара ozon.by собирает данные виджетов цены, названия, продавца и блоков
+// продавцов/предложений (для «других продавцов»), открывает
 // служебную страницу сайта и передаёт их через postMessage только ей.
 (() => {
   const SITE = 'https://tgafiulin.github.io';
@@ -10,10 +11,12 @@
     return;
   }
   const widgets = {};
-  document.querySelectorAll('div[id^="state-webPrice-"],div[id^="state-webProductHeading-"],div[id^="state-webCurrentSeller-"]')
+  // цена, название, продавец и всё, что похоже на блоки продавцов/предложений (другие продавцы)
+  const wanted = /^state-web(Price|ProductHeading|CurrentSeller)-|^state-.*(seller|offer)/i;
+  document.querySelectorAll('div[id^="state-"]')
     .forEach(d => {
       const s = d.getAttribute('data-state');
-      if (s) widgets[d.id] = s;
+      if (s && wanted.test(d.id)) widgets[d.id] = s;
     });
   const msg = { type: 'korm-ozon', url: location.href, widgets };
   const w = window.open(PAGE, 'korm-ozon');

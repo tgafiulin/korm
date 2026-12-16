@@ -69,3 +69,20 @@ test('всплывающее окно запрещено — понятное с
   const c = runIn('www.ozon.by', { opened: { window: null } });
   assert.match(c.alerts[0], /всплывающие окна/);
 });
+
+test('закладка забирает и блоки продавцов и предложений, но не всё подряд', () => {
+  const posted = [];
+  const w = { postMessage: (m, origin) => posted.push(m) };
+  const div = (id, state = '{}') => ({ id, getAttribute: () => state });
+  const divs = [
+    div('state-webPrice-1'), div('state-webProductHeading-2'), div('state-webCurrentSeller-3'),
+    div('state-webSellerList-4'), div('state-webOtherOffers-5'), div('state-webBestSellerOffer-6'),
+    div('state-webGallery-7'), div('state-webReviews-8'), div('something-else-9'),
+  ];
+  const c = runIn('ozon.by', { divs, opened: { window: w } });
+  c.listeners[0][1]({ origin: SITE, source: w, data: { type: 'korm-ready' } });
+  assert.deepEqual(Object.keys(posted[0].widgets).sort(), [
+    'state-webBestSellerOffer-6', 'state-webCurrentSeller-3', 'state-webOtherOffers-5', 'state-webPrice-1',
+    'state-webProductHeading-2', 'state-webSellerList-4',
+  ]);
+});
