@@ -362,7 +362,7 @@ def test_browser_closed_even_on_error(tmp_repo): ...
 ```
 
 - [x] **Step 2: Run — FAIL**  - [x] **Step 3: Implement**  - [x] **Step 4: Run — PASS**
-- [ ] **Step 5: Ручная проверка:** `korm run --force` в проекте → в логе строки по площадкам, `data/prices.json` и коммит «цены …» на GitHub.
+- [x] **Step 5: Ручная проверка:** `korm run --force` в проекте → в логе строки по площадкам, `data/prices.json` и коммит «цены …» на GitHub.
 - [x] **Step 6: Commit** `git commit -m "запуск сбора, публикация, лог"`
 
 ### Task 11: Автозапуск и README
