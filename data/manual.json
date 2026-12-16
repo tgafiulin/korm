@@ -114,6 +114,20 @@
     "seller": "Хорошо и Вкусно",
     "others": null,
     "checkedAt": "2026-12-16T20:27:30.570Z"
+   },
+   {
+    "slot": "bosch-sensitive/lamb-rice/3",
+    "productId": "1583716710",
+    "url": "https://ozon.by/product/korm-dlya-sobak-suhoy-sklonnyh-k-allergii-bosch-sensitive-yagnenok-s-risom-3-kg-1583716710/",
+    "title": "Корм для собак сухой склонных к аллергии Bosch Sensitive Ягненок с Рисом 3 кг",
+    "price": "77.43",
+    "cardPrice": null,
+    "seller": "еврокормбел",
+    "others": {
+     "from": "114.65",
+     "count": 2
+    },
+    "checkedAt": "2026-12-16T20:28:01.342Z"
    }
   ],
   "bindings": [
@@ -155,6 +169,10 @@
    },
    {
     "productId": "5171445150",
+    "slot": "bosch-sensitive/lamb-rice/3"
+   },
+   {
+    "productId": "1583716710",
     "slot": "bosch-sensitive/lamb-rice/3"
    }
   ]
