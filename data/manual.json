@@ -29,7 +29,11 @@
     "price": "64.70",
     "cardPrice": null,
     "seller": "еврокормбел",
-    "checkedAt": "2026-12-16T00:32:22.158Z"
+    "others": {
+     "from": "66.09",
+     "count": 2
+    },
+    "checkedAt": "2026-12-16T00:44:43.854Z"
    }
   ],
   "bindings": [
