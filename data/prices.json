@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-30T12:28:13+03:00",
+ "collected_at": "2026-12-31T04:17:18+03:00",
  "sites": {
   "amd": {
    "ok": true,
@@ -19,7 +19,7 @@
   "onliner": {
    "ok": true,
    "error": null,
-   "offers": 36
+   "offers": 40
   },
   "stox": {
    "ok": true,
@@ -45,19 +45,8 @@
    "price": "49.48",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/adult_lambrice3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "послезавтра",
-   "stale": false
-  },
-  {
-   "slot": "bosch-adult/lamb-rice/3",
-   "site": "onliner",
-   "shop": "21vek",
-   "price": "48.07",
-   "in_stock": true,
-   "url": "https://catalog.onliner.by/foodfordog/boschpet/adult_lambrice3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "завтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -67,8 +56,19 @@
    "price": "60.00",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/adult_lambrice3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
+   "stale": false
+  },
+  {
+   "slot": "bosch-adult/lamb-rice/3",
+   "site": "onliner",
+   "shop": "21vek",
+   "price": "48.07",
+   "in_stock": true,
+   "url": "https://catalog.onliner.by/foodfordog/boschpet/adult_lambrice3#prices",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "под заказ 20 января",
    "stale": false
   },
   {
@@ -78,7 +78,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://lix.by/catalog/korma-dlja-sobak/bosch-adult-lamb-rice-yagnenok-s-risom-3-kg/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -89,7 +89,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -97,10 +97,10 @@
    "slot": "bosch-adult/lamb-rice/3",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "47.42",
+   "price": "47.09",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/1278236943/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 4 предложения",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/212001997/detail.aspx"
@@ -112,8 +112,8 @@
    "price": "232.00",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/adult_lambrice15#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "послезавтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -123,7 +123,7 @@
    "price": "208.70",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/adult_lambrice15#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -134,7 +134,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://lix.by/catalog/korma-dlja-sobak/bosch-adult-lamb-rice-yagnenok-s-risom-15-kg/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -145,7 +145,7 @@
    "price": "208.70",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -153,10 +153,10 @@
    "slot": "bosch-adult/lamb-rice/15",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "218.54",
+   "price": "217.00",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/278882609/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 3 предложения",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/1479184869/detail.aspx"
@@ -168,7 +168,7 @@
    "price": "231.22",
    "in_stock": true,
    "url": "https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_bosch_dlya_vzroslykh_sobak_s_yagnenkom_i_risom_adult_lamb_rice_15_kg/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -201,7 +201,7 @@
    "price": "372.00",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -212,7 +212,7 @@
    "price": "507.00",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_adult_bosh_edalt_s_yagnenkom_i_risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -223,7 +223,7 @@
    "price": "36.20",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/bosch_light_2500#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -231,10 +231,10 @@
    "slot": "bosch-light/light/2.5",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "39.40",
+   "price": "39.12",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/212279981/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 3 предложения",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/1479184874/detail.aspx"
@@ -246,8 +246,8 @@
    "price": "192.40",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/bosch_light_1250#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "послезавтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -257,7 +257,7 @@
    "price": "178.90",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/bosch_light_1250#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -265,10 +265,10 @@
    "slot": "bosch-light/light/12.5",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "187.91",
+   "price": "186.59",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/278882760/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 3 предложения",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/1479185054/detail.aspx"
@@ -280,8 +280,8 @@
    "price": "37.54",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/senior_2500#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "послезавтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -291,8 +291,8 @@
    "price": "43.20",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/senior_2500#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -302,7 +302,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_senior_dlya_pozhilykh_sobak/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -313,7 +313,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://lix.by/catalog/korma-dlja-sobak/bosch-senior-12-5-kg-senior/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -324,7 +324,7 @@
    "price": "182.71",
    "in_stock": false,
    "url": "https://www.amd.by/korma-dlya-sobak/bosch-senior-12-5-kg-senior/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -335,7 +335,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_senior_dlya_pozhilykh_sobak/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -346,7 +346,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://www.wildberries.by/catalog/1479185025/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false,
    "card": "https://www.wildberries.by/catalog/1479185025/detail.aspx"
@@ -365,23 +365,34 @@
   {
    "slot": "bosch-junior/lamb-rice/3",
    "site": "onliner",
-   "shop": "21vek",
-   "price": "59.50",
+   "shop": "Лепшы сябар",
+   "price": "74.30",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/junior_lambrice3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "под заказ 8 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
    "slot": "bosch-junior/lamb-rice/3",
    "site": "onliner",
-   "shop": "Лепшы сябар",
-   "price": "74.30",
+   "shop": "21vek",
+   "price": "59.50",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/junior_lambrice3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "под заказ 20 января",
+   "stale": false
+  },
+  {
+   "slot": "bosch-junior/lamb-rice/3",
+   "site": "onliner",
+   "shop": "Интеллект",
+   "price": "59.40",
+   "in_stock": true,
+   "url": "https://catalog.onliner.by/foodfordog/boschpet/junior_lambrice3#prices",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "под заказ 13 января",
    "stale": false
   },
   {
@@ -391,7 +402,7 @@
    "price": "59.40",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/junior_lambrice3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -402,7 +413,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://lix.by/catalog/korma-dlja-sobak/bosch-junior-lamb-rice-3-kg-yunior-yagnenok-s-risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -413,7 +424,7 @@
    "price": "64.66",
    "in_stock": false,
    "url": "https://www.amd.by/korma-dlya-sobak/bosch-junior-lamb---rice-3-kg-yunior-yagnenok-s-risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -424,7 +435,7 @@
    "price": "59.40",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -432,10 +443,10 @@
    "slot": "bosch-junior/lamb-rice/3",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "62.40",
+   "price": "61.96",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/211783717/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 3 предложения",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/211783717/detail.aspx"
@@ -447,8 +458,8 @@
    "price": "256.60",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/junior_lambric15#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "завтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -458,8 +469,19 @@
    "price": "301.50",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/junior_lambric15#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
+   "stale": false
+  },
+  {
+   "slot": "bosch-junior/lamb-rice/15",
+   "site": "onliner",
+   "shop": "Интеллект",
+   "price": "256.20",
+   "in_stock": true,
+   "url": "https://catalog.onliner.by/foodfordog/boschpet/junior_lambric15#prices",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "под заказ 12 января",
    "stale": false
   },
   {
@@ -469,7 +491,7 @@
    "price": "256.20",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/junior_lambric15#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -480,7 +502,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://lix.by/catalog/korma-dlja-sobak/bosch-junior-lamb-rice-15-kg-yunior-yagnenok-s-risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -491,7 +513,7 @@
    "price": "262.05",
    "in_stock": false,
    "url": "https://www.amd.by/korma-dlya-sobak/bosch-junior-lamb---rice-15-kg-yunior-yagnenok-s-risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -502,7 +524,7 @@
    "price": "256.20",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -510,10 +532,10 @@
    "slot": "bosch-junior/lamb-rice/15",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "260.71",
+   "price": "258.88",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/211786501/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 3 предложения",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/211786501/detail.aspx"
@@ -525,7 +547,7 @@
    "price": "723.60",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_junior_s_yagnenkom_i_risom_dlya_shchenkov/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -533,11 +555,11 @@
    "slot": "bosch-sensitive/lamb-rice/3",
    "site": "onliner",
    "shop": "21vek",
-   "price": "62.00",
+   "price": "61.50",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb_3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "завтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -547,8 +569,8 @@
    "price": "73.10",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb_3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "послезавтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -558,8 +580,19 @@
    "price": "81.40",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb_3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
+   "stale": false
+  },
+  {
+   "slot": "bosch-sensitive/lamb-rice/3",
+   "site": "onliner",
+   "shop": "Интеллект",
+   "price": "59.85",
+   "in_stock": true,
+   "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb_3#prices",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "под заказ 12 января",
    "stale": false
   },
   {
@@ -569,7 +602,7 @@
    "price": "58.60",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb_3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -580,7 +613,7 @@
    "price": "58.60",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -588,10 +621,10 @@
    "slot": "bosch-sensitive/lamb-rice/3",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "55.29",
+   "price": "54.90",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/328055502/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 6 предложений",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/211827413/detail.aspx"
@@ -603,7 +636,7 @@
    "price": "70.46",
    "in_stock": true,
    "url": "https://stox.by/product/suhoj-korm-dla-sobak-bosch-sensitive-lamb-rice-3-kg-sensitiv-agnenok-s-risom",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -614,7 +647,7 @@
    "price": "76.43",
    "in_stock": true,
    "url": "https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_bosch_dlya_vzroslykh_sobak_s_chuvstvitelnym_pishchevareniem_s_yagnyenkom_i_risom_sensitive_with_2/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -625,19 +658,8 @@
    "price": "296.40",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb15#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "послезавтра",
-   "stale": false
-  },
-  {
-   "slot": "bosch-sensitive/lamb-rice/15",
-   "site": "onliner",
-   "shop": "21vek",
-   "price": "249.28",
-   "in_stock": true,
-   "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb15#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "под заказ 8 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -647,8 +669,30 @@
    "price": "296.40",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb15#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
+   "stale": false
+  },
+  {
+   "slot": "bosch-sensitive/lamb-rice/15",
+   "site": "onliner",
+   "shop": "21vek",
+   "price": "249.28",
+   "in_stock": true,
+   "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb15#prices",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "под заказ 20 января",
+   "stale": false
+  },
+  {
+   "slot": "bosch-sensitive/lamb-rice/15",
+   "site": "onliner",
+   "shop": "Интеллект",
+   "price": "249.28",
+   "in_stock": true,
+   "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb15#prices",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "под заказ 13 января",
    "stale": false
   },
   {
@@ -658,7 +702,7 @@
    "price": "266.70",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/boschpet/sensitive_lamb15#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -669,7 +713,7 @@
    "price": "248.80",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -677,10 +721,10 @@
    "slot": "bosch-sensitive/lamb-rice/15",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "254.14",
+   "price": "252.35",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/211828921/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 4 предложения",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/211828921/detail.aspx"
@@ -692,7 +736,7 @@
    "price": "252.56",
    "in_stock": true,
    "url": "https://stox.by/product/suhoj-korm-dla-sobak-bosch-sensitive-lamb-rice-15-kg-sensitiv-agnenok-s-risom",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -703,7 +747,7 @@
    "price": "275.00",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -714,7 +758,7 @@
    "price": "711.30",
    "in_stock": true,
    "url": "https://kormbosch.by/catalog/sobaki/korm_sukhoy_dlya_sobak/bosch_sensitive_yagnenok_s_risom/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -725,7 +769,7 @@
    "price": "35.22",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/minidigestivec1#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "завтра",
    "stale": false
   },
@@ -736,8 +780,8 @@
    "price": "39.30",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/minidigestivec1#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "послезавтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -747,19 +791,19 @@
    "price": "39.20",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/minidigestivec1#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
    "slot": "rc-mini-digestive/mini-digestive/1",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "36.23",
+   "price": "36.03",
    "in_stock": true,
-   "url": "https://www.wildberries.by/catalog/2229119639/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "от, 5 предложений",
+   "url": "https://www.wildberries.by/catalog/2229226159/other-sellers",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "от, 4 предложения",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/2206842284/detail.aspx"
   },
@@ -770,7 +814,7 @@
    "price": "35.22",
    "in_stock": true,
    "url": "https://zoobazar.by/catalog/sobaki/sukhie_korma/super_premium_klassa_5/korm_royal_canin_mini_digestive_care_dlya_vzroslykh_i_stareyushchikh_sobak_melkikh_razmerov_s_chuvst/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -781,8 +825,8 @@
    "price": "103.70",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/minidigestivec3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "послезавтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -792,8 +836,8 @@
    "price": "110.90",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/minidigestivec3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -803,7 +847,7 @@
    "price": "94.84",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/2206930496/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 5 предложений",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/2206930496/detail.aspx"
@@ -815,7 +859,7 @@
    "price": "236.27",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/minidigestivec8#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "завтра",
    "stale": false
   },
@@ -826,18 +870,18 @@
    "price": "268.70",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/minidigestivec8#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
    "slot": "rc-mini-digestive/mini-digestive/8",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "234.75",
-   "in_stock": true,
+   "price": null,
+   "in_stock": false,
    "url": "https://www.wildberries.by/catalog/2229373135/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false,
    "card": "https://www.wildberries.by/catalog/2229373135/detail.aspx"
@@ -849,18 +893,18 @@
    "price": "100.70",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/mediumdigc3#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
    "slot": "rc-medium-digestive/medium-digestive/3",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "88.66",
+   "price": "88.04",
    "in_stock": true,
    "url": "https://www.wildberries.by/catalog/496261173/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "от, 4 предложения",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/327482290/detail.aspx"
@@ -872,7 +916,7 @@
    "price": "76.77",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/roycanrf162#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": "завтра",
    "stale": false
   },
@@ -883,19 +927,19 @@
    "price": "86.90",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/roycanrf162#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
    "slot": "rc-renal/renal/2",
    "site": "wildberries",
    "shop": "Wildberries",
-   "price": "75.85",
+   "price": "75.49",
    "in_stock": true,
-   "url": "https://www.wildberries.by/catalog/2255583003/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "от, 8 предложений",
+   "url": "https://www.wildberries.by/catalog/188683378/other-sellers",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "от, 6 предложений",
    "stale": false,
    "card": "https://www.wildberries.by/catalog/188683378/detail.aspx"
   },
@@ -906,7 +950,7 @@
    "price": "76.77",
    "in_stock": true,
    "url": "https://zoobazar.by/catalog/sobaki/veterinarnye_korma/sukhie/korm_royal_canin_renal_dieticheskiy_dlya_vzroslykh_sobak_dlya_podderzhaniya_funktsii_pochek_pri_ostr_1/",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false
   },
@@ -917,8 +961,8 @@
    "price": "82.09",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/royarenalselectc#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "послезавтра",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -928,8 +972,8 @@
    "price": "131.00",
    "in_stock": true,
    "url": "https://catalog.onliner.by/foodfordog/royalcanin/royarenalselectc#prices",
-   "checked_at": "2026-12-30T12:28:13+03:00",
-   "note": "4 января",
+   "checked_at": "2026-12-31T04:17:18+03:00",
+   "note": "5 января",
    "stale": false
   },
   {
@@ -939,7 +983,7 @@
    "price": null,
    "in_stock": false,
    "url": "https://www.wildberries.by/catalog/192939011/other-sellers",
-   "checked_at": "2026-12-30T12:28:13+03:00",
+   "checked_at": "2026-12-31T04:17:18+03:00",
    "note": null,
    "stale": false,
    "card": "https://www.wildberries.by/catalog/192939011/detail.aspx"
